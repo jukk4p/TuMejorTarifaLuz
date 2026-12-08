@@ -14,39 +14,6 @@ export default function JsonLd({ data }: JsonLdProps) {
 }
 
 // Pre-defined Schemas
-export const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "TuMejorTarifaLuz",
-    "url": "https://www.tumejortarifaluz.es",
-    "logo": "https://www.tumejortarifaluz.es/Logo.png",
-    "description": "Comparador independiente de tarifas de luz en España. Ahorra analizando tu factura real.",
-    "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer service",
-        "availableLanguage": "Spanish"
-    },
-    "sameAs": [
-        "https://x.com/tumejortarifaluz",
-        "https://facebook.com/tumejortarifaluz"
-    ]
-};
-
-export const webSiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "TuMejorTarifaLuz",
-    "url": "https://www.tumejortarifaluz.es",
-    "potentialAction": {
-        "@type": "SearchAction",
-        "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://www.tumejortarifaluz.es/blog?q={search_term_string}"
-        },
-        "query-input": "required name=search_term_string"
-    }
-};
-
 export const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
