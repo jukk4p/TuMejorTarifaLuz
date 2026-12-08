@@ -1,7 +1,51 @@
+import { TARIFF_DATABASE, compareAllTariffs, type CalculationInput } from './tariffs';
+
 export interface FaqItem {
     q: string;
     a: string;
 }
+
+// Perfil de consumo de referencia (hogar medio en España: ~300 kWh/mes, 4,6 kW
+// contratados) usado solo para poder comparar en una única cifra mensual
+// tarifas con estructuras de precio distintas (potencia + energía por tramos).
+const AVERAGE_HOUSEHOLD_INPUT: CalculationInput = {
+    days: 30,
+    power_p1: 4.6,
+    power_p2: 4.6,
+    energy_p1: 90,
+    energy_p2: 120,
+    energy_p3: 90,
+};
+
+// Excluye PVPC: su precio varía cada hora, no es una cifra mensual fija comparable.
+const MARKET_TARIFFS = TARIFF_DATABASE.filter(t => t.company !== 'Comercializadoras de Referencia');
+
+function cheapestOf(companyName: string) {
+    const companyTariffs = MARKET_TARIFFS.filter(t => t.company === companyName);
+    return companyTariffs.length > 0 ? compareAllTariffs(companyTariffs, AVERAGE_HOUSEHOLD_INPUT)[0] : undefined;
+}
+
+const cheapestOverall = compareAllTariffs(MARKET_TARIFFS, AVERAGE_HOUSEHOLD_INPUT)[0];
+
+// Preguntas calculadas en build time a partir de data.json (nunca texto fijo),
+// para que respondan siempre con el precio vigente y nunca queden desfasadas.
+const CHEAPEST_COMPANY_FAQ: FaqItem = {
+    q: "¿Cuál es la compañía de luz más barata ahora mismo?",
+    a: `Para un hogar con consumo medio (unos 300 kWh/mes y 4,6 kW contratados), la tarifa más económica de nuestro catálogo es "${cheapestOverall.tariff.name}" de ${cheapestOverall.tariff.company}, con una factura estimada de ${cheapestOverall.total.toFixed(2)} €/mes. El resultado exacto depende de tu consumo real: compáralo con tus datos en el comparador.`
+};
+
+const IBERDROLA_VS_ENDESA_FAQ: FaqItem | null = (() => {
+    const iberdrola = cheapestOf('Iberdrola');
+    const endesa = cheapestOf('Endesa');
+    if (!iberdrola || !endesa) return null;
+    const [cheaper, other] = iberdrola.total <= endesa.total ? [iberdrola, endesa] : [endesa, iberdrola];
+    return {
+        q: "¿Qué es más barato, Iberdrola o Endesa?",
+        a: `Para un consumo de referencia (300 kWh/mes, 4,6 kW contratados), ${cheaper.tariff.company} sale más barata: su tarifa "${cheaper.tariff.name}" cuesta unos ${cheaper.total.toFixed(2)} €/mes frente a los ${other.total.toFixed(2)} € de la mejor tarifa de ${other.tariff.company}. La diferencia real depende de tu potencia y consumo — compara tu caso concreto en el comparador.`
+    };
+})();
+
+const DYNAMIC_PRICE_FAQS: FaqItem[] = [CHEAPEST_COMPANY_FAQ, ...(IBERDROLA_VS_ENDESA_FAQ ? [IBERDROLA_VS_ENDESA_FAQ] : [])];
 
 export const COMPARADOR_FAQS: FaqItem[] = [
     {
@@ -27,7 +71,8 @@ export const COMPARADOR_FAQS: FaqItem[] = [
     {
         q: "¿Las tarifas que muestra el comparador están actualizadas?",
         a: "Sí, revisamos y actualizamos más de 25 tarifas diariamente, sincronizando con el mercado mayorista OMIE y las publicaciones oficiales de las comercializadoras."
-    }
+    },
+    ...DYNAMIC_PRICE_FAQS
 ];
 
 export const TARIFAS_FAQS: FaqItem[] = [
@@ -50,7 +95,8 @@ export const TARIFAS_FAQS: FaqItem[] = [
     {
         q: "¿Puedo comparar varias tarifas entre sí antes de decidir?",
         a: "Sí, selecciona las tarifas que te interesen con el botón de comparar y verás una tabla lado a lado con precios, tipo de periodo y condiciones de permanencia."
-    }
+    },
+    ...DYNAMIC_PRICE_FAQS
 ];
 
 // Compartido entre ProviderClient.tsx (render visible) y companias/[slug]/page.tsx
