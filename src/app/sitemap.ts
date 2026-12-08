@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/comparador', lastModified: tariffsLastUpdated, changeFrequency: 'weekly' as const, priority: 0.9 },
     { path: '/tarifas', lastModified: tariffsLastUpdated, changeFrequency: 'weekly' as const, priority: 0.9 },
     { path: '/companias', lastModified: tariffsLastUpdated, changeFrequency: 'weekly' as const, priority: 0.9 },
+    { path: '/companias/comercializadoras-referencia', lastModified: tariffsLastUpdated, changeFrequency: 'monthly' as const, priority: 0.6 },
     // El PVPC cambia cada día a las 20:15, esta sí es diaria de verdad.
     { path: '/precio-luz-hoy', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.8 },
     { path: '/blog', lastModified: blogLastUpdated, changeFrequency: 'weekly' as const, priority: 0.8 },
