@@ -45,7 +45,38 @@ const IBERDROLA_VS_ENDESA_FAQ: FaqItem | null = (() => {
     };
 })();
 
-const DYNAMIC_PRICE_FAQS: FaqItem[] = [CHEAPEST_COMPANY_FAQ, ...(IBERDROLA_VS_ENDESA_FAQ ? [IBERDROLA_VS_ENDESA_FAQ] : [])];
+// Perfil de hogar de 2 personas (~250 kWh/mes, 4,4 kW contratados).
+const TWO_PERSON_HOUSEHOLD_INPUT: CalculationInput = {
+    days: 30,
+    power_p1: 4.4,
+    power_p2: 4.4,
+    energy_p1: 70,
+    energy_p2: 100,
+    energy_p3: 80,
+};
+
+const twoPersonResults = compareAllTariffs(MARKET_TARIFFS, TWO_PERSON_HOUSEHOLD_INPUT);
+const twoPersonCheapest = twoPersonResults[0];
+const twoPersonMostExpensive = twoPersonResults[twoPersonResults.length - 1];
+const twoPersonAverage = twoPersonResults.reduce((sum, r) => sum + r.total, 0) / twoPersonResults.length;
+
+const AVERAGE_BILL_TWO_PEOPLE_FAQ: FaqItem = {
+    q: "¿Cuál es el gasto medio de luz al mes para 2 personas?",
+    a: `Para un hogar de 2 personas (unos 250 kWh/mes y 4,4 kW contratados), la factura mensual en nuestro catálogo va desde ${twoPersonCheapest.total.toFixed(2)} € (tarifa más barata) hasta ${twoPersonMostExpensive.total.toFixed(2)} € (más cara), con una media de ${twoPersonAverage.toFixed(2)} €/mes entre las tarifas de mercado libre. Tu consumo real puede variar bastante esta cifra: compáralo con tus datos en el comparador.`
+};
+
+// Fuente primaria verificada manualmente (no solo citada por un tercero) antes de publicarla:
+// https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/encuestasatisfcomgasyluz071026
+const OCU_SATISFACTION_FAQ: FaqItem = {
+    q: "¿Cuál es la mejor compañía de luz según la OCU?",
+    a: "Según la encuesta de satisfacción de la OCU publicada el 7 de octubre de 2026 (realizada entre 2.813 socios y simpatizantes), la cooperativa Som Energía obtiene la mejor puntuación (96 sobre 100), seguida de Octopus e Imagina Energía. Endesa obtiene la peor puntuación del estudio (48 sobre 100), e Iberdrola Clientes, junto con Naturgy, \"apenas superan el aprobado\". Es una encuesta de satisfacción (atención al cliente, incidencias, claridad de la información), no un ranking de precios ni una muestra representativa de todos los clientes."
+};
+
+const DYNAMIC_PRICE_FAQS: FaqItem[] = [
+    CHEAPEST_COMPANY_FAQ,
+    ...(IBERDROLA_VS_ENDESA_FAQ ? [IBERDROLA_VS_ENDESA_FAQ] : []),
+    OCU_SATISFACTION_FAQ
+];
 
 export const COMPARADOR_FAQS: FaqItem[] = [
     {
@@ -135,5 +166,6 @@ export const PRECIO_LUZ_HOY_FAQS: FaqItem[] = [
     {
         q: "¿De dónde salen estos datos y son fiables?",
         a: "Provienen de Red Eléctrica de España (ESIOS) y del mercado mayorista OMIE, las mismas fuentes oficiales que usan las comercializadoras para calcular el PVPC. Los sincronizamos a diario."
-    }
+    },
+    AVERAGE_BILL_TWO_PEOPLE_FAQ
 ];

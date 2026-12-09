@@ -1225,4 +1225,80 @@ export const blogPosts: BlogPost[] = [
       <p>Invertir en aerotermia en 2026 es, probablemente, la decisión más inteligente de ahorro doméstico a largo plazo. No solo revalorizas tu inmueble y eliminas riesgos de seguridad, sino que te proteges de las fluctuaciones de los mercados de hidrocarburos. Si tu caldera tiene más de 10 años, hoy es el momento de <a href="/companias" style="color:var(--primary);text-decoration:underline">consultar ofertas</a> y dar el salto. El futuro es eléctrico, renovable y extremadamente confortable.</p>
     `,
   },
+  {
+    id: "iberdrola-vs-endesa-comparativa-2026",
+    slug: "iberdrola-vs-endesa-cual-es-mas-barata-2026",
+    title: "Iberdrola vs Endesa: Comparativa de Precios y Valoración 2026",
+    seoTitle: "Iberdrola vs Endesa: ¿Cuál es Más Barata en 2026?",
+    excerpt: "Dos de las grandes eléctricas de España, cara a cara: precio real para un consumo medio, tipos de tarifa, excedentes solares y lo que dice la última encuesta de la OCU.",
+    metaDescription: "Iberdrola vs Endesa 2026: comparamos precio real para un consumo medio, tipos de tarifa, excedentes solares y la última encuesta de satisfacción de la OCU. Datos, no opiniones.",
+    date: "2026-12-08",
+    dateUpdated: "2026-12-08",
+    author: AUTHOR_IVAN,
+    category: "Comparativas",
+    image: "/guides/market_comparison.webp",
+    imageAlt: "Comparativa de precios y valoración entre Iberdrola y Endesa en 2026",
+    readTime: "7 min de lectura",
+    wordCount: 820,
+    tags: ["Iberdrola", "Endesa", "Comparativas", "2026"],
+    faqData: [
+      {
+        question: "¿Son lo mismo Iberdrola y Endesa?",
+        answer: "No, son dos empresas distintas y competidoras directas en el mercado eléctrico español, cada una con su propia red de distribución, tarifas y atención al cliente."
+      },
+      {
+        question: "¿Qué es más barato, Iberdrola o Endesa?",
+        answer: "Para un consumo medio (300 kWh/mes, 4,6 kW contratados), la mejor tarifa de Endesa cuesta unos 83,81 €/mes frente a los 84,09 €/mes de la mejor tarifa de Iberdrola — una diferencia mínima. La diferencia real depende de tu potencia y consumo exactos: compáralo en el comparador."
+      },
+      {
+        question: "¿Cuál es la mejor compañía de luz según la OCU?",
+        answer: "En la encuesta de satisfacción de la OCU publicada el 7 de octubre de 2026, la cooperativa Som Energía obtiene la mejor puntuación (96/100). Endesa obtiene la peor puntuación citada en el estudio (48/100), e Iberdrola Clientes, junto con Naturgy, \"apenas supera el aprobado\"."
+      }
+    ],
+    content: `
+      <p>Son dos de las compañías eléctricas más buscadas en España, y es habitual confundirlas o preguntarse cuál compensa más. Aquí comparamos <strong>Iberdrola vs Endesa</strong> con datos reales: precio para un consumo medio, tipos de tarifa, condiciones de permanencia y excedentes, y lo que dice la encuesta de satisfacción más reciente de la OCU — no opiniones genéricas.</p>
+
+      <h2 id="indice">Índice</h2>
+      <ul>
+        <li><a href="#mismo-grupo">🏢 ¿Son la misma empresa?</a></li>
+        <li><a href="#precio-real">💶 Precio real: ¿cuál es más barata?</a></li>
+        <li><a href="#tipos-tarifa">📋 Fijo vs 3 Periodos: qué tarifa elegir en cada una</a></li>
+        <li><a href="#permanencia-excedentes">🔓 Permanencia y excedentes solares</a></li>
+        <li><a href="#ocu">⭐ Lo que dice la OCU</a></li>
+        <li><a href="#preguntas">❓ Preguntas frecuentes</a></li>
+        <li><a href="#veredicto">🏁 Veredicto</a></li>
+      </ul>
+
+      <h2 id="mismo-grupo">1. ¿Son la misma empresa?</h2>
+      <p>No. <strong>Iberdrola</strong> y <strong>Endesa</strong> son dos grupos energéticos distintos y competidores directos en el mercado español, cada uno con su propia red de distribución, tarifas y atención al cliente. La confusión es habitual porque ambas son, junto con Naturgy, las "Big Three" históricas del sector eléctrico español. Vamos a comparar sus tarifas actuales, no su tamaño ni su historia.</p>
+
+      <h2 id="precio-real">2. Precio real: ¿cuál es más barata?</h2>
+      <p>Comparar solo el precio del kWh puede engañar, porque ignora el término de potencia. Hemos calculado el recibo mensual completo (energía + potencia + impuestos) para un consumo de referencia de <strong>300 kWh/mes y 4,6 kW contratados</strong> — el perfil de un hogar medio en España — con los datos verificados de nuestro <a href="/tarifas" style="color:var(--primary);text-decoration:underline">catálogo de tarifas</a> a fecha de esta actualización (08/12/2026):</p>
+      <ul>
+        <li><strong>Endesa, "Conecta 3 Periodos":</strong> unos 83,81 €/mes (su opción más barata)</li>
+        <li><strong>Iberdrola, "Plan Online Tres Periodos":</strong> unos 84,09 €/mes (su opción más barata)</li>
+        <li><strong>Endesa, "Conecta Luz" (fijo):</strong> unos 84,15 €/mes</li>
+        <li><strong>Iberdrola, "Plan Online" (fijo):</strong> unos 97,13 €/mes</li>
+      </ul>
+      <p>Para este perfil de consumo, Endesa sale ligeramente más barata — apenas 28 céntimos al mes de diferencia entre las dos mejores opciones de cada una, prácticamente un empate técnico. La diferencia real depende de tu potencia contratada y tu consumo exacto por periodos: compruébalo con tus propios datos en el <a href="/comparador" style="color:var(--primary);text-decoration:underline">comparador</a>.</p>
+
+      <h2 id="tipos-tarifa">3. Fijo vs 3 Periodos: qué tarifa elegir en cada una</h2>
+      <p>Aquí está el dato que más sorprende: en <a href="/companias/endesa" style="color:var(--primary);text-decoration:underline">Endesa</a> da casi igual elegir tarifa fija o de 3 periodos (84,15 € vs 83,81 €), pero en <a href="/companias/iberdrola" style="color:var(--primary);text-decoration:underline">Iberdrola</a> la diferencia es enorme: su tarifa fija "Plan Online" sale más de un 15% más cara que su propia tarifa de 3 periodos para este mismo consumo. Si vas a contratar con Iberdrola, la tarifa de 3 periodos es casi siempre la opción más razonable, salvo que no puedas desplazar nada de consumo fuera de las horas punta.</p>
+
+      <h2 id="permanencia-excedentes">4. Permanencia y excedentes solares</h2>
+      <p>Ninguna de las tarifas comparadas de Iberdrola o Endesa tiene <strong>permanencia</strong>: puedes darte de baja cuando quieras sin penalización. En excedentes de autoconsumo solar, las tarifas de Iberdrola aquí comparadas publican un precio de compensación fijo de 0,03 €/kWh; en las tarifas de Endesa comparadas no hay compensación de excedentes publicada. Si tienes placas solares, revisa la página de cada compañía antes de decidir, porque este punto puede cambiar entre tarifas de la misma compañía.</p>
+
+      <h2 id="ocu">5. Lo que dice la OCU</h2>
+      <p>Más allá del precio, la <a href="https://www.ocu.org/organizacion/prensa/notas-de-prensa/2026/encuestasatisfcomgasyluz071026" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">encuesta de satisfacción de la OCU publicada el 7 de octubre de 2026</a> — realizada entre 2.813 socios y simpatizantes de la organización — sitúa a <strong>Endesa como la peor valorada de todo el estudio, con 48 puntos sobre 100</strong>, exactamente la mitad que la cooperativa mejor valorada (Som Energía, con 96 puntos). <strong>Iberdrola Clientes</strong>, junto con Naturgy, "apenas supera el aprobado" según la propia nota de prensa de la OCU.</p>
+      <p>Conviene matizar qué mide este dato: es una encuesta de satisfacción (atención al cliente, resolución de incidencias, claridad de la información) entre socios de la OCU, no un ranking de precios ni una muestra representativa de todos los clientes de cada compañía. Aun así, es la fuente más reciente y citable que existe sobre este tema.</p>
+
+      <h2 id="preguntas">6. Preguntas frecuentes</h2>
+      <p><strong>¿Son lo mismo Iberdrola y Endesa?</strong><br/>No, son dos empresas distintas y competidoras, cada una con su propia red y sus propias tarifas.</p>
+      <p><strong>¿Qué es más barato, Iberdrola o Endesa?</strong><br/>Para un consumo medio (300 kWh/mes, 4,6 kW), la tarifa más barata de Endesa cuesta unos 83,81 €/mes frente a los 84,09 €/mes de la mejor tarifa de Iberdrola — una diferencia mínima. Compara con tu consumo real en el comparador.</p>
+      <p><strong>¿Cuál es la mejor compañía de luz según la OCU?</strong><br/>En la encuesta de satisfacción de la OCU de octubre de 2026, la cooperativa Som Energía obtiene la mejor puntuación (96/100); Endesa obtiene la peor de las compañías citadas (48/100), e Iberdrola Clientes y Naturgy "apenas superan el aprobado".</p>
+
+      <h2 id="veredicto">7. Veredicto</h2>
+      <p>En precio puro, para un consumo medio, Iberdrola y Endesa están prácticamente empatadas — la diferencia real para tu caso depende de tu potencia y tu consumo exacto, no de la marca. Donde sí hay una diferencia clara es en la satisfacción declarada por los clientes según la última encuesta de la OCU, donde Endesa queda peor valorada. Antes de decidir, <a href="/comparador" style="color:var(--primary);text-decoration:underline">sube tu factura al comparador</a> y compara ambas — junto con el resto de compañías de nuestro catálogo — con tu consumo real, no con un perfil medio.</p>
+    `,
+  },
 ];
