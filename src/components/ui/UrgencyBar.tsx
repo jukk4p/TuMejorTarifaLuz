@@ -71,8 +71,8 @@ function MiniChart({
               className={`w-[8px] sm:w-[10px] rounded-t-[1.5px] ${barColor} transition-all duration-500`}
               style={{ height: `${Math.max(heightPct * 0.35, 4)}px` }}
             />
-            <span className={`text-[8px] leading-none select-none transition-colors ${
-              isNow ? 'text-primary font-bold' : 'text-transparent'
+            <span className={`text-[11px] leading-none select-none transition-colors ${
+              isNow ? 'text-[#14B8A6] font-bold' : 'text-transparent'
             }`}>
               {isNow ? String(hour).padStart(2, '0') : '.'}
             </span>
@@ -127,12 +127,12 @@ export default function UrgencyBar() {
                 <Zap size={24} className="text-primary opacity-90" />
               </div>
               <div className="flex flex-col">
-                <span className="text-[10px] font-black text-[#94A3B8] uppercase tracking-widest leading-none mb-2">Precio ahora</span>
+                <span className="text-[11px] font-black text-[#94A3B8] uppercase tracking-widest leading-none mb-2">Precio ahora</span>
                 <span className="text-2xl lg:text-3xl font-900 text-[#F1F5F9] tracking-tight leading-none">
                   {prices.current.toFixed(4)}
                   <span className="ml-2 text-xs text-[#94A3B8] font-bold uppercase tracking-tighter">€/kWh</span>
                 </span>
-                <p className={`text-[10px] font-bold mt-1.5 uppercase tracking-wider ${zone.className}`}>
+                <p className={`text-[11px] font-bold mt-1.5 uppercase tracking-wider ${zone.className}`}>
                   {zone.label}
                 </p>
               </div>
@@ -156,7 +156,7 @@ export default function UrgencyBar() {
             </p>
             <p className="text-[11px] lg:text-[12px] text-[#CBD5E1] font-medium leading-snug">
               {copy.subtext}{' '}
-              <Link href="/precio-luz-hoy" className="text-primary hover:text-primary-hover font-bold transition-colors inline-flex items-center gap-1 group/link">
+              <Link href="/precio-luz-hoy" className="text-[#14B8A6] hover:text-[#2DD4BF] font-bold transition-colors inline-flex items-center gap-1 group/link">
                 Ver detalle horario <ArrowRight size={10} className="transition-transform group-hover/link:translate-x-0.5" />
               </Link>
             </p>
@@ -169,7 +169,7 @@ export default function UrgencyBar() {
               href="/comparador?mode=upload" 
               className="w-full md:w-auto inline-flex items-center justify-center gap-3 px-8 lg:px-10 py-4 bg-primary text-white font-semibold text-[13px] rounded-2xl shadow-xl shadow-primary/25 hover:scale-105 active:scale-95 transition-all text-center"
             >
-              Comparar mi tarifa
+              Subir mi factura
               <ArrowRight size={18} />
             </Link>
 

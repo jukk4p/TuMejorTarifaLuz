@@ -8,6 +8,11 @@ const SupportSection = next_dynamic(() => import("@/components/ui/SupportSection
   ssr: false,
 });
 
+const DonationCard = next_dynamic(() => import("@/components/ui/DonationCard"), {
+  ssr: false,
+  loading: () => <div className="border rounded-[2rem] min-h-[380px]" style={{ background: 'var(--color-section-muted)', borderColor: 'var(--color-border)' }} />
+});
+
 const UrgencyBar = next_dynamic(() => import("@/components/ui/UrgencyBar"), {
   ssr: true, // Enable SSR for the bar itself, fetch happens on client
   loading: () => <ElectricityPriceSkeleton />
@@ -15,6 +20,10 @@ const UrgencyBar = next_dynamic(() => import("@/components/ui/UrgencyBar"), {
 
 export function DeferredSupportSection() {
   return <SupportSection />;
+}
+
+export function DeferredDonationCard() {
+  return <DonationCard />;
 }
 
 export function DeferredUrgencyBar() {

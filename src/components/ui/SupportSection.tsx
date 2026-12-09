@@ -96,11 +96,11 @@ export default function SupportSection() {
                         </div>
                         <div className="flex flex-col text-left min-w-0 flex-1">
                             <span className="text-sm font-900 text-text-primary tracking-tight">{platform.name}</span>
-                            <span className="text-[10px] text-text-muted dark:text-text-secondary font-bold uppercase tracking-widest">{platform.description}</span>
+                            <span className={`text-[11px] font-bold uppercase tracking-widest ${platform.recommend ? 'text-text-secondary' : 'text-text-muted dark:text-text-secondary'}`}>{platform.description}</span>
                         </div>
                         {platform.recommend && (
                             <div className="px-2.5 py-1 bg-primary/10 border border-primary/20 rounded-full hidden sm:block shrink-0">
-                                <span className="text-[10px] font-black text-primary uppercase tracking-widest">Recomendado</span>
+                                <span className="text-[11px] font-black text-primary uppercase tracking-widest">Recomendado</span>
                             </div>
                         )}
                         <div className="ml-auto flex items-center justify-center w-6 h-6 rounded-full bg-border/20 group-hover/item:bg-primary/10 transition-colors">

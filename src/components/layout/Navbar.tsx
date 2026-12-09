@@ -85,16 +85,30 @@ export default function Navbar() {
                         <Link href="/tarifas" className="text-[14px] font-500 text-text-secondary hover:text-primary transition-colors">Tarifas</Link>
                         
                         {/* Companies Dropdown */}
-                        <div className="relative group">
-                            <button 
+                        <div
+                            className="relative group"
+                            onBlur={(e) => {
+                                if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                                    setIsCompaniesOpen(false);
+                                }
+                            }}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Escape' && isCompaniesOpen) {
+                                    setIsCompaniesOpen(false);
+                                    (e.currentTarget.querySelector('button') as HTMLButtonElement | null)?.focus();
+                                }
+                            }}
+                        >
+                            <button
                                 className="flex items-center gap-1.5 text-[14px] font-500 text-text-secondary group-hover:text-primary transition-colors h-20"
                                 aria-haspopup="menu"
                                 aria-expanded={isCompaniesOpen}
+                                onClick={() => setIsCompaniesOpen((open) => !open)}
                             >
-                                Compañías <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
+                                Compañías <ChevronDown size={14} className={`transition-transform duration-300 ${isCompaniesOpen ? 'rotate-180' : 'group-hover:rotate-180'}`} />
                             </button>
-                            
-                            <div className="absolute top-[calc(100%-8px)] left-1/2 -translate-x-1/2 w-[320px] bg-surface border border-border rounded-2xl p-4 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 z-50">
+
+                            <div className={`absolute top-[calc(100%-8px)] left-1/2 -translate-x-1/2 w-[320px] bg-surface border border-border rounded-2xl p-4 shadow-2xl transition-all duration-300 z-50 ${isCompaniesOpen ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0'}`}>
                                 <div className="grid grid-cols-2 gap-2">
                                     {COMPANIES.map((company) => (
                                         <Link 

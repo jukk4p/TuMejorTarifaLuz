@@ -8,8 +8,8 @@ import JsonLd, { webAppSchema, getBreadcrumbSchema } from "@/components/seo/Json
 // Client-side wrappers for dynamic components to resolve Server Component build errors
 import { Footer, DynamicHeroCard, DynamicHeroSavings, PremiumTiltCard } from "@/components/ui/HomeClientComponents";
 
-import { DeferredSupportSection, DeferredUrgencyBar } from "@/components/ui/DeferredHomeSections";
-import { CloudUpload, TrendingDown, FileText, FileSearch, Brain, PiggyBank, ChevronDown, Newspaper, ArrowRight, UserPlus, CheckCircle, Bell, BarChart3, History as HistoryIcon, TrendingUp, Heart, Search, Zap, ArrowDownRight, ArrowUpRight, Calendar, Trophy, Gauge, Building2 } from "lucide-react";
+import { DeferredDonationCard, DeferredUrgencyBar } from "@/components/ui/DeferredHomeSections";
+import { CloudUpload, TrendingDown, FileText, FileSearch, Brain, PiggyBank, ChevronDown, ArrowRight, UserPlus, CheckCircle, Bell, BarChart3, History as HistoryIcon, TrendingUp, Heart, Search, Zap, ArrowDownRight, ArrowUpRight, Calendar, Trophy, Gauge, Building2 } from "lucide-react";
 import { getElectricityPrices } from "@/lib/energy-prices";
 import { FadeIn, FadeInStagger } from "@/components/layout/FadeIn";
 import tariffsData from "@/lib/data.json";
@@ -111,13 +111,13 @@ export default async function Home() {
                     className="font-heading text-4xl md:text-6xl lg:text-[72px] xl:text-[96px] font-900 leading-[0.92] tracking-[-0.05em]"
                     style={{ color: 'var(--color-text-heading)' }}
                   >
-                    Compara <span className="bg-gradient-to-r from-primary to-savings bg-clip-text text-transparent italic pr-1">tarifas de luz</span> gratis
+                    Compara <span className="text-primary italic pr-1">tarifas de luz</span> gratis
                   </h1>
                   <DynamicHeroSavings />
                 </div>
 
                 <p
-                  className="font-body text-lg md:text-xl font-normal max-w-xl lg:max-w-none leading-relaxed text-pretty mx-auto lg:mx-0 opacity-70"
+                  className="font-body text-lg md:text-xl font-normal max-w-xl lg:max-w-none leading-relaxed text-pretty mx-auto lg:mx-0"
                   style={{ color: 'var(--color-text-muted)' }}
                 >
                   Analizamos tu consumo real en segundos. Sube tu factura o introduce tus datos y obtén el mejor precio del mercado <strong>sin llamadas comerciales</strong> ni letra pequeña.
@@ -165,7 +165,7 @@ export default async function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn className="text-center max-w-3xl mx-auto mb-12">
               <h2 className="font-heading text-3xl font-semibold text-text-primary mb-4">¿Cómo funciona nuestro comparador?</h2>
-              <p className="text-lg text-text-secondary">Nuestro proceso inteligente elimina la complejidad de las facturas de luz en tres pasos sencillos.</p>
+              <p className="text-lg text-text-secondary">Nuestro proceso inteligente elimina la complejidad de tu factura en tres pasos sencillos.</p>
             </FadeIn>
             <FadeInStagger className="grid md:grid-cols-3 gap-12 relative">
               <div className="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-surface-2 -z-0"></div>
@@ -269,7 +269,7 @@ export default async function Home() {
                     href="/comparador?mode=upload"
                     className="inline-flex items-center justify-center w-full sm:w-auto px-10 py-5 bg-primary text-white font-black uppercase tracking-widest text-[11px] rounded-2xl shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all text-center"
                   >
-                    Sube tu factura ahora
+                    Subir mi factura y ahorrar
                     <CloudUpload size={18} className="ml-3" />
                   </Link>
                 </div>
@@ -345,10 +345,10 @@ export default async function Home() {
                   {/* Top bar, mirrors the results header in /comparador */}
                   <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-border bg-surface-2/40">
                     <div className="min-w-0">
-                      <p className="text-[8px] font-black text-text-muted uppercase tracking-[0.2em] mb-0.5">Análisis de resultados</p>
+                      <p className="text-[11px] font-black text-primary uppercase tracking-[0.15em] mb-0.5">Ejemplo ilustrativo</p>
                       <p className="text-[12px] font-black text-text-primary truncate">Ahorro estimado: <span className="text-primary">58,20 €</span>/año</p>
                     </div>
-                    <span className="px-2.5 py-1 bg-primary text-white text-[9px] font-black rounded-full uppercase tracking-wide shrink-0">Guardar</span>
+                    <span className="px-2.5 py-1 bg-primary text-white text-[11px] font-black rounded-full uppercase tracking-wide shrink-0">Guardar</span>
                   </div>
 
                   {/* Stat cards row */}
@@ -356,17 +356,17 @@ export default async function Home() {
                     <div className="bg-surface-2/50 border border-border rounded-xl p-2.5">
                       <FileText size={13} className="text-primary mb-1.5" />
                       <p className="text-[13px] font-black text-text-primary tracking-tighter">65,15€</p>
-                      <span className="text-[7px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full inline-block mt-1 whitespace-nowrap">↓4,85€/mes</span>
+                      <span className="text-[11px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full inline-block mt-1 whitespace-nowrap">↓4,85€/mes</span>
                     </div>
                     <div className="bg-surface-2/50 border border-border rounded-xl p-2.5">
                       <Calendar size={13} className="text-orange-500 mb-1.5" />
                       <p className="text-[13px] font-black text-text-primary tracking-tighter">781,80€</p>
-                      <span className="text-[7px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full inline-block mt-1 whitespace-nowrap">58,20€/año</span>
+                      <span className="text-[11px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full inline-block mt-1 whitespace-nowrap">58,20€/año</span>
                     </div>
                     <div className="bg-surface-2/50 border border-border rounded-xl p-2.5">
                       <Trophy size={13} className="text-orange-500 mb-1.5" />
                       <p className="text-[13px] font-black text-text-primary tracking-tighter">0,1043</p>
-                      <span className="text-[7px] font-black text-text-muted uppercase tracking-widest block mt-1 truncate">Energya VM</span>
+                      <span className="text-[11px] font-black text-text-secondary uppercase tracking-widest block mt-1 truncate">Energya VM</span>
                     </div>
                   </div>
 
@@ -374,8 +374,8 @@ export default async function Home() {
                   <div className="px-5 pb-4">
                     <div className="flex items-center justify-between gap-3 py-2 border-b border-border/50">
                       <div className="min-w-0">
-                        <p className="text-[8px] font-black text-text-muted uppercase tracking-widest">Tu situación actual</p>
-                        <p className="text-[10px] font-black text-text-secondary uppercase tracking-tight">Referencia base</p>
+                        <p className="text-[11px] font-black text-text-muted uppercase tracking-widest">Tu situación actual</p>
+                        <p className="text-[11px] font-black text-text-secondary uppercase tracking-tight">Referencia base</p>
                       </div>
                       <p className="text-[13px] font-black text-text-secondary shrink-0">70,00€</p>
                     </div>
@@ -384,13 +384,13 @@ export default async function Home() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
                           <span className="font-heading font-black text-[12px] text-text-primary uppercase tracking-tight truncate">Fórmula 24h</span>
-                          <span className="bg-primary/10 text-primary border border-primary/20 text-[7px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-tighter shrink-0">Mejor opción</span>
+                          <span className="bg-primary/10 text-primary border border-primary/20 text-[11px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-tighter shrink-0">Mejor opción</span>
                         </div>
-                        <span className="text-[9px] font-black text-text-muted uppercase tracking-widest">Energya VM</span>
+                        <span className="text-[11px] font-black text-text-muted uppercase tracking-widest">Energya VM</span>
                       </div>
                       <div className="text-right shrink-0">
                         <p className="font-heading font-black text-sm text-text-primary tracking-tighter">65,15€</p>
-                        <span className="inline-flex items-center gap-1 text-[9px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full">
                           <ArrowDownRight size={9} /> 4,85€
                         </span>
                       </div>
@@ -399,11 +399,11 @@ export default async function Home() {
                     <div className="flex items-center justify-between gap-3 py-2">
                       <div className="min-w-0">
                         <span className="font-heading font-black text-[12px] text-text-primary uppercase tracking-tight block truncate">Fórmula Fija 3P</span>
-                        <span className="text-[9px] font-black text-text-muted uppercase tracking-widest">Energya VM</span>
+                        <span className="text-[11px] font-black text-text-muted uppercase tracking-widest">Energya VM</span>
                       </div>
                       <div className="text-right shrink-0">
                         <p className="font-heading font-black text-sm text-text-primary tracking-tighter">70,74€</p>
-                        <span className="inline-flex items-center gap-1 text-[9px] font-black text-rose-500 bg-rose-500/10 px-1.5 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-black text-rose-700 bg-rose-500/10 px-1.5 py-0.5 rounded-full">
                           <ArrowUpRight size={9} /> 0,74€
                         </span>
                       </div>
@@ -416,8 +416,8 @@ export default async function Home() {
                     <div className="relative z-10">
                       <div className="flex items-center justify-between mb-3.5 gap-3">
                         <div className="min-w-0">
-                          <p className="text-[8px] font-black text-white/50 uppercase tracking-[0.2em] mb-0.5">Análisis técnico</p>
-                          <p className="text-[11px] font-bold text-white/90 truncate">Energya VM · Fórmula 24h</p>
+                          <p className="text-[11px] font-black text-white/50 uppercase tracking-[0.15em] mb-0.5">Análisis técnico</p>
+                          <p className="text-xs font-bold text-white/90 truncate">Energya VM · Fórmula 24h</p>
                         </div>
                         <p className="font-heading font-900 text-lg text-savings tracking-tighter shrink-0">65,15<span className="text-xs ml-0.5 opacity-70">€</span></p>
                       </div>
@@ -433,7 +433,7 @@ export default async function Home() {
                           <div key={item.label} className="border-l-2 border-white/20 pl-2">
                             <div className="flex items-center gap-1 mb-1 text-white/70">
                               {item.icon}
-                              <span className="text-[7px] font-black uppercase tracking-widest truncate">{item.label}</span>
+                              <span className="text-[11px] font-black uppercase tracking-widest truncate">{item.label}</span>
                             </div>
                             <p className="text-[12px] font-black text-white">{item.val}</p>
                           </div>
@@ -452,10 +452,6 @@ export default async function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl space-y-4">
-                <div className="flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-xs">
-                  <Newspaper size={14} />
-                  Blog & Noticias
-                </div>
                 <h2 className="font-heading text-3xl font-semibold text-text-primary tracking-tight">Consejos para ahorrar en tu recibo</h2>
                 <p className="text-lg text-text-secondary leading-relaxed">Aprende a navegar el mercado eléctrico con la información de nuestros expertos.</p>
               </div>
@@ -466,7 +462,7 @@ export default async function Home() {
                 <FadeIn key={post.id} delay={0.1 * index}>
                   <PremiumTiltCard className="h-full">
                     <Link href={`/blog/${post.slug}`} className="group premium-card premium-3d-card p-8 flex flex-col h-full hover:shadow-2xl transition-all duration-500 border border-border">
-                      <p className="font-body text-xs font-normal opacity-60 text-text-muted uppercase tracking-widest mb-6">{post.date}</p>
+                      <p className="font-body text-xs font-normal text-text-muted uppercase tracking-widest mb-6">{post.date}</p>
                       <h3 className="font-heading text-lg font-semibold text-text-primary mb-4 group-hover:text-primary transition-colors leading-tight h-[3.5rem] overflow-hidden line-clamp-2">{post.title}</h3>
                       <div className="aspect-video mb-6 rounded-xl overflow-hidden bg-surface-2">
                         <Image src={post.image} alt={post.title} width={400} height={225} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -582,7 +578,7 @@ export default async function Home() {
 
                 <div className="space-y-5">
                   <h3 className="text-4xl md:text-5xl font-900 leading-[1.1] tracking-tight" style={{ color: 'var(--color-text-heading)' }}>
-                    Un comparador <span className="text-primary italic">libre de intereses</span> para familias reales
+                    Un comparador <span className="text-primary italic">libre de intereses</span><br />para familias reales
                   </h3>
                   <p className="text-lg leading-relaxed font-medium" style={{ color: 'var(--color-text-body)' }}>
                     TuMejorTarifaLuz nació con un propósito claro: democratizar el acceso a la energía barata sin intereses comerciales. <strong>No pertenecemos a ninguna eléctrica</strong> — nos sostenemos únicamente con donaciones voluntarias de usuarios satisfechos como tú.
@@ -610,10 +606,10 @@ export default async function Home() {
                     <HistoryIcon size={20} className="rotate-180" />
                   </div>
                   <p className="text-base font-bold italic leading-relaxed" style={{ color: 'var(--color-text-body)' }}>
-                    Si el comparador te ha ahorrado dinero, tu donación ayuda a que más familias puedan seguir usando este servicio gratuito y sin publicidad.
+                    Si el comparador te ha ahorrado dinero, tu donación ayuda a que más familias puedan seguir usándolo gratis y sin publicidad.
                   </p>
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 bg-primary/10 text-primary rounded-full flex items-center justify-center text-[10px] font-black tracking-tighter border border-primary/20">
+                    <div className="w-9 h-9 bg-primary/10 text-primary rounded-full flex items-center justify-center text-[11px] font-black tracking-tighter border border-primary/20">
                       TM
                     </div>
                     <p className="text-xs font-bold" style={{ color: 'var(--color-text-muted)' }}>
@@ -622,29 +618,8 @@ export default async function Home() {
                   </div>
                 </div>
 
-                {/* Donation Card */}
-                <div
-                  className="border rounded-[2rem] overflow-hidden flex flex-col shadow-sm"
-                  style={{ background: 'var(--color-section-muted)', borderColor: 'var(--color-border)' }}
-                >
-                  <div className="px-6 md:px-8 pt-6 pb-4 border-b" style={{ borderColor: 'var(--color-border)' }}>
-                    <div className="space-y-1 text-center sm:text-left">
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: 'var(--color-text-muted)' }}>Apoya el proyecto</p>
-                      <p className="text-lg font-900" style={{ color: 'var(--color-text-heading)' }}>Si te ha ahorrado dinero, devuelve un poco</p>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <DeferredSupportSection />
-                  </div>
-                  <div
-                    className="px-6 py-3 border-t flex justify-center text-center"
-                    style={{ borderColor: 'var(--color-border)' }}
-                  >
-                    <p className="text-[10px] font-bold uppercase tracking-[0.05em]" style={{ color: 'var(--color-text-muted)' }}>
-                      Pago seguro · Sin suscripción · Gracias por apoyar
-                    </p>
-                  </div>
-                </div>
+                {/* Donation Card (or a try-it-first nudge for new visitors) */}
+                <DeferredDonationCard />
               </FadeIn>
 
             </div>
@@ -665,7 +640,7 @@ export default async function Home() {
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Link href="/comparador?mode=upload" className="px-10 py-5 bg-primary text-white font-body font-bold rounded-xl hover:bg-primary-hover transition-all shadow-lg shadow-black/10 hover:scale-105 active:scale-95 duration-200 text-[15px]">
-                Comenzar análisis gratuito
+                Subir mi factura y ahorrar
               </Link>
               <Link href="/tarifas" className="px-10 py-5 bg-white/10 border border-white/20 text-[#CBD5E1] font-body font-bold rounded-xl hover:bg-white/20 transition-all text-[15px]">
                 Ver tarifas actuales

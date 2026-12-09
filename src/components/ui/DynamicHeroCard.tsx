@@ -106,15 +106,15 @@ export default function DynamicHeroCard() {
                {/* Header Preview */}
                <div className="px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-10 pb-4 sm:pb-6 md:pb-8 flex items-center justify-between" style={{ background: 'linear-gradient(to bottom, color-mix(in srgb, var(--primary) 5%, transparent), transparent)' }}>
                  <div className="space-y-1 md:space-y-1.5">
-                    <p className="text-[10px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-subtle)' }}>Tu potencial de</p>
+                    <p className="text-[11px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Tu potencial de</p>
                      <div className="text-sm sm:text-base md:text-lg font-black tracking-tight flex items-center gap-2" style={{ color: 'var(--color-text-heading)' }}>
                       Ahorro real
                       <span className="w-1.5 h-1.5 rounded-full bg-primary opacity-80 transition-opacity"></span>
                     </div>
                  </div>
-                 <div className="px-3 md:px-4 py-1.5 md:py-2 border border-border rounded-full flex items-center gap-1.5 md:gap-2.5 bg-surface-2/60">
-                    <div className="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-savings opacity-80 transition-opacity"></div>
-                    <span className="text-[10px] md:text-xs font-semibold text-text-muted">Optimizado hoy</span>
+                 <div className="px-3 md:px-4 py-1.5 md:py-2 border border-primary/30 rounded-full flex items-center gap-1.5 md:gap-2.5 bg-primary/10">
+                    <Info size={11} className="text-primary opacity-80" />
+                    <span className="text-[11px] md:text-xs font-semibold text-primary">Ejemplo ilustrativo</span>
                  </div>
                </div>
 
@@ -123,13 +123,13 @@ export default function DynamicHeroCard() {
                <div className="p-5 sm:p-8 md:p-10 space-y-6 md:space-y-10">
                  <div className="flex items-start justify-between gap-3 sm:gap-6 relative">
                     <div className="flex-1 space-y-3 md:space-y-5 text-center">
-                       <p className="text-[10px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Tarifa actual</p>
+                       <p className="text-[11px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Tarifa actual</p>
                        <div className="mx-auto h-14 md:h-20 w-32 md:w-40 bg-surface border border-border/50 rounded-2xl flex items-center justify-center p-3 md:p-4">
                           <Image src="/logos/logo_iberdrola.png" alt="Iberdrola" width={217} height={163} className="object-contain h-auto w-auto max-h-full scale-[1.6]" priority sizes="(max-width: 768px) 100px, 120px" />
                        </div>
                        <div className="flex items-baseline gap-1 md:gap-1.5 justify-center">
                           <span className="text-xl sm:text-3xl md:text-4xl font-900 tracking-tight" style={{ color: 'var(--color-text-heading)' }}>0,135</span>
-                          <span className="text-[9px] md:text-sm font-bold opacity-60" style={{ color: 'var(--color-text-muted)' }}>€/kWh*</span>
+                          <span className="text-[11px] md:text-sm font-bold" style={{ color: 'var(--color-text-muted)' }}>€/kWh*</span>
                        </div>
                     </div>
 
@@ -144,13 +144,13 @@ export default function DynamicHeroCard() {
                     </div>
 
                     <div className="flex-1 space-y-3 md:space-y-5 text-center">
-                       <p className="text-[10px] md:text-xs font-semibold tracking-wide text-savings-text">Recomendada</p>
+                       <p className="text-[11px] md:text-xs font-semibold tracking-wide text-savings-text">Recomendada</p>
                        <div className="mx-auto h-14 md:h-20 w-32 md:w-40 bg-surface border border-primary/20 rounded-2xl flex items-center justify-center p-3 md:p-4">
                           <Image src="/logos/logo_imaginaenergia.png" alt="Imagina" width={260} height={240} className="object-contain h-auto w-auto max-h-full scale-140" priority sizes="(max-width: 768px) 100px, 120px" />
                        </div>
                        <div className="flex items-baseline gap-1 md:gap-1.5 justify-center">
                           <span className="text-xl sm:text-3xl md:text-4xl font-900 tracking-tight text-savings-text">0,108</span>
-                          <span className="text-[9px] md:text-sm font-bold opacity-60 text-savings-text/60">€/kWh*</span>
+                          <span className="text-[11px] md:text-sm font-bold text-savings-text">€/kWh*</span>
                        </div>
                     </div>
                  </div>
@@ -191,7 +191,7 @@ export default function DynamicHeroCard() {
                {/* Active Header */}
                <div className="px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-10 pb-4 sm:pb-6 md:pb-8 flex items-center justify-between" style={{ background: 'linear-gradient(to bottom, color-mix(in srgb, var(--primary) 8%, transparent), transparent)' }}>
                  <div className="space-y-1">
-                    <p className="text-[10px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-subtle)' }}>Análisis personalizado</p>
+                    <p className="text-[11px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Análisis personalizado</p>
                      <div className="text-sm sm:text-base md:text-lg font-black tracking-tight flex items-center gap-2 text-primary">
                       Comparativa completada
                       <span className="w-1.5 h-1.5 rounded-full bg-primary opacity-80" />
@@ -199,7 +199,7 @@ export default function DynamicHeroCard() {
                  </div>
                  <div className="px-3 md:px-4 py-1.5 md:py-2 border border-border rounded-full flex items-center gap-1.5 md:gap-2.5 bg-surface-2/60">
                     <div className="w-1.5 md:w-2 h-1.5 md:h-2 rounded-full bg-savings"></div>
-                    <span className="text-[10px] md:text-xs font-semibold text-text-muted">Datos reales</span>
+                    <span className="text-[11px] md:text-xs font-semibold text-text-muted">Datos reales</span>
                  </div>
                </div>
 
@@ -214,7 +214,7 @@ export default function DynamicHeroCard() {
                       transition={{ delay: 0.2 }}
                       className="flex-1 space-y-3 md:space-y-5 text-center"
                     >
-                       <p className="text-[10px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Situación actual</p>
+                       <p className="text-[11px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Situación actual</p>
                        <div className="mx-auto h-12 md:h-20 w-[105px] sm:w-32 md:w-40 bg-surface border border-border/50 rounded-2xl flex items-center justify-center p-2 md:p-4">
                           {data.current.logo ? (
                             <Image 
@@ -227,12 +227,12 @@ export default function DynamicHeroCard() {
                                sizes="(max-width: 768px) 80px, 100px"
                              />
                           ) : (
-                            <span className="text-[10px] font-black uppercase">{data.current.company}</span>
+                            <span className="text-[11px] font-black uppercase">{data.current.company}</span>
                           )}
                        </div>
                        <div className="flex items-baseline gap-1 md:gap-1.5 justify-center">
                           <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight"><AnimatedNumber value={data.current.price} precision={3} /></span>
-                          <span className="text-[9px] md:text-xs font-bold opacity-60">€/kWh</span>
+                          <span className="text-[11px] md:text-xs font-bold" style={{ color: 'var(--color-text-muted)' }}>€/kWh</span>
                        </div>
                     </motion.div>
 
@@ -254,7 +254,7 @@ export default function DynamicHeroCard() {
                       transition={{ delay: 0.4 }}
                       className="flex-1 space-y-3 md:space-y-5 text-center"
                     >
-                       <p className="text-[10px] md:text-xs font-semibold tracking-wide text-savings-text">Top recomendada</p>
+                       <p className="text-[11px] md:text-xs font-semibold tracking-wide text-savings-text">Top recomendada</p>
                        <motion.div
                         whileHover={{ y: -5 }}
                         className="mx-auto h-12 md:h-20 w-[105px] sm:w-32 md:w-40 bg-surface border border-primary/20 rounded-2xl flex items-center justify-center p-2 md:p-4"
@@ -270,12 +270,12 @@ export default function DynamicHeroCard() {
                                sizes="(max-width: 768px) 70px, 90px"
                              />
                           ) : (
-                            <span className="text-[10px] font-black uppercase text-primary">{data.recommended.company}</span>
+                            <span className="text-[11px] font-black uppercase text-primary">{data.recommended.company}</span>
                           )}
                        </motion.div>
                        <div className="flex items-baseline gap-1 md:gap-1.5 justify-center">
                           <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-primary"><AnimatedNumber value={data.recommended.price} precision={3} /></span>
-                          <span className="text-[9px] md:text-xs font-bold opacity-60 text-primary/60">€/kWh</span>
+                          <span className="text-[11px] md:text-xs font-bold text-primary">€/kWh</span>
                        </div>
                     </motion.div>
                  </div>
@@ -312,7 +312,7 @@ export default function DynamicHeroCard() {
                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
                         <History size={14} className="text-primary" />
                      </div>
-                     <p className="text-[10px] md:text-xs font-medium text-text-muted">Personalizado hace {Math.round((Date.now() - data.timestamp) / 1000 / 60)} min</p>
+                     <p className="text-[11px] md:text-xs font-medium text-text-muted">Personalizado hace {Math.round((Date.now() - data.timestamp) / 1000 / 60)} min</p>
                   </div>
                   <motion.button
                     whileHover={{ x: 3 }}

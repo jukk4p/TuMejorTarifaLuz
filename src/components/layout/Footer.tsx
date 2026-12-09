@@ -107,8 +107,8 @@ export default function Footer() {
                                     />
                                 </div>
                             </div>
-                            <span className="text-xl font-900 tracking-tight text-[#F1F5F9] group-hover:text-primary transition-colors">
-                                TuMejorTarifa<span className="text-primary">Luz</span>
+                            <span className="text-xl font-900 tracking-tight text-[#F1F5F9] group-hover:text-[#2DD4BF] transition-colors">
+                                TuMejorTarifa<span className="text-[#14B8A6]">Luz</span>
                             </span>
                         </Link>
                         <p className="text-[13px] text-[#94A3B8] leading-relaxed max-w-[280px]">
