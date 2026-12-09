@@ -2,7 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import Image from "next/image";
-import { blogPosts } from "@/lib/blogData";
+import { blogPosts, renderPostContent } from "@/lib/blogData";
 import { notFound } from "next/navigation";
 import JsonLd, { getBreadcrumbSchema, getArticleSchema } from "@/components/seo/JsonLd";
 import { ChevronRight, Calendar, Clock, ArrowRight } from "lucide-react";
@@ -48,8 +48,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         notFound();
     }
 
-    // Get related posts (excluding current) - 3 posts as requested
-    const relatedPosts = blogPosts.filter((p) => p.id !== post.id).slice(0, 3);
+    // Related posts: prioriza la misma categoría, y rellena con los más recientes
+    const relatedPosts = blogPosts
+        .filter((p) => p.id !== post.id)
+        .sort((a, b) => {
+            const aSameCategory = a.category === post.category ? 0 : 1;
+            const bSameCategory = b.category === post.category ? 0 : 1;
+            if (aSameCategory !== bSameCategory) return aSameCategory - bSameCategory;
+            return new Date(b.date).getTime() - new Date(a.date).getTime();
+        })
+        .slice(0, 3);
 
     return (
         <>
@@ -106,7 +114,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             </Link>
                             <span className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
                                 <Clock size={12} />
-                                {post.readTime} lect.
+                                {post.readTime}
                             </span>
                             <span className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
                                 <Calendar size={12} />
@@ -139,6 +147,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             src={post.image}
                             alt={post.imageAlt}
                             fill
+                            sizes="(max-width: 1024px) 100vw, 896px"
                             className="object-cover group-hover:scale-105 transition-transform duration-1000"
                             priority
                         />
@@ -149,14 +158,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
                     {/* Content */}
                     <article
-                        className="prose prose-lg dark:prose-invert max-w-none 
+                        className="prose prose-lg dark:prose-invert mx-auto
               prose-headings:font-900 prose-headings:tracking-tight prose-headings:text-slate-900 dark:prose-headings:text-white
               prose-h2:text-3xl prose-h2:mb-8 prose-h2:mt-16 prose-h2:border-l-4 prose-h2:border-primary prose-h2:pl-6
               prose-h3:text-xl prose-h3:mt-12
               prose-p:text-slate-600 dark:prose-p:text-slate-400 prose-p:leading-relaxed
               prose-strong:text-slate-900 dark:prose-strong:text-white
               prose-li:text-slate-600 dark:prose-li:text-slate-400"
-                        dangerouslySetInnerHTML={{ __html: post.content }}
+                        dangerouslySetInnerHTML={{ __html: renderPostContent(post.content) }}
                     />
 
                     {/* Author Bio Section */}
@@ -169,7 +178,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             )}
                         </div>
                         <div className="space-y-3">
-                            <h4 className="text-xl font-900 text-text-primary">Acerca del autor: <span className="text-primary">{post.author.name}</span></h4>
+                            <h2 className="text-xl font-900 text-text-primary">Acerca del autor: <span className="text-primary">{post.author.name}</span></h2>
                             <p className="text-sm text-text-secondary leading-relaxed">
                                 {post.author.description}
                             </p>
@@ -183,23 +192,41 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-6">
                         <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">¿Te ha resultado útil? Compártelo:</p>
                         <div className="flex items-center gap-3">
-                            <button className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group" title="Compartir en Facebook">
+                            <a
+                                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://www.tumejortarifaluz.es/blog/${post.slug}`)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group"
+                                title="Compartir en Facebook"
+                            >
                                 <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="group-hover:scale-110 transition-transform" aria-hidden="true">
                                     <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                                 </svg>
-                            </button>
-                            <button className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-black hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group" title="Compartir en X (Twitter)">
+                            </a>
+                            <a
+                                href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://www.tumejortarifaluz.es/blog/${post.slug}`)}&text=${encodeURIComponent(post.title)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-black hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group"
+                                title="Compartir en X (Twitter)"
+                            >
                                 <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="group-hover:scale-110 transition-transform" aria-hidden="true">
                                     <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
                                 </svg>
-                            </button>
-                            <button className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-[#0A66C2] hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group" title="Compartir en LinkedIn">
+                            </a>
+                            <a
+                                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://www.tumejortarifaluz.es/blog/${post.slug}`)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-[#0A66C2] hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group"
+                                title="Compartir en LinkedIn"
+                            >
                                 <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="group-hover:scale-110 transition-transform" aria-hidden="true">
                                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                                     <rect width="4" height="12" x="2" y="9" />
                                     <circle cx="4" cy="4" r="2" />
                                 </svg>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
@@ -208,7 +235,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <div className="flex items-end justify-between mb-10">
                             <div>
                                 <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-4">Sigue aprendiendo</p>
-                                <h3 className="text-3xl md:text-4xl font-900 text-text-primary tracking-tighter">Artículos relacionados</h3>
+                                <h2 className="text-3xl md:text-4xl font-900 text-text-primary tracking-tighter">Artículos relacionados</h2>
                             </div>
                             <Link href="/blog" className="hidden sm:flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary group">
                                 Ver todo el blog
@@ -223,6 +250,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                             src={rPost.image}
                                             alt={rPost.imageAlt}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, 33vw"
                                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                         <div className="absolute top-4 left-4">
@@ -236,9 +264,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                             <Clock size={10} />
                                             {rPost.readTime}
                                         </div>
-                                        <h4 className="text-lg font-900 text-text-primary group-hover:text-primary transition-colors leading-tight">
+                                        <h3 className="text-lg font-900 text-text-primary group-hover:text-primary transition-colors leading-tight">
                                             {rPost.title}
-                                        </h4>
+                                        </h3>
                                     </div>
                                 </Link>
                             ))}

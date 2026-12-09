@@ -26,10 +26,15 @@ export interface BlogPost {
   faqData?: { question: string; answer: string }[];
 }
 
+// El contenido se escribe como HTML, pero a veces queda sintaxis Markdown (**negrita**)
+// sin convertir. La normalizamos aquí para que nunca se renderice como texto literal.
+export function renderPostContent(content: string): string {
+  return content.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+
 export const AUTHOR_IVAN = {
   name: "Iván González",
   description: "Fundador de TuMejorTarifaLuz y especialista en ahorro energético con 2 años de experiencia analizando intensivamente el mercado eléctrico español. Iván traslada su pasión por la transparencia al blog, siendo el responsable de auditar cada comparativa para ayudar a los usuarios a encontrar el ahorro real.",
-  avatar: "/Logo.png",
   social: {
     twitter: "https://twitter.com/tumejortarifaluz",
     linkedin: "https://www.tumejortarifaluz.es/sobre-nosotros"
@@ -55,19 +60,6 @@ export const blogPosts: BlogPost[] = [
     tags: ["Factura", "Conceptos", "CUPS", "2026"],
     content: `
       <p>Entender <strong>cómo leer la factura de la luz</strong> es la habilidad de ahorro más importante que puedes adquirir en 2026. Tras las últimas actualizaciones normativas del sistema eléctrico español, el recibo ha dejado de ser un simple resumen de consumo para convertirse en un documento técnico complejo donde cada sigla, como el <strong>CUPS</strong> o el término de potencia, influye directamente en lo que pagas a final de mes. En esta guía definitiva de 1550 palabras, desglosamos paso a paso la estructura de tu factura para que dejes de ser un espectador y empieces a auditar tu gasto energético con precisión quirúrgica.</p>
-      
-      <h2 id="indice">Índice de la Guía Maestra de Facturación 2026</h2>
-      <ul>
-        <li><a href="#anatomia-factura">📍 Anatomía de tu factura: qué información aparece y dónde</a></li>
-        <li><a href="#cups-dni">🆔 El CUPS: El DNI de tu casa que nunca cambia</a></li>
-        <li><a href="#termino-potencia">⚡ El término de potencia: Analizando el coste fijo</a></li>
-        <li><a href="#termino-energia">💡 El término de energía: Consumo real y discriminación horaria</a></li>
-        <li><a href="#impuestos-cargos">💰 Impuestos y cargos regulados: ¿Dónde va el 45% de tu dinero?</a></li>
-        <li><a href="#excesos-potencia">⚠️ Excesos de potencia y reactiva: Penalizaciones de 2026</a></li>
-        <li><a href="#codigo-qr">📱 El código QR de la CNMC: Tu seguro contra engaños</a></li>
-        <li><a href="#real-estimada">❓ Factura Real vs Estimada: El fin de la incertidumbre</a></li>
-        <li><a href="#checklist-auditoria">🔍 Checklist de Auditoría: 5 puntos críticos antes de pagar</a></li>
-      </ul>
 
       <h2 id="anatomia-factura">1. Anatomía de tu factura: Un mapa para tu ahorro</h2>
       <p>La factura de la luz en este 2026 sigue una estructura rígidamente regulada por la CNMC para garantizar que el consumidor no sea engañado con formatos confusos. Sin embargo, "tener la información" no es lo mismo que "entender la información". La factura se divide fundamentalmente en tres bloques que debes inspeccionar por orden:</p>
@@ -77,7 +69,7 @@ export const blogPosts: BlogPost[] = [
       <h2 id="cups-dni">2. El CUPS: Tu identificador universal</h2>
       <p>El Código Universal de Punto de Suministro (CUPS) es el dato técnica más importante de tu contrato. No cambia aunque cambies de compañía. Empieza por **ES00** y tiene 20 o 22 dígitos. Tener este código a mano te permite consultar tus <a href="/comparador" style="color:var(--primary);text-decoration:underline">curvas de carga reales</a> en la web de la distribuidora, algo vital para saber si realmente te favorece una tarifa PVPC o mercado libre.</p>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Dudas de si te están cobrando bien?</span>
         <span class="cta-title">Analiza tu factura oficial en 30 segundos</span>
         <span class="cta-description">Sube tu PDF y nuestro algoritmo detectará errores de facturación y comparará tu precio con las mejores ofertas de 2026.</span>
@@ -147,17 +139,6 @@ export const blogPosts: BlogPost[] = [
     content: `
       <p>Decidir entre el <strong>mercado libre vs PVPC</strong> es la decisión más crítica para cualquier consumidor eléctrico en España en 2026. Tras la consolidación del nuevo modelo de cálculo del PVPC (Precio Voluntario para el Pequeño Consumidor), el escenario de ahorro ha mutado de forma irreversible. Lo que antes era una tarifa puramente volátil ligada al mercado diario, hoy es un sistema híbrido que protege al pequeño consumidor de los picos de precios internacionales sin renunciar a los beneficios de la generación renovable barata. En esta guía profunda, analizamos los datos reales del último año para que elijas con objetividad y encuentres la mejor <a href="/tarifas" style="color:var(--primary);text-decoration:underline">tarifa eléctrica</a> para tu hogar.</p>
 
-      <h2 id="indice">Índice del Análisis de Mercados 2026</h2>
-      <ul>
-        <li><a href="#que-es-pvpc">📊 El Nuevo PVPC: Estabilidad mediante mercados de futuros</a></li>
-        <li><a href="#mercado-libre-tipos">🏷️ Tipos de Mercado Libre: Fijo, Indexado y Plano</a></li>
-        <li><a href="#comparativa-real">⚖️ Comparativa de Precios 2026: Datos en mano</a></li>
-        <li><a href="#bono-social">💶 El factor determinante: El Bono Social Eléctrico</a></li>
-        <li><a href="#impuestos-carbono">📉 El impacto de la fiscalidad verde en tu recibo</a></li>
-        <li><a href="#estabilidad-vs-ahorro">🛡️ Estabilidad vs Ahorro: ¿Qué perfil tienes tú?</a></li>
-        <li><a href="#como-cambiar">📝 Guía de transición: Cómo saltar de mercado sin errores</a></li>
-      </ul>
-
       <h2 id="que-es-pvpc">1. El Nuevo PVPC: Estabilidad mediante mercados de futuros</h2>
       <p>Desde la reforma de 2024 que culminó con su implementación total en 2026, el PVPC ya no depende exclusivamente del precio del "pool" (mercado diario) hora a hora. El precio regulado ahora se compone de una cesta de precios inteligente que incluye el mercado diario (60%) y los mercados de futuros mensuales, trimestrales y anuales (40%).</p>
       <p>Este cambio técnico es vital: si mañana el gas natural se dispara debido a un conflicto internacional, tu factura de PVPC no subirá drásticamente de un día para otro. Los precios que la comercializadora de referencia ya "compró" en los meses anteriores amortiguan el golpe. No obstante, esto tiene una contrapartida: cuando los precios reales de la luz caen a cero por el exceso de sol y viento (algo muy común en la España de 2026), el usuario de PVPC paga un poco más que quien tiene una tarifa puramente indexada, ya que arrastra el coste de los "futuros" más caros comprados previamente.</p>
@@ -170,7 +151,7 @@ export const blogPosts: BlogPost[] = [
         <li><strong>Tarifas Planas con Cuota:</strong> Compañías como Holaluz o Endesa ofrecen cuotas fijas basadas en tu histórico. Ojo: no son un "todo incluido", a final de año suelen pedir regularizaciones si te has pasado del consumo pactado.</li>
       </ul>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Dudas entre mercado libre o regulado?</span>
         <span class="cta-title">Analiza tu factura oficial en 30 segundos</span>
         <span class="cta-description">Nuestro algoritmo cruza tu consumo real con el coste del PVPC y las 24 mejores ofertas libres para darte el veredicto definitivo.</span>
@@ -178,7 +159,7 @@ export const blogPosts: BlogPost[] = [
       </div>
 
       <h2 id="comparativa-real">3. Comparativa de Precios 2026: ¿Qué es más barato hoy?</h2>
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr>
@@ -254,19 +235,6 @@ export const blogPosts: BlogPost[] = [
 
       <p>En el presente año 2026, nos enfrentamos a un sistema eléctrico altamente digitalizado pero no exento de fallos. Con la total implementación de la telemedida, las facturas estimadas deberían ser algo del pasado, pero errores en los transformadores de zona o cortes en la red de comunicaciones de la distribuidora siguen provocando "sustos" en forma de recibos inflados. En esta guía profunda, desglosamos punto por punto el procedimiento legal que debes seguir para ganar la batalla a la comercializadora y recuperar tu dinero con intereses.</p>
 
-      <h2 id="indice">Índice del Procedimiento Legal de Reclamación 2026</h2>
-      <ul>
-        <li><a href="#cuando-reclamar">⚖️ Casos Ganables: Cuándo tienes la ley de tu parte</a></li>
-        <li><a href="#paso-1-reclamacion">📞 El Paso 1: La Reclamación certificada y el Número de Referencia</a></li>
-        <li><a href="#defensor-cliente">🛡️ El Defensor del Cliente: Tu aliado interno desconocido</a></li>
-        <li><a href="#paso-2-arbitraje">🏢 El Arbitraje de Consumo: El juicio gratuito y vinculante</a></li>
-        <li><a href="#danios-red">⚡ Reclamaciones por Sobretensiones y Daños en Aparatos</a></li>
-        <li><a href="#proceso-industria">📜 Vía Administrativa: Dirección General de Energía y verificaciones</a></li>
-        <li><a href="#juicio-verbal">👨‍⚖️ Vía Judicial Express: Juicio Verbal por menos de 2.000€</a></li>
-        <li><a href="#bono-social-recl">💶 Reclamar el Bono Social no aplicado con carácter retroactivo</a></li>
-        <li><a href="#documentacion">📄 Check-list de documentación legal necesaria</a></li>
-      </ul>
-
       <h2 id="cuando-reclamar">1. Casos Ganables: Cuándo la ley te da la razón</h2>
       <p>Antes de invertir tiempo en una reclamación, es fundamental saber si el incremento de tu recibo se debe a un mayor uso de la <a href="/blog/aerotermia-o-gas-natural-cual-es-mas-barato-2026" style="color:var(--primary);text-decoration:underline">aerotermia</a> o a un fallo real. En 2026, los casos con mayor tasa de éxito son:</p>
       <ul>
@@ -281,7 +249,7 @@ export const blogPosts: BlogPost[] = [
       <p>El primer paso es siempre presentar la queja formal ante tu comercializadora. No basta con una conversación teléfonica informal. Debes exigir un **Número de Referencia de Reclamación**. Nuestra recomendación técnica en 2026 es realizarla siempre por correo electrónico certificado o a través del área de cliente, adjuntando capturas de pantalla de tu contador si es necesario.</p>
       <p>La comercializadora tiene un plazo improrrogable de **30 días naturales** para dar una respuesta motivada. Si te dicen que "todo es correcto" sin dar pruebas del registro de telemedida por horas del día reclamado, su respuesta no es válida y habilita el siguiente paso.</p>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Dudas sobre tu recibo actual?</span>
         <span class="cta-title">Audita tu factura con IA en 30 segundos</span>
         <span class="cta-description">Nuestra herramienta cruza tus datos con el mercado real de 2026 y detecta cargos indebidos automáticamente.</span>
@@ -347,19 +315,6 @@ export const blogPosts: BlogPost[] = [
     content: `
       <p>Tradicionalmente, comprar un electrodoméstico se basaba únicamente en el precio de vitrina o en el diseño estético. Sin embargo, en el escenario energético de 2026, con precios de la luz que fluctúan según la generación renovable, este enfoque es un error financiero grave. El verdadero coste de un aparato es su **TCO (Total Cost of Ownership)**: la suma del precio de compra más lo que pagarás en tu factura de luz y agua durante los próximos 10 o 15 años. Un frigorífico Clase B puede ser 200€ más caro que uno Clase F en la tienda, pero te ahorrará más de 600€ en electricidad antes de jubilarse. En esta guía definitiva, desglosamos cada icono de la nueva etiqueta para que tus electrodomésticos se paguen solos.</p>
 
-      <h2 id="indice">Índice de Eficiencia Energética y Ahorro 2026</h2>
-      <ul>
-        <li><a href="#nueva-escala">📉 Adiós a los "pluses": Entendiendo la escala real de A a G</a></li>
-        <li><a href="#codigo-qr">📲 El código QR: Tu acceso a la base de datos oficial EPREL</a></li>
-        <li><a href="#reparabilidad">🛠️ El Índice de Reparabilidad: ¿Se puede arreglar si se rompe?</a></li>
-        <li><a href="#analisis-frigorificos">❄️ Frigoríficos: El consumo 24/7 y la clase climática</a></li>
-        <li><a href="#lavadoras-lavavajillas">🧼 Lavadoras y Lavavajillas: El equilibrio entre agua y vatios</a></li>
-        <li><a href="#tv-monitores">📺 Televisores y Pantallas: El impacto invisible del HDR</a></li>
-        <li><a href="#otros-aparatos">🥘 Hornos y Secadoras: ¿Por qué todavía usan la escala antigua?</a></li>
-        <li><a href="#ruido-db">🔊 Emisiones de Ruido: La clase de decibelios (A-D)</a></li>
-        <li><a href="#roi-calculo">💰 Cálculo de ROI: ¿Cuándo merece la pena el sobrecoste?</a></li>
-      </ul>
-
       <h2 id="nueva-escala">1. El fin de la confusión: ¿Por qué ya no existen las A+++?</h2>
       <p>Tras la reforma normativa europea que culminó con su aplicación total in 2026, las antiguas etiquetas con "pluses" (A+, A++, A+++) han sido desterradas para evitar el engaño al consumidor. La escala actual es estrictamente de la **A a la G**, donde el color verde oscuro (A) representa la eficiencia máxima y el rojo (G) la mínima.</p>
       <p>Es vital entender que la Clase A actual es extremadamente exigente. Un aparato que en 2021 era considerado A+++ hoy puede estar en la **Clase C o D**. Esto no significa que el aparato consuma más, sino que los criterios de medición se han vuelto más ambiciosos para incentivar a los fabricantes a innovar. Si ves un frigorífico Clase A en la tienda hoy mismo, estás viendo lo mejor de lo mejor de la tecnología mundial; de hecho, muchas marcas todavía tardarán años en alcanzar ese estándar de forma masiva.</p>
@@ -370,7 +325,7 @@ export const blogPosts: BlogPost[] = [
       <h2 id="reparabilidad">3. El Índice de Reparabilidad: Una novedad de 2026</h2>
       <p>Como gran novedad para este año, la mayoría de los electrodomésticos grandes ya incluyen junto a la eficiencia energética un **Índice de Reparabilidad obligado por la UE**. Se muestra con un icono de un destornillador y una llave inglesa con una puntuación del 1 al 10. No solo se trata de ahorrar energía, sino de no tener que tirar el aparato en 5 años porque no existen piezas. Una nota superior a 8 garantiza que el fabricante suministrará recambios durante al menos 10 años y que el aparato es fácil de desmontar por un técnico especializado.</p>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Vas a renovar tu cocina este mes?</span>
         <span class="cta-title">Simula el ahorro en tu factura real</span>
         <span class="cta-description">Introduce el consumo de tu nuevo aparato y nuestro algoritmo te dirá cuánto bajará tu recibo mensual según tu tarifa actual.</span>
@@ -397,7 +352,7 @@ export const blogPosts: BlogPost[] = [
       <h2 id="ruido-db">8. Emisiones de Ruido: La Clase de Decibelios</h2>
       <p>Si tienes la cocina abierta al salón o haces la colada de noche para aprovechar la <a href="/comparador" style="color:var(--primary);text-decoration:underline">tarifa valle</a>, el ruido es vital. La etiqueta clasifica el ruido de la A a la D. Busca siempre una **Clase A de ruido (inferior a 39 dB en frigos y 70 dB en centrifugado de lavadoras)** para garantizar la paz en tu hogar.</p>
 
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr>
@@ -444,19 +399,6 @@ export const blogPosts: BlogPost[] = [
       
       <p>Tras la reforma de los tramos horarios, ajustar la potencia no es solo elegir un número. En la España de 2026, tenemos la posibilidad legal de contratar dos potencias diferentes para periodos distintos. Optimizar esta dualidad es la clave para integrar tecnologías de alta demanda, como el <a href="/blog/cuanto-cuesta-cargar-coche-electrico-en-casa-2026" style="color:var(--primary);text-decoration:underline">coche eléctrico</a> o la aerotermia, sin que el coste fijo de la factura se convierta en una hipoteca adicional.</p>
 
-      <h2 id="indice">Índice de la Guía de Optimización de Potencia 2026</h2>
-      <ul>
-        <li><a href="#que-es-potencia">⚡ ¿Qué es realmente la potencia? El concepto de simultaneidad</a></li>
-        <li><a href="#dos-potencias">🔄 Punta vs Valle: Estrategias para los dos tramos de potencia</a></li>
-        <li><a href="#curva-disparo">🚀 La Verdad sobre el ICP: La curva de tolerancia del contador inteligente</a></li>
-        <li><a href="#icp-distancia">📡 Reactivación del ICP a distancia: Lo que debes saber</a></li>
-        <li><a href="#como-medir">📊 Aprendiendo a medir: El área de cliente de la distribuidora (Maxímetros)</a></li>
-        <li><a href="#boletin-cie">📜 El Boletín Eléctrico (CIE): ¿Cuándo es obligatorio renovarlo?</a></li>
-        <li><a href="#ahorro-calculo">💰 El impacto económico detallado: Derechos de acceso y extensión</a></li>
-        <li><a href="#reactiva">📉 Energía Reactiva: ¿Afecta esto a mi casa o solo a mi negocio?</a></li>
-        <li><a href="#proceso-cambio">📝 Cómo solicitar el cambio paso a paso</a></li>
-      </ul>
-
       <h2 id="que-es-potencia">1. ¿Qué es realmente la potencia contratada?</h2>
       <p>La potencia es la capacidad técnica de tu instalación para soportar el uso simultáneo de electrodomésticos. Se mide en kilovatios (kW). Si enciendes el horno (2 kW), la lavadora (2 kW) y el aire acondicionado (1.5 kW) al mismo tiempo, necesitas una potencia contratada superior a 5.5 kW para que no se interrumpa el suministro.</p>
       <p>El error más común es contratar potencia "por si acaso" o basarse en recomendaciones de constructores de hace décadas. En 2026, los electrodomésticos son mucho más eficientes y los arranques de motores son más suaves gracias a la tecnología Inverter. Es muy probable que si tienes 5.75 kW desde hace años, hoy te baste con 4.6 kW o incluso 3.45 kW si gestionas adecuadamente los horarios de tus aparatos. Para profundizar en la eficiencia de tus aparatos, consulta nuestra guía sobre <a href="/blog/nuevo-etiquetado-energetico-electrodomesticos-ahorro-luz" style="color:var(--primary);text-decoration:underline">etiquetado energético 2026</a>.</p>
@@ -469,7 +411,7 @@ export const blogPosts: BlogPost[] = [
       </ul>
       <p><strong>El truco de experto 2026:</strong> Si tienes coche eléctrico, puedes mantener una potencia punta baja (p.ej. 3.3 kW) para el uso diurno normal, y contratar una potencia valle muy alta (ej. 7.4 kW o 9.2 kW) para cargar el vehículo a máxima velocidad de madrugada. Como el coste del kW en el tramo valle es casi despreciable (apenas pagas 1,25€ al año por cada kW extra), este ajuste te da una libertad enorme sin apenas coste.</p>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Deseas saber tu potencia ideal hoy mismo?</span>
         <span class="cta-title">Analiza tu curva de carga real en 30 segundos</span>
         <span class="cta-description">Nuestra herramienta gratuita cruza tus picos de demanda máxima históricos con el coste de los tramos de 2026 para decirte cuánto puedes bajar sin riesgo de cortes.</span>
@@ -508,7 +450,7 @@ export const blogPosts: BlogPost[] = [
 
       <h2 id="ahorro-calculo">7. Impacto económico y costes regulados 2026</h2>
       <p>Cambiar la potencia no es gratis, pero es muy barato comparado con el ahorro que genera. Estos son los costes que te vendrán en la factura tras el cambio (precios base sin IVA):</p>
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr>
@@ -632,7 +574,7 @@ export const blogPosts: BlogPost[] = [
       <h2 id="bono-social-profundidad">2. El Bono Social en 2026: ¿Quién se queda fuera?</h2>
       <p>Tras la reforma de 2025, el Bono Social se ha vuelto más estricto en la verificación de rentas pero más generoso en los descuentos. Hoy, una familia numerosa tiene derecho automático, pero los consumidores prefieren la categoría de "Vulnerable Severo" por sus descuentos del 80%. Recuerda que para solicitarlo debes estar sí o sí en una **comercializadora de referencia** y tener una potencia contratada inferior a 10 kW. Si tu compañía actual no te ofrece el bono, es porque estás en el mercado libre y debes tramitar el cambio al regulado.</p>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Dudas sobre tus derechos?</span>
         <span class="cta-title">Analiza tu derecho al pago regulado</span>
         <span class="cta-description">Nuestra calculadora te dice en 10 segundos si cumples los requisitos de renta para el Bono Social 2026.</span>
@@ -689,21 +631,11 @@ export const blogPosts: BlogPost[] = [
     content: `
       <p>La energía solar fotovoltaica para el hogar ha alcanzado su punto de madurez definitiva en este 2026. Con el desplome del precio de los paneles de silicio monocristalino de tecnología N-Type (TopCon) y la consolidación de la "Batería Virtual", producir tu propia electricidad ya no es solo una cuestión de ecología, sino la herramienta financiera más potente de ahorro doméstico disponible para cualquier familia con un tejado. La <a href="/comparador" style="color:var(--primary);text-decoration:underline">compensación de excedentes</a> permite hoy que tu factura llegue a los 0€ de forma real si eliges la compañía adecuada.</p>
 
-      <h2 id="indice">Índice de la Guía Solar Individual 2026</h2>
-      <ul>
-        <li><a href="#precio-instalacion">💸 Precios y amortización 2026: ¿Cuándo recupero mi inversión?</a></li>
-        <li><a href="#tecnologia-paneles">🔬 Tecnología 2026: N-Type, TopCon y el fin del PERC</a></li>
-        <li><a href="#microinversores">🧩 La batalla del inversor: ¿Central o Microinversores?</a></li>
-        <li><a href="#bateria-virtual">🔋 Batería Virtual: Cómo llegar a la factura 0€ sin baterías físicas</a></li>
-        <li><a href="#ayudas-fiscales">📄 IRPF y bonificaciones IBI: Los ahorros "invisibles"</a></li>
-        <li><a href="#mantenimiento">🧽 Mantenimiento y limpieza: Maximiza la producción</a></li>
-      </ul>
-
       <h2 id="precio-instalacion">💸 1. Precios y amortización 2026: ¿Cuándo recupero mi inversión?</h2>
       <p>Tras la crisis logística y de componentes de años anteriores, 2026 nos ha traído una estabilización de precios a la baja sin precedentes. Una instalación estándar para una vivienda unifamiliar (unos 3.2 kWp, que equivale a 8 paneles de alta eficiencia de 450W+) cuesta hoy "llave en mano" unos 4.500€. Este precio incluye proyecto, materiales, mano de obra y legalización completa ante industria.</p>
       <p>Si consideramos que un hogar medio gasta 1.200€ al año en luz y que la fotovoltaica, bien gestionada, reduce ese gasto en un 70% mediante autoconsumo directo y compensación, la amortización técnica llega en solo 4-5 años. Sin embargo, si sumamos las deducciones estatales actuales de 2026, el retorno de la inversión real se sitúa por debajo de los 3 años en muchas comunidades autónomas, convirtiéndola en una inversión con una rentabilidad superior al 20% anual.</p>
 
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr><th>Instalación (kWp)</th><th>Paneles Est.</th><th>Precio Llave en mano</th><th>Ahorro Anual Medio</th></tr>
@@ -716,7 +648,7 @@ export const blogPosts: BlogPost[] = [
         </table>
       </div>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-title">Calcula tu presupuesto solar personalizado 2026</span>
         <span class="cta-description">Nuestro algoritmo analiza tu tejado y tu perfil de consumo horario para darte un presupuesto real en segundos.</span>
         <a href="/comparador" class="cta-button">Presupuesto Solar Gratis →</a>
@@ -763,22 +695,12 @@ export const blogPosts: BlogPost[] = [
     tags: ["Comunidades Energéticas", "Pisos", "Solar", "2026", "Ahorro compartido"],
     content: `
       <p>El autoconsumo colectivo se ha consolidado en 2026 como el gran democratizador de la energía en España. Tras la simplificación administrativa total de 2025 y la ampliación de los radios de conexión legal, hoy cualquier vecino de un bloque de pisos puede beneficiarse del sol. No es necesario tener tejado propio: puedes usar el de tu comunidad o incluso participar en una planta solar situada a 2 kilómetros de tu casa. Al compartir costes de infraestructura y aprovechar las economías de escala, la inversión por vecino es hasta un 35% inferior que en una vivienda unifamiliar.</p>
-      
-      <h2 id="indice">Índice del Autoconsumo en Comunidad 2026</h2>
-      <ul>
-        <li><a href="#pasos-legales">⚖️ Pasos legales: Cómo aprobar la instalación en la junta de vecinos</a></li>
-        <li><a href="#coeficientes-reparto">📊 Coeficientes de reparto: Estáticos, dinámicos y horarios</a></li>
-        <li><a href="#radio-2km">🌍 El radio de los 2.000 metros: ¿Qué pasa si mi tejado es pequeño?</a></li>
-        <li><a href="#precio-comunal">💶 Inversión y modelos de financiación sin derramas</a></li>
-        <li><a href="#ayudas-comunidades">🏢 Subvenciones específicas 2026 para bloques de pisos</a></li>
-        <li><a href="#mantenimiento-objetivo">🛠️ Gestión y mantenimiento colectivo: ¿Quién se encarga?</a></li>
-      </ul>
 
       <h2 id="pasos-legales">⚖️ 1. Pasos legales: La mayoría simple es la clave</h2>
       <p>Desde la última reforma de la Ley de Propiedad Horizontal (LPH), las trabas para poner placas en los pisos han desaparecido. Ya no hace falta unanimidad ni mayorías cualificadas complejas. En 2026, bastará con una <strong>mayoría simple</strong> (la mitad más uno de los propietarios presentes que representen la mayoría de cuotas de participación) para aprobar la instalación en zonas comunes.</p>
       <p>Es importante distinguir: si la comunidad decide pagar la obra entre todos, todos disfrutan del ahorro. Si solo un grupo de vecinos quiere participar, el resto de la comunidad no está obligado a pagar, pero los participantes tienen derecho legítimo a usar el tejado común para su beneficio privado. Esta flexibilidad está permitiendo que miles de comunidades se sumen al autoconsumo cada mes. Compara las <a href="/companias" style="color:var(--primary);text-decoration:underline">compañías expertas en colectivos</a> para presentar un proyecto solvente.</p>
 
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr><th>Perfil de vecino</th><th>Coste Est. por vivienda</th><th>Ahorro mensual directo</th></tr>
@@ -791,7 +713,7 @@ export const blogPosts: BlogPost[] = [
         </table>
       </div>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-title">Analiza si tu tejado comunitario es apto 2026</span>
         <span class="cta-description">Nuestra IA analiza la sombra de los edificios colindantes y el área útil de tu azotea en tiempo real.</span>
         <a href="/comparador" class="cta-button">Consultar viabilidad de comunidad →</a>
@@ -841,23 +763,13 @@ export const blogPosts: BlogPost[] = [
     tags: ["Aerotermia", "Gas", "Eficiencia", "2026"],
     content: `
       <p>La eficiencia energética ha dejado de ser una opción para convertirse en una necesidad económica imperativa en este 2026. Tras la reestructuración de los mercados del gas natural en Europa, la <strong>aerotermia</strong> se ha consolidado como la tecnología reina para la climatización doméstica. Pero, ¿es realmente siempre la opción más barata? En esta investigación profunda, comparamos el rendimiento real, los costes de instalación y el ahorro mensual de la aerotermia frente al gas natural convencional, basándonos en los precios actuales de la luz y el gas en España.</p>
-      
-      <h2 id="indice">Índice del Análisis de Climatización 2026</h2>
-      <ul>
-        <li><a href="#que-es-aerotermia">🌬️ ¿Qué es la aerotermia y por qué es tan eficiente?</a></li>
-        <li><a href="#comparativa-eficiencia">📊 Comparativa de rendimiento: COP vs Rendimiento Térmico</a></li>
-        <li><a href="#analisis-costes">💰 Análisis de la inversión inicial: ¿Cuánto cuesta realmente?</a></li>
-        <li><a href="#ahorro-mensual">📉 Ahorro mensual en la factura de 2026</a></li>
-        <li><a href="#hibridacion-solar">☀️ El matrimonio perfecto: Aerotermia + Placas Solares</a></li>
-        <li><a href="#veredicto-final">🚀 Veredicto final: ¿Cuándo elegir cada sistema?</a></li>
-      </ul>
 
       <h2 id="que-es-aerotermia">🌬️ 1. ¿Qué es la aerotermia y por qué es tan eficiente?</h2>
       <p>La aerotermia es, en esencia, una bomba de calor de última generación diseñada para extraer la energía térmica del aire exterior —incluso cuando las temperaturas son bajo cero— y transferirla al interior de la vivienda para calentar agua o aire. En 2026, los modelos más avanzados utilizan refrigerantes naturales como el R290 (propano), que no solo son más ecológicos (GWP de 3), sino que permiten alcanzar temperaturas de impulsión de hasta 75°C, lo que las hace compatibles con radiadores convencionales de hierro o aluminio sin necesidad de sustituirlos.</p>
       
       <p>La clave de su éxito reside en la termodinámica. Mientras que una caldera de gas natural de condensación tiene un rendimiento máximo teórico del 105-110% (sobre el poder calorífico inferior), una bomba de calor aerotérmica suele tener un <strong>COP (Coefficient of Performance)</strong> de entre 3.5 y 5.0. Esto significa que por cada kilovatio hora (kWh) de electricidad que consume de tu red, entrega a tu hogar entre 3.5 y 5 kWh de energía térmica gratuita extraída del aire. Es, físicamente hablando, la forma más eficiente de calentar una casa.</p>
 
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr>
@@ -891,23 +803,23 @@ export const blogPosts: BlogPost[] = [
         </table>
       </div>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Dudas entre Gas o Aerotermia?</span>
         <span class="cta-title">Simula el ahorro real en tu factura</span>
         <span class="cta-description">Nuestro comparador calcula el amortizamiento de la bomba de calor según tu consumo histórico de calefacción.</span>
         <a href="/comparador" class="cta-button">Simular ahorro real →</a>
       </div>
 
-      <h2 id="analisis-costes">💰 3. Análisis de la inversión inicial: ¿Cuánto cuesta realmente?</h2>
+      <h2 id="analisis-costes">💰 2. Análisis de la inversión inicial: ¿Cuánto cuesta realmente?</h2>
       <p>Aquí es donde el gas natural todavía aguanta su posición en 2026. Instalar una caldera de condensación de alta gama cuesta hoy unos 1.800€ - 2.500€ (instalación incluida). Un sistema completo de aerotermia para una vivienda de 100m², que incluya unidad exterior, depósito de inercia, vaso de expansión y acumulador de ACS, difícilmente bajará de los 7.500€ - 10.000€. Sin embargo, este cálculo es incompleto si no consideramos dos factores clave de este año:</p>
       
       <p>Primero, las <strong>subvenciones NextGeneration 2026</strong>. Si sustituyes gas por aerotermia, la ayuda directa puede cubrir entre 3.000€ y 6.000€ de la inversión. Segundo, la aerotermia sustituye al aire acondicionado. Mientras que con gas necesitas instalar una caldera y luego un sistema de aire acondicionado, la aerotermia te da calefacción en invierno y refrigeración en verano con la misma máquina.</p>
 
-      <h2 id="ahorro-mensual">📉 5. Ahorro mensual en la factura: Casos de éxito 2026</h2>
+      <h2 id="ahorro-mensual">📉 3. Ahorro mensual en la factura: Casos de éxito 2026</h2>
       <p>Analicemos un caso estándar: Una vivienda en la zona centro de España de 110m², ocupada por 4 personas, con una demanda térmica anual de 12.000 kWh para calefacción y agua caliente (ACS). Con gas natural, la factura anual total en 2026 asciende a unos **1.640€** (incluyendo el término fijo de gas y los peajes repercutidos tras la nueva normativa de emisiones fósiles).</p>
       <p>Con una aerotermia de alta eficiencia basada en propano R290 (un SCOP real de 4.7), el consumo eléctrico anual para esa misma energía térmica es de solo 2.553 kWh. Con una <a href="/tarifas" style="color:var(--primary);text-decoration:underline">tarifa eléctrica optimizada de 2026</a> a 0.11€/kWh (promedio ponderado en valle), el coste anual operativo es de apenas 281€ más los términos fijos. El ahorro neto es superior a los **1.250€ al año**, lo que convierte a la aerotermia en la tecnología imbatible hoy día.</p>
 
-      <h2 id="hibridacion-solar">☀️ 6. El matrimonio perfecto: Aerotermia + Placas Solares</h2>
+      <h2 id="hibridacion-solar">☀️ 4. El matrimonio perfecto: Aerotermia + Placas Solares</h2>
       <p>En el escenario energético de 2026, la recomendación de nuestros ingenieros es absoluta: si instalas aerotermia, añade el kit de 6 placas solares. La bomba de calor es la aliada perfecta del autoconsumo porque permite almacenar energía en forma de calor. Puedes calentar el depósito de agua sanitaria (ACS) y la inercia del suelo radiante a 65ºC durante las horas de máxima producción solar, reduciendo la dependencia de la red durante la noche al mínimo técnico.</p>
       <p>Gracias a la universalización de la "Batería Virtual", ahora es posible que los excedentes solares generados durante el largo verano español compensen financieramente el incremento de consumo eléctrico de la aerotermia en los meses más gélidos de enero y febrero. El resultado final de esta hibridación suele ser una **factura de luz cercana a los 0€ anuales** de forma estable.</p>
       
@@ -915,7 +827,7 @@ export const blogPosts: BlogPost[] = [
       <p>Es un error común confundir ambos sistemas. La aerotermia <strong>Aire-Agua</strong> es la que calienta agua para circular por suelo radiante o radiadores de baja temperatura, además de generar el agua caliente sanitaria (ACS) de tu ducha. Es la opción más eficiente y la favorita en las rehabilitaciones integrales de 2026.</p>
       <p>La aerotermia <strong>Aire-Aire</strong> (climatización por conductos o splits) es la solución ideal para segundas residencias o zonas climáticas muy cálidas donde la refrigeración es prioritaria. En 2026, estos equipos han alcanzado un nivel de madurez tal que su eficiencia en modo calor es casi idéntica a la de los sistemas de agua, siendo su instalación un 40% más económica al no requerir circuitos hidráulicos.</p>
 
-      <h2 id="mantenimiento-comparativo">🔧 7. Mantenimiento y vida útil: ¿Cuál aguanta más?</h2>
+      <h2 id="mantenimiento-comparativo">🔧 5. Mantenimiento y vida útil: ¿Cuál aguanta más?</h2>
       <p>Una caldera de gas moderna suele tener una vida útil de 12 a 15 años. Al trabajar con combustión constante, el desgaste de piezas como el quemador o el intercambiador es inevitable. Además, requiere inspecciones de seguridad obligatorias cada dos años.</p>
       <p>La aerotermia, en cambio, tiene una vida media de **20 a 25 años**. Al ser un circuito cerrado similar al de un frigorífico doméstico, el mantenimiento es mínimo. Basta con asegurar periódicamente que la unidad exterior esté libre de polvo y hojas, y realizar una limpieza de filtros anual. En España, al no haber combustión ni gases peligrosos, la seguridad en el hogar aumenta exponencialmente.</p>
 
@@ -942,21 +854,12 @@ export const blogPosts: BlogPost[] = [
     tags: ["EV", "Carga", "Ahorro", "Wallbox", "V2H", "2026"],
     content: `
       <p>Cargar un coche eléctrico (VE) en casa ha pasado de ser un lujo tecnológico a la estrategia de ahorro doméstico más potente de 2026 en España. Con el precio del combustible tradicional en máximos históricos debido a las nuevas ecotasas, el "litro equivalente" de cargar en casa durante la noche se sitúa ya por debajo de los 0,35€. En esta guía analizaremos cómo convertir tu plaza de garaje en una minigasolinera inteligente que incluso podrá alimentar tu casa en las horas más caras gracias a la tecnología <strong>Vehicle-to-Home (V2H)</strong>.</p>
-      
-      <h2 id="indice">Análisis de Rentabilidad: Coche Eléctrico en casa 2026</h2>
-      <ul>
-        <li><a href="#comparativa-costes">💹 Comparativa 2026: ¿Cuánto ahorras realmente frente al diésel/gasolina?</a></li>
-        <li><a href="#ajuste-potencia">⚡ Potencia Contratada: Cómo cargar a 7.4 kW sin que salten los plomos</a></li>
-        <li><a href="#cargador-inteligente">🔌 Wallbox Inteligente: Control móvil y carga programada</a></li>
-        <li><a href="#carga-solar">☀️ Integración Fotovoltaica: El coche como batería de la casa (V2H)</a></li>
-        <li><a href="#subvenciones-itv">📄 Ayudas 2026 y bonificaciones en el IBI/IVTM</a></li>
-      </ul>
 
       <h2 id="comparativa-costes">💹 1. Comparativa 2026: Gasolina vs Electricidad</h2>
       <p>Para entender la magnitud del ahorro en 2026, debemos mirar el coste por cada 100 km. Un coche de combustión eficiente consume hoy un promedio de 6.2 litros a los 100 km, lo que a precios actuales de 2,15€/litro (incluyendo el nuevo impuesto al carbono y las ecotasas europeas) supone un gasto de **13,33€**. </p>
       <p>Un vehículo equivalente cien por cien eléctrico consume una media de 17.5 kWh para recorrer esa misma distancia. Si utilizas una <a href="/tarifas" style="color:var(--primary);text-decoration:underline">tarifa nocturna optimizada de 2026</a> (con un precio valle de 0,031€/kWh), recorrer esos 100 km te cuesta exactamente **0,54€**. En un año de uso estándar (20.000 km), el gasto en combustible pasa de 2.666€ a solo 108€. El ahorro neto anual supera los 2.500€, amortizando la diferencia de precio del vehículo en menos de tres años.</p>
 
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr><th>Concepto (20.000 km/año)</th><th>Coche Gasolina 2026</th><th>Coche Eléctrico (Valle)</th></tr>
@@ -1011,22 +914,13 @@ export const blogPosts: BlogPost[] = [
     tags: ["Aislamiento", "Eficiencia", "SATE", "Ahorro Pasivo", "2026"],
     content: `
       <p>El aislamiento térmico se ha consolidado en 2026 como la inversión con mayor retorno real en cualquier hogar español. Con la implantación obligatoria del "Pasaporte Energético" en muchas comunidades autónomas, rehabilitar la envolvente de tu vivienda ya no es solo una cuestión de confort, sino una necesidad para mantener el valor de mercado del inmueble. No tiene sentido invertir en la mejor <a href="/blog/aerotermia-o-gas-natural-cual-es-mas-barato-2026-rentabilidad-ahorro" style="color:var(--primary);text-decoration:underline">aerotermia</a> si tus muros y ventanas son auténticos sumideros térmicos por donde se escapa gran parte de tu dinero cada mes.</p>
-      
-      <h2 id="indice">Ahorro Pasivo: Índice de la Rehabilitación Energética 2026</h2>
-      <ul>
-        <li><a href="#envolvente-termica">🏘️ La Envolvente Térmica: El concepto clave de 2026</a></li>
-        <li><a href="#sate-vs-insuflado">🛡️ Comparativa: SATE (Exterior) vs Insuflado (Interior)</a></li>
-        <li><a href="#puentes-termicos">🧊 Puentes Térmicos: Ventanas, persianas y rincones críticos</a></li>
-        <li><a href="#materiales-bio">🌿 Materiales Bio en 2026: Corcho, celulosa y cáñamo</a></li>
-        <li><a href="#ayudas-certificados">📄 Subvenciones por ahorro energético y deducciones IRPF</a></li>
-      </ul>
 
       <h2 id="envolvente-termica">🏘️ 1. La Envolvente Térmica: ¿Por dónde se escapa tu dinero?</h2>
       <p>En 2026, los auditores energéticos ya no miran solo la caldera, sino la "estanqueidad" de la vivienda. En una casa estándar mal aislada de los años 90, hasta el **35% del calor se pierde por los muros** y un **25% por el tejado**. Los puentes térmicos en ventanas y cajetines de persiana son responsables de otro 20% de la fuga de energía.</p>
       <p>Invertir en aislamiento es realizar un "ahorro preventivo". Cada euro invertido en la envolvente reduce la potencia necesaria de tu futura <a href="/blog/aerotermia-o-gas-natural-cual-es-mas-barato-2026-rentabilidad-ahorro" style="color:var(--primary);text-decoration:underline">aerotermia</a>, permitiéndote instalar equipos más económicos y consumiendo, literalmente, la mitad de electricidad para mantener los mismos 22ºC en invierno.</p>
 
 
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr><th>Elemento Rehabilitado</th><th>Ahorro Energético (2026)</th><th>Periodo Amortización (ROI)</th></tr>
@@ -1086,19 +980,11 @@ export const blogPosts: BlogPost[] = [
     tags: ["Domótica", "Smart Home", "Tecnología", "2026"],
     content: `
       <p>La domótica en 2026 ha dejado de ser un juguete para entusiastas de la tecnología para convertirse en el cerebro económico de la vivienda moderna. En un mercado donde el <a href="/precio-luz-hoy" style="color:var(--primary);text-decoration:underline">precio de la luz varía hora a hora</a> de forma extrema, la capacidad de automatizar el consumo es lo que separa un ahorro mediocre de una factura de 0€. Descubre los dispositivos inteligentes que hoy ya se pagan solos con el ahorro generado en sus primeros meses de uso.</p>
-      
-      <h2 id="indice">Índice de Digitalización Energética</h2>
-      <ul>
-        <li><a href="#termostatos">🌡️ Termostatos inteligentes: Gestión predictiva del clima</a></li>
-        <li><a href="#enchufes-smart">🧠 Enchufes con medidor: El fin de los consumos fantasma</a></li>
-        <li><a href="#automatizacion">🛰️ Automatización por API: Enlazando con el mercado mayorista</a></li>
-        <li><a href="#iluminacion">💡 Iluminación de baja potencia y sensores de presencia</a></li>
-      </ul>
 
       <h2 id="termostatos">🌡️ 1. Termostatos inteligentes: Gestión predictiva</h2>
       <p>Un termostato inteligente de 2026 no solo mide la temperatura actual. Se conecta con las previsiones meteorológicas y "aprende" cuánto tarda tu casa en calentarse según la humedad exterior. Este control predictivo puede ahorrar un 15% adicional comparado con un termostato programable clásico, ya que evita picos de consumo innecesarios.</p>
 
-      <div class="blog-table-container">
+      <div class="blog-table-container not-prose">
         <table class="blog-table">
           <thead>
             <tr><th>Dispositivo</th><th>Coste Medio</th><th>Ahorro Estimado Anual</th></tr>
@@ -1110,7 +996,7 @@ export const blogPosts: BlogPost[] = [
         </table>
       </div>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-title">Digitaliza tu ahorro hoy mismo</span>
         <span class="cta-description">Enlaza tu hogar inteligente con nuestra base de datos de precios diarios para automatizar tus electrodomésticos.</span>
         <a href="/comparador" class="cta-button">Ver plan de ahorro digital →</a>
@@ -1156,19 +1042,6 @@ export const blogPosts: BlogPost[] = [
     content: `
       <p>La **aerotermia** ha dejado de ser una tecnología de nicho para convertirse en el estándar de confort y eficiencia energética en la vivienda española de 2026. En un contexto donde la descarbonización del hogar es ya una prioridad legal y económica, entender cómo esta "energía infinita" extraída del aire puede reducir tus facturas de calefacción en un 70% es vital. En esta guía definitiva de más de 1500 palabras, analizamos desde el principio termodinámico hasta el retorno real de la inversión, para que decidas con datos si el 2026 es el año en que jubilas tu vieja caldera.</p>
 
-      <h2 id="indice">Índice de la Revolución Térmica 2026</h2>
-      <ul>
-        <li><a href="#que-es">🌬️ ¿Qué es la Aerotermia? La magia de la termodinámica</a></li>
-        <li><a href="#como-funciona">🔄 Cómo funciona paso a paso: De aire frío a casa caliente</a></li>
-        <li><a href="#ahorro-real">💰 Ahorro real 2026: Aerotermia vs Gas Natural vs Gasoil</a></li>
-        <li><a href="#instalacion">🛠️ Tipos de Instalación: Suelo radiante, radiadores o fancoils</a></li>
-        <li><a href="#precio-roi">📊 Precio y Retorno de Inversión (ROI): La calculadora no miente</a></li>
-        <li><a href="#subvenciones">📜 Subvenciones y ayudas fiscales 2026: IRPF y fondos europeos</a></li>
-        <li><a href="#mantenimiento">🔍 Mantenimiento: ¿Qué cuidados necesita una bomba de calor?</a></li>
-        <li><a href="#combinacion-solar">☀️ Aerotermia + Placas Solares: El combo imbatible</a></li>
-        <li><a href="#preguntas">❓ Preguntas Frecuentes sobre Aerotermia</a></li>
-      </ul>
-
       <h2 id="que-es">1. ¿Qué es la Aerotermia? Mucho más que "aire acondicionado"</h2>
       <p>Técnicamente, la aerotermia es una tecnología que utiliza una **bomba de calor de alta eficiencia** para extraer hasta el 77% de la energía ambiental contenida en el aire exterior, incluso cuando la temperatura es de varios grados bajo cero. Esa energía la transfiere al interior de la vivienda para proporcionar calefacción en invierno, refrigeración en verano y agua caliente sanitaria (ACS) durante todo el año.</p>
       <p>Lo que la diferencia radicalmente de una caldera de gas es su **COP (Coefficient of Performance)**. Mientras una caldera tiene un rendimiento del 90-105%, una máquina de aerotermia en 2026 alcanza COP de 4.5 o 5. Esto significa que por cada 1 kWh de electricidad que consume, entrega 5 kWh de calor a tu hogar. ¡4 kWh son totalmente gratis, extraídos directamente del ambiente!</p>
@@ -1177,7 +1050,7 @@ export const blogPosts: BlogPost[] = [
       <p>El proceso ocurre en una unidad exterior que contiene un gas refrigerante especial. Este gas, mediante un proceso de compresión y expansión, es capaz de absorber calor del aire exterior (incluso si está a -15°C) y llevarlo a un intercambiador de calor dentro de casa. Allí, calienta el agua que circula por tus radiadores o suelo radiante.</p>
       <p>En verano, el ciclo se invierte: la máquina extrae el calor de dentro de tu casa y lo expulsa al exterior, funcionando como un sistema de climatización integral. Es, literalmente, el "todo en uno" de la energía doméstica.</p>
 
-      <div class="blog-cta-card">
+      <div class="blog-cta-card not-prose">
         <span class="cta-label">¿Te planteas la Aerotermia?</span>
         <span class="cta-title">Simula tu ahorro de calefacción en 30 segundos</span>
         <span class="cta-description">Introduce tu gasto actual en gas o gasoil y nuestro algoritmo te dirá cuánto pagarías con Aerotermia según los precios de la luz de 2026.</span>
@@ -1257,17 +1130,6 @@ export const blogPosts: BlogPost[] = [
     ],
     content: `
       <p>Son dos de las compañías eléctricas más buscadas en España, y es habitual confundirlas o preguntarse cuál compensa más. Aquí comparamos <strong>Iberdrola vs Endesa</strong> con datos reales: precio para un consumo medio, tipos de tarifa, condiciones de permanencia y excedentes, y lo que dice la encuesta de satisfacción más reciente de la OCU — no opiniones genéricas.</p>
-
-      <h2 id="indice">Índice</h2>
-      <ul>
-        <li><a href="#mismo-grupo">🏢 ¿Son la misma empresa?</a></li>
-        <li><a href="#precio-real">💶 Precio real: ¿cuál es más barata?</a></li>
-        <li><a href="#tipos-tarifa">📋 Fijo vs 3 Periodos: qué tarifa elegir en cada una</a></li>
-        <li><a href="#permanencia-excedentes">🔓 Permanencia y excedentes solares</a></li>
-        <li><a href="#ocu">⭐ Lo que dice la OCU</a></li>
-        <li><a href="#preguntas">❓ Preguntas frecuentes</a></li>
-        <li><a href="#veredicto">🏁 Veredicto</a></li>
-      </ul>
 
       <h2 id="mismo-grupo">1. ¿Son la misma empresa?</h2>
       <p>No. <strong>Iberdrola</strong> y <strong>Endesa</strong> son dos grupos energéticos distintos y competidores directos en el mercado español, cada uno con su propia red de distribución, tarifas y atención al cliente. La confusión es habitual porque ambas son, junto con Naturgy, las "Big Three" históricas del sector eléctrico español. Vamos a comparar sus tarifas actuales, no su tamaño ni su historia.</p>

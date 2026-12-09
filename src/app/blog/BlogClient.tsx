@@ -42,9 +42,9 @@ export default function BlogClient() {
         });
     }, [searchQuery, selectedCategory]);
 
-    // Featured post (latest Climatización or Reclamación)
+    // Featured post: el más reciente
     const featuredPost = useMemo(() => {
-        return blogPosts.find(p => p.slug.includes("aerotermia")) || blogPosts[0];
+        return [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0];
     }, []);
 
     // Posts for the grid (excluding featured if search is empty and "Todos" selected)
@@ -83,7 +83,7 @@ export default function BlogClient() {
                             Consejos, guías y noticias para que tomes el control de tu factura de luz y descubras cómo optimizar tu consumo.
                         </p>
                         <div className="text-[13px] text-slate-500 font-medium">
-                            12 guías publicadas · Actualizado en marzo 2026
+                            {blogPosts.length} guías publicadas · Actualizado en marzo 2026
                         </div>
                     </div>
 
@@ -97,6 +97,7 @@ export default function BlogClient() {
                                             src={featuredPost.image}
                                             alt={featuredPost.imageAlt}
                                             fill
+                                            sizes="(max-width: 1024px) 100vw, 60vw"
                                             className="object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
@@ -120,7 +121,7 @@ export default function BlogClient() {
                                         </p>
                                         <div className="flex items-center justify-between mt-auto pt-8 border-t border-slate-100 dark:border-slate-700">
                                             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-                                                {featuredPost.readTime} de lectura
+                                                {featuredPost.readTime}
                                             </span>
                                             <Link href={`/blog/${featuredPost.slug}`} className="inline-flex items-center gap-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg hover:-translate-y-1">
                                                 Leer guía completa
@@ -180,7 +181,13 @@ export default function BlogClient() {
 
                     {/* Blog Grid */}
                     {gridPosts.length > 0 ? (
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div className={
+                            gridPosts.length === 1
+                                ? "grid max-w-md mx-auto gap-8"
+                                : gridPosts.length === 2
+                                    ? "grid md:grid-cols-2 gap-8 max-w-4xl mx-auto"
+                                    : "grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+                        }>
                             {gridPosts.map((post) => (
                                 <article
                                     key={post.id}
@@ -191,6 +198,7 @@ export default function BlogClient() {
                                             src={post.image}
                                             alt={post.imageAlt}
                                             fill
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                         <div className="absolute top-4 left-4">
@@ -203,7 +211,7 @@ export default function BlogClient() {
                                         <div className="flex items-center gap-4 font-bold text-[10px] text-slate-400 uppercase tracking-widest mb-4">
                                             <span>{new Date(post.date).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
                                             <span className="w-1 h-1 bg-slate-300 rounded-full"></span>
-                                            <span>{post.readTime} de lectura</span>
+                                            <span>{post.readTime}</span>
                                         </div>
                                         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-primary transition-colors leading-tight min-h-[5.5rem] flex-none">
                                             <Link href={`/blog/${post.slug}`}>
@@ -242,7 +250,7 @@ export default function BlogClient() {
                             <div className="w-20 h-20 bg-surface-2 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <Search className="text-slate-400" size={32} />
                             </div>
-                            <h3 className="text-xl font-800 text-text-primary mb-2">No se encontraron guías</h3>
+                            <h2 className="text-xl font-800 text-text-primary mb-2">No se encontraron guías</h2>
                             <p className="text-text-secondary">Intenta con otros términos o cambia la categoría.</p>
                             <button 
                                 onClick={() => { setSearchQuery(""); setSelectedCategory("Todos"); }}
@@ -285,7 +293,7 @@ export default function BlogClient() {
                                     Suscribirme
                                 </button>
                             </form>
-                            <p className="text-[12px] text-[#94a3b8] font-bold uppercase tracking-widest">
+                            <p className="text-[12px] text-slate-400 font-bold uppercase tracking-widest">
                                 Sin spam. Baja cuando quieras.
                             </p>
                         </div>

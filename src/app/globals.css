@@ -2,6 +2,7 @@
 
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/container-queries";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -13,13 +13,14 @@ export default function TableOfContents({ content }: { content: string }) {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
-    // Basic regex to find H2 IDs and text
-    const h2Regex = /<h2 id="([^"]+)">([^<]+)<\/h2>/g;
+    // Encuentra los H2 con id, tolerando marcado anidado (ej. <strong>) dentro del texto
+    const h2Regex = /<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g;
     const items: TocItem[] = [];
     let match;
 
     while ((match = h2Regex.exec(content)) !== null) {
-      items.push({ id: match[1], text: match[2] });
+      const text = match[2].replace(/<[^>]+>/g, "").trim();
+      if (text) items.push({ id: match[1], text });
     }
     setToc(items);
   }, [content]);
@@ -47,36 +48,45 @@ export default function TableOfContents({ content }: { content: string }) {
   if (toc.length === 0) return null;
 
   return (
-    <div className="bg-surface-3 dark:bg-slate-900/50 rounded-lg p-[16px_20px] mb-12 border-l-[3px] border-primary shadow-sm">
+    <div className="bg-primary/5 dark:bg-primary/10 rounded-2xl p-[16px_20px] mb-12 border border-primary/15 shadow-sm">
       <div className="flex items-center gap-2 mb-4 text-primary">
+        <List size={16} aria-hidden="true" />
         <h2 className="text-[14px] font-bold uppercase tracking-widest">En este artículo:</h2>
       </div>
       <nav>
         <ul className="flex flex-col gap-[6px]">
-          {toc.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={`text-[14px] font-medium transition-colors hover:text-primary/80 text-primary flex items-center gap-2`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  const target = document.getElementById(item.id);
-                  if (target) {
-                    const offset = 100; // Offset for navbar
-                    const elementPosition = target.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - offset;
-                    window.scrollTo({
-                      top: offsetPosition,
-                      behavior: "smooth"
-                    });
-                  }
-                }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary/20 shrink-0" />
-                {item.text}
-              </a>
-            </li>
-          ))}
+          {toc.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`text-[14px] transition-colors flex items-center gap-2 ${
+                    isActive
+                      ? "font-bold text-primary"
+                      : "font-medium text-text-secondary hover:text-primary"
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const target = document.getElementById(item.id);
+                    if (target) {
+                      const offset = 100; // Offset for navbar
+                      const elementPosition = target.getBoundingClientRect().top;
+                      const offsetPosition = elementPosition + window.pageYOffset - offset;
+                      window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                      });
+                    }
+                  }}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? "bg-primary" : "bg-primary/20"}`} />
+                  {item.text}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>
