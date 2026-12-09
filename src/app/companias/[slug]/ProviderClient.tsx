@@ -93,7 +93,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumbs */}
                     <nav className="mb-6" aria-label="Breadcrumb">
-                        <ol className="flex items-center space-x-2 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                        <ol className="flex items-center space-x-2 text-[11px] font-black uppercase tracking-widest text-text-secondary">
                             <li><Link href="/" className="hover:text-primary">Inicio</Link></li>
                             <li className="flex items-center gap-2">
                                 <ChevronRight size={10} />
@@ -101,13 +101,13 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                             </li>
                             <li className="flex items-center gap-2">
                                 <ChevronRight size={10} />
-                                <span className="text-slate-500">{provider.name}</span>
+                                <span className="text-text-secondary">{provider.name}</span>
                             </li>
                         </ol>
                     </nav>
 
                     <div className="mb-8">
-                        <Link href="/companias" className="inline-flex items-center gap-2 text-primary text-[10px] font-black uppercase tracking-widest hover:gap-3 transition-all">
+                        <Link href="/companias" className="inline-flex items-center gap-2 text-primary text-[11px] font-black uppercase tracking-widest hover:gap-3 transition-all">
                             <ArrowLeft className="w-4 h-4" />
                             ← Volver al listado
                         </Link>
@@ -130,13 +130,13 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                 <p className="text-base md:text-lg text-text-secondary leading-relaxed font-medium">{provider.description}</p>
 
                                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
-                                    <span className="text-[12px] font-bold text-slate-500 flex items-center gap-2">
+                                    <span className="text-[12px] font-bold text-text-secondary flex items-center gap-2">
                                         Tarifas disponibles: {companyTariffs.length}
                                     </span>
                                     <span className="text-slate-300">·</span>
                                     {!provider.hasPermanence && (
                                         <>
-                                            <span className="text-[12px] font-bold text-emerald-500 flex items-center gap-1.5">
+                                            <span className="text-[12px] font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                                                 <CheckCircle2 size={14} /> Sin permanencia
                                             </span>
                                             <span className="text-slate-300">·</span>
@@ -147,7 +147,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                     </span>
                                 </div>
                             </div>
-                            <div className="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-slate-800/50 rounded-[2.5rem] border border-border min-w-[160px]">
+                            <div className="flex flex-col items-center justify-center md:pl-12 md:border-l md:border-border min-w-[160px]">
                                 <div className="text-5xl font-900 text-text-primary mb-3 leading-none">{provider.rating}</div>
                                 {provider.trustpilotReviewCount ? (
                                     provider.trustpilotUrl ? (
@@ -155,17 +155,17 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                             href={provider.trustpilotUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-[11px] font-bold text-slate-500 hover:text-primary hover:underline text-center"
+                                            className="text-[11px] font-bold text-text-secondary hover:text-primary hover:underline text-center"
                                         >
                                             {provider.trustpilotReviewCount.toLocaleString('es-ES')} reseñas en Trustpilot
                                         </a>
                                     ) : (
-                                        <span className="text-[11px] font-bold text-slate-500 text-center">
+                                        <span className="text-[11px] font-bold text-text-secondary text-center">
                                             {provider.trustpilotReviewCount.toLocaleString('es-ES')} reseñas en Trustpilot
                                         </span>
                                     )
                                 ) : (
-                                    <span className="text-[11px] font-bold text-slate-500 text-center">Sin opiniones</span>
+                                    <span className="text-[11px] font-bold text-text-secondary text-center">Sin opiniones</span>
                                 )}
                             </div>
                         </div>
@@ -178,7 +178,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                 <div className="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-xl shadow-emerald-500/20">
                                     <ThumbsUp className="w-6 h-6" />
                                 </div>
-                                <h3 className="text-2xl font-800 text-text-primary">Lo mejor</h3>
+                                <h2 className="text-2xl font-800 text-text-primary">Lo mejor</h2>
                             </div>
                             <ul className="space-y-6">
                                 {provider.pros.map((pro, i) => (
@@ -187,7 +187,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                         <div className="space-y-1">
                                             <span className="text-slate-900 dark:text-slate-100 font-bold block">{pro}</span>
                                             {provider.prosDetail?.[i] && (
-                                                <span className="text-[12px] text-slate-500 dark:text-slate-400 block font-medium">
+                                                <span className="text-[12px] text-text-secondary block font-medium">
                                                     {provider.prosDetail[i]}
                                                 </span>
                                             )}
@@ -203,7 +203,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                 <div className="w-12 h-12 rounded-2xl bg-warning text-white flex items-center justify-center shadow-xl shadow-warning/20">
                                     <ThumbsDown className="w-6 h-6" />
                                 </div>
-                                <h3 className="text-2xl font-800 text-text-primary">A mejorar</h3>
+                                <h2 className="text-2xl font-800 text-text-primary">A mejorar</h2>
                             </div>
                             <ul className="space-y-6">
                                 {provider.cons.map((con, i) => (
@@ -212,7 +212,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                         <div className="space-y-1">
                                             <span className="text-slate-900 dark:text-slate-100 font-bold block">{con}</span>
                                             {provider.consDetail?.[i] && (
-                                                <span className="text-[12px] text-slate-500 dark:text-slate-400 block font-medium">
+                                                <span className="text-[12px] text-text-secondary block font-medium">
                                                     {provider.consDetail[i]}
                                                 </span>
                                             )}
@@ -256,11 +256,11 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                 <div className="px-8 py-5 border-b border-border flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/30">
                                                     <div className="flex items-center gap-3">
                                                         <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(15,105,197,0.5)]"></div>
-                                                        <h4 className="text-xl font-900 text-text-primary tracking-tight">{tariff.name}</h4>
+                                                        <h3 className="text-xl font-900 text-text-primary tracking-tight">{tariff.name}</h3>
                                                     </div>
                                                     <div className="flex items-center gap-4">
                                                         <span className="text-[13px] font-700 text-primary">≈ {monthlyEstimation.toFixed(0)}€/mes</span>
-                                                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest">
+                                                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-black uppercase tracking-widest">
                                                             {tariff.type}
                                                         </span>
                                                     </div>
@@ -271,7 +271,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                         <div className="space-y-6">
                                                             <div className="flex items-center gap-2.5">
                                                                 <span className="text-xl">⚡</span>
-                                                                <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Energía (€/kWh)</span>
+                                                                <span className="text-[11px] font-black text-text-secondary uppercase tracking-widest">Energía (€/kWh)</span>
                                                             </div>
 
                                                             {tariff.type === '3 Periodos' ? (
@@ -282,7 +282,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                                         { l: "Valle", v: tariff.e3_kwh, c: "text-emerald-500" }
                                                                     ].map((item, idx) => (
                                                                         <div key={idx} className="space-y-1">
-                                                                            <span className="block text-[9px] font-black text-slate-400 uppercase">{item.l}</span>
+                                                                            <span className="block text-[11px] font-black text-text-secondary uppercase">{item.l}</span>
                                                                             <span className={`text-xl font-900 ${item.c}`}>{item.v.toFixed(4)}</span>
                                                                         </div>
                                                                     ))}
@@ -297,15 +297,15 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                         <div className="space-y-6 lg:border-l lg:border-border lg:pl-16">
                                                             <div className="flex items-center gap-2.5">
                                                                 <span className="text-xl">🔌</span>
-                                                                <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Potencia (€/kW/día)</span>
+                                                                <span className="text-[11px] font-black text-text-secondary uppercase tracking-widest">Potencia (€/kW/día)</span>
                                                             </div>
                                                             <div className="grid grid-cols-2 gap-4">
                                                                 <div className="space-y-1">
-                                                                    <span className="block text-[9px] font-black text-slate-400 uppercase">Punta</span>
+                                                                    <span className="block text-[11px] font-black text-text-secondary uppercase">Punta</span>
                                                                     <span className="text-xl font-900 text-text-primary">{tariff.p1_kw_day.toFixed(4)}</span>
                                                                 </div>
                                                                 <div className="space-y-1">
-                                                                    <span className="block text-[9px] font-black text-slate-400 uppercase">Valle</span>
+                                                                    <span className="block text-[11px] font-black text-text-secondary uppercase">Valle</span>
                                                                     <span className="text-xl font-900 text-text-primary">{tariff.p2_kw_day.toFixed(4)}</span>
                                                                 </div>
                                                             </div>
@@ -319,7 +319,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                         >
                                                             Optimizar mi ahorro
                                                         </Link>
-                                                        <p className="text-[10px] text-center text-slate-400 font-bold uppercase">Sin permanencia · Actualizado</p>
+                                                        <p className="text-[11px] text-center text-text-secondary font-bold uppercase">Sin permanencia · Actualizado</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -392,11 +392,11 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                     <h4 className="text-lg font-800 text-text-primary mb-2">{sim.name}</h4>
                                     <div className="flex items-center gap-2 mb-4">
                                         {renderStars(sim.rating)}
-                                        <span className="text-xs font-bold text-slate-400">{sim.rating}</span>
+                                        <span className="text-xs font-bold text-text-secondary">{sim.rating}</span>
                                     </div>
                                     <div className="flex items-center justify-between pt-4 border-t border-slate-50 dark:border-slate-800">
                                         <span className="text-[11px] font-bold text-primary">Desde {sim.minPrice.toFixed(3)} €</span>
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 inline-flex items-center gap-1 group-hover:text-primary transition-colors">
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-text-secondary inline-flex items-center gap-1 group-hover:text-primary transition-colors">
                                             Análisis
                                             <ChevronRight size={12} />
                                         </span>
@@ -413,13 +413,25 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                             <div className="h-px flex-grow bg-slate-200"></div>
                         </div>
                         <div className="grid md:grid-cols-2 gap-6">
+                            {provider.category === 'regulated' && (
+                                <Link href="/companias/comercializadoras-referencia" className="premium-card p-6 border border-border flex items-center gap-6 group hover:border-primary/50 transition-all bg-white dark:bg-slate-900">
+                                    <div className="w-16 h-16 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                                        <ShieldCheck size={24} />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <h4 className="font-800 text-text-primary group-hover:text-primary transition-colors">¿Qué es una comercializadora de referencia?</h4>
+                                        <p className="text-[12px] text-text-secondary leading-snug">Listado oficial completo y cómo funciona el Bono Social.</p>
+                                    </div>
+                                    <ArrowRight className="ml-auto text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" size={20} />
+                                </Link>
+                            )}
                             <Link href="/blog/como-leer-entender-factura-luz-2026" className="premium-card p-6 border border-border flex items-center gap-6 group hover:border-primary/50 transition-all bg-white dark:bg-slate-900">
                                 <div className="w-16 h-16 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
                                     <Newspaper size={24} />
                                 </div>
                                 <div className="space-y-1">
                                     <h4 className="font-800 text-text-primary group-hover:text-primary transition-colors">Manual: Cómo leer tu factura</h4>
-                                    <p className="text-[12px] text-text-secondary leading-tight">Aprende a identificar cada concepto y evitar cobros indebidos.</p>
+                                    <p className="text-[12px] text-text-secondary leading-snug">Aprende a identificar cada concepto y evitar cobros indebidos.</p>
                                 </div>
                                 <ArrowRight className="ml-auto text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" size={20} />
                             </Link>
@@ -429,7 +441,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                 </div>
                                 <div className="space-y-1">
                                     <h4 className="font-800 text-text-primary group-hover:text-primary transition-colors">Mercado Libre vs PVPC</h4>
-                                    <p className="text-[12px] text-text-secondary leading-tight">Descubre qué mercado te protege mejor en 2026 tras la reforma.</p>
+                                    <p className="text-[12px] text-text-secondary leading-snug">Descubre qué mercado te protege mejor en 2026 tras la reforma.</p>
                                 </div>
                                 <ArrowRight className="ml-auto text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" size={20} />
                             </Link>

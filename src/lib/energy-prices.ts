@@ -17,6 +17,31 @@ export interface ElectricityPriceData {
     allHours: ApiPriceData[];
 }
 
+export type PriceTramo = "Valle" | "Llano" | "Punta";
+
+export interface PriceTramoInfo {
+    tramo: PriceTramo;
+    action: string;
+    isCheap: boolean;
+    isExpensive: boolean;
+}
+
+/**
+ * Único criterio de clasificación de un precio frente a la media del día.
+ * Usado tanto por la tabla como por el reloj para que ambos den siempre
+ * el mismo veredicto (Valle/Llano/Punta) sobre la misma hora.
+ */
+export function getPriceTramo(price: number, average: number): PriceTramoInfo {
+    const diffPct = ((price - average) / average) * 100;
+    if (diffPct < -15) {
+        return { tramo: "Valle", action: "Ideal lavadora", isCheap: true, isExpensive: false };
+    }
+    if (diffPct > 15) {
+        return { tramo: "Punta", action: "Evitar consumo", isCheap: false, isExpensive: true };
+    }
+    return { tramo: "Llano", action: "Espera si puedes", isCheap: false, isExpensive: false };
+}
+
 /**
  * Función para obtener precios de ESIOS.
  * CUMPLE CON LAS NORMAS DE ESIOS (REE):

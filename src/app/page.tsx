@@ -515,7 +515,7 @@ export default async function Home() {
                 { name: "Energya VM", logo: "logo_energiavm.png", w: 100, h: 17, scale: "scale-130", slug: "energia-vm" },
                 { name: "Atulado", logo: "logo_atulado.png", w: 453, h: 222, scale: "scale-110", slug: "atulado" },
                 { name: "Esluz", logo: "logo_esluz.png", w: 69, h: 69, scale: "scale-85", slug: "esluz", colStart: "lg:col-start-2" },
-                { name: "COR", logo: "COR.svg", w: 400, h: 200, scale: "scale-125", slug: "comercializadoras-referencia", colStart: "lg:col-start-3" },
+                { name: "COR", logo: "COR.svg", w: 400, h: 200, scale: "scale-125", slug: "cor", colStart: "lg:col-start-3" },
                 { name: "Gana Energía", logo: "gana-logo.svg", w: 156, h: 32, darkLogo: "gana-logo-dark.svg", darkW: 156, darkH: 32, scale: "scale-125", slug: "gana-energia", colStart: "lg:col-start-4" },
                 { name: "CHC Energía", logo: "logo_chcenergia.png", w: 150, h: 84, scale: "scale-115", slug: "chc-energia", colStart: "lg:col-start-5" },
               ].map((brand, i) => (

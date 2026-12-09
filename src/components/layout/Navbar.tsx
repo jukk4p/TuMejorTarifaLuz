@@ -113,8 +113,8 @@ export default function Navbar() {
                                     {COMPANIES.map((company) => (
                                         <Link 
                                             key={company} 
-                                            href={company === "COR" 
-                                                ? "/companias/comercializadoras-referencia" 
+                                            href={company === "COR"
+                                                ? "/companias/cor"
                                                 : `/companias/${
                                                     company === "TotalEnergies" ? "total-energies" :
                                                     company === "Octopus" ? "octopus-energy" :
@@ -348,8 +348,8 @@ export default function Navbar() {
                                     {COMPANIES.map((company) => (
                                         <Link 
                                             key={company} 
-                                            href={company === "COR" 
-                                                ? "/companias/comercializadoras-referencia" 
+                                            href={company === "COR"
+                                                ? "/companias/cor"
                                                 : `/companias/${
                                                     company === "TotalEnergies" ? "total-energies" :
                                                     company === "Octopus" ? "octopus-energy" :

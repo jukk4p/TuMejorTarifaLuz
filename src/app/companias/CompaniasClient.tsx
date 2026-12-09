@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useTheme } from "next-themes";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { 
-    ShieldCheck, Star, StarHalf, CheckCircle, ChevronRight, 
+import {
+    ShieldCheck, Star, StarHalf, CheckCircle, ChevronRight,
     BadgeCheck, Radar, Shield, Search, ChevronDown, ListFilter,
-    Activity, Headphones, Scale, Zap
+    Activity, Headphones, Scale, Zap, AlertCircle
 } from "lucide-react";
 import { providers, Provider } from "./providersData";
 import JsonLd, { getBreadcrumbSchema } from "@/components/seo/JsonLd";
@@ -73,14 +73,14 @@ export default function CompaniasClient() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumbs View */}
                     <nav className="mb-8 flex" aria-label="Breadcrumb">
-                        <ol className="inline-flex items-center space-x-1 md:space-x-3 text-[10px] font-black uppercase tracking-widest">
+                        <ol className="inline-flex items-center space-x-1 md:space-x-3 text-[11px] font-black uppercase tracking-widest">
                             <li className="inline-flex items-center">
-                                <Link href="/" className="text-slate-400 hover:text-primary transition-colors">Inicio</Link>
+                                <Link href="/" className="text-text-secondary hover:text-primary transition-colors">Inicio</Link>
                             </li>
                             <li>
                                 <div className="flex items-center gap-2">
                                     <ChevronRight size={10} className="text-slate-300" />
-                                    <span className="text-slate-500">Compañías eléctricas</span>
+                                    <span className="text-text-secondary">Compañías eléctricas</span>
                                 </div>
                             </li>
                         </ol>
@@ -88,7 +88,7 @@ export default function CompaniasClient() {
 
                     {/* Header */}
                     <div className="text-center max-w-4xl mx-auto mb-16 space-y-6">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-black uppercase tracking-widest">
                             <ShieldCheck className="w-4 h-4" />
                             Análisis Imparcial
                         </div>
@@ -148,6 +148,19 @@ export default function CompaniasClient() {
                     </div>
 
                     {/* Grid */}
+                    {filteredAndSortedProviders.length === 0 ? (
+                        <div className="max-w-md mx-auto text-center py-20 space-y-4">
+                            <Search className="w-10 h-10 text-slate-300 mx-auto" />
+                            <p className="text-lg font-900 text-text-primary">No encontramos compañías con esos filtros</p>
+                            <p className="text-sm text-text-secondary">Prueba a cambiar la búsqueda o el tipo de compañía seleccionado.</p>
+                            <button
+                                onClick={() => { setSearchTerm(""); setFilterType("all"); }}
+                                className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-black text-[11px] uppercase tracking-widest rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all"
+                            >
+                                Borrar búsqueda
+                            </button>
+                        </div>
+                    ) : (
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {filteredAndSortedProviders.map((provider) => (
                             <Link
@@ -169,25 +182,42 @@ export default function CompaniasClient() {
                                             {renderStars(provider.rating)}
                                             <span className="font-700 text-lg text-text-primary ml-1">{provider.rating}</span>
                                         </div>
-                                        <span className="text-[10px] uppercase font-bold text-slate-400 tracking-widest">Puntuación</span>
+                                        <span className="text-[11px] uppercase font-bold text-text-secondary tracking-widest">Puntuación</span>
                                     </div>
                                 </div>
 
-                                <h3 className="text-2xl font-800 text-text-primary mb-4 group-hover:text-primary transition-colors">
+                                <h2 className="text-2xl font-800 text-text-primary mb-4 group-hover:text-primary transition-colors">
                                     {provider.name}
-                                </h3>
+                                </h2>
 
                                 <p className="text-sm text-text-secondary leading-relaxed mb-8 h-[2.8rem] line-clamp-2 overflow-hidden">
                                     {provider.description}
                                 </p>
 
                                 <div className="space-y-3 mb-6">
-                                    {provider.pros.slice(0, 2).map((pro, i) => (
-                                        <div key={i} className="flex items-center gap-2 text-xs font-medium text-text-secondary">
-                                            <CheckCircle className="w-4 h-4 text-emerald-500" />
-                                            {pro}
-                                        </div>
-                                    ))}
+                                    {provider.rating < 2.5 ? (
+                                        <>
+                                            {provider.pros.slice(0, 1).map((pro, i) => (
+                                                <div key={`p-${i}`} className="flex items-center gap-2 text-xs font-medium text-text-secondary">
+                                                    <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+                                                    {pro}
+                                                </div>
+                                            ))}
+                                            {provider.cons.slice(0, 1).map((con, i) => (
+                                                <div key={`c-${i}`} className="flex items-center gap-2 text-xs font-medium text-text-secondary">
+                                                    <AlertCircle className="w-4 h-4 text-warning shrink-0" />
+                                                    {con}
+                                                </div>
+                                            ))}
+                                        </>
+                                    ) : (
+                                        provider.pros.slice(0, 2).map((pro, i) => (
+                                            <div key={i} className="flex items-center gap-2 text-xs font-medium text-text-secondary">
+                                                <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+                                                {pro}
+                                            </div>
+                                        ))
+                                    )}
                                 </div>
 
                                 <div className="mb-8">
@@ -205,6 +235,7 @@ export default function CompaniasClient() {
                             </Link>
                         ))}
                     </div>
+                    )}
 
                     {/* Why Section */}
                     <div className="mt-32">
@@ -226,7 +257,7 @@ export default function CompaniasClient() {
                                     <div className="w-12 h-12 rounded-2xl bg-surface flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                         {item.icon}
                                     </div>
-                                    <h4 className="text-lg font-800 text-text-primary mb-3">{item.t}</h4>
+                                    <h3 className="text-lg font-800 text-text-primary mb-3">{item.t}</h3>
                                     <p className="text-sm text-text-secondary leading-relaxed font-medium">{item.d}</p>
                                 </div>
                             ))}
@@ -239,7 +270,7 @@ export default function CompaniasClient() {
                                 </div>
                                 <div>
                                     <p className="text-xs font-black text-text-primary uppercase tracking-widest">Análisis 100% independiente</p>
-                                    <p className="text-[10px] text-slate-400 italic">Última revisión: marzo 2026</p>
+                                    <p className="text-[11px] text-text-secondary italic">Última revisión: marzo 2026</p>
                                 </div>
                             </div>
                         </div>

@@ -1,15 +1,13 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
-import Image from "next/image";
-import { 
-    Zap, AlertCircle, Info, LayoutGrid, Clock as ClockIcon, 
-    BarChart3, TrendingDown, TrendingUp, Download, Check,
-    WashingMachine, Refrigerator, Car, Microwave, Wind, Thermometer
+import { useState, useMemo } from "react";
+import {
+    AlertCircle, Info, Download, Check,
+    WashingMachine, Utensils, Car, Flame, Wind, Thermometer, TrendingDown
 } from "lucide-react";
 import Link from "next/link";
 import PriceClock from "./PriceClock";
-import { ElectricityPriceData } from "@/lib/energy-prices";
+import { ElectricityPriceData, getPriceTramo } from "@/lib/energy-prices";
 
 interface BetterPriceData extends ElectricityPriceData {
     pricesArray: {
@@ -22,15 +20,6 @@ interface BetterPriceData extends ElectricityPriceData {
 
 export default function PrecioLuzHoyClient({ data, initialHour }: { data: BetterPriceData; initialHour: number }) {
     const [selectedHour, setSelectedHour] = useState(initialHour);
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
-
-    const activeItem = useMemo(() => {
-        return data.pricesArray.find(p => p.hourNum === selectedHour) || data.pricesArray[0];
-    }, [selectedHour, data.pricesArray]);
 
     const stats = {
         min: data.min,
@@ -39,9 +28,11 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
     };
 
     const downloadCSV = () => {
+        if (!data.pricesArray.length) return;
+
         const headers = ["Hora", "Precio (€/kWh)", "Tramo", "vs Media (%)"];
         const rows = data.pricesArray.map(p => {
-            const tramo = p.price < stats.avg ? "Valle" : p.price > (stats.avg * 1.2) ? "Punta" : "Llano";
+            const { tramo } = getPriceTramo(p.price, stats.avg);
             const vsMedia = (((p.price - stats.avg) / stats.avg) * 100).toFixed(2);
             return [`${String(p.hourNum).padStart(2, '0')}:00`, p.price.toFixed(5), tramo, `${vsMedia}%`];
         });
@@ -58,42 +49,38 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
         document.body.removeChild(link);
     };
 
-    const getApplianceRecommendations = () => {
-        const appliances = [
-            { id: 'wash', name: 'Lavadora', consumption: 1, icon: <TrendingDown size={16} /> },
-            { id: 'dish', name: 'Lavavajillas', consumption: 1.2, icon: <LayoutGrid size={16} /> },
-            { id: 'car', name: 'Coche eléctrico', consumption: 7, icon: <Car size={16} /> },
-            { id: 'oven', name: 'Horno', consumption: 1.5, icon: <Microwave size={16} /> },
-            { id: 'ac', name: 'Aire acondicionado', consumption: 1.2, icon: <Wind size={16} /> },
-            { id: 'water', name: 'Acumulador de agua', consumption: 2, icon: <Thermometer size={16} /> },
-        ];
+    // Las 3 horas más baratas del día son las mismas para cualquier electrodoméstico
+    // (el precio depende de la hora, no del aparato): se muestran una sola vez en el
+    // aviso de ventana barata, y cada tarjeta solo aporta su propio coste estimado.
+    const cheapestWindow = useMemo(() => {
+        const sorted = data.pricesArray.toSorted((a, b) => a.price - b.price);
+        const best3 = sorted.slice(0, 3).map(h => h.hourNum).sort((a, b) => a - b);
+        const avgPrice = best3.length
+            ? best3.reduce((sum, h) => sum + (data.pricesArray.find(p => p.hourNum === h)?.price || 0), 0) / best3.length
+            : 0;
+        return {
+            hoursList: best3.map(h => `${String(h).padStart(2, '0')}:00`).join(", "),
+            avgPrice
+        };
+    }, [data.pricesArray]);
 
-        // Find 3 best hours (consecutive or not? Better 3 best discrete hours or window)
-        // User said "3 mejores horas", let's pick the 3 lowest individual hours
-        const sortedHours = data.pricesArray.toSorted((a, b) => a.price - b.price);
-        const best3 = sortedHours.slice(0, 3).map(h => h.hourNum).sort((a, b) => a - b);
-
-        return appliances.map(app => {
-            const avgPrice = (data.pricesArray.find(p => p.hourNum === best3[0])?.price || 0);
-            const estCost = avgPrice * app.consumption;
-            
-            const hoursList = best3.map(h => `${String(h).padStart(2, '0')}:00`).join(", ");
-
-            return {
-                ...app,
-                bestHour: hoursList,
-                estCost: estCost.toFixed(2)
-            };
-        });
-    };
-
-    const appliances = useMemo(() => getApplianceRecommendations(), [data.pricesArray]);
+    const appliances = useMemo(() => [
+        { id: 'wash', name: 'Lavadora', consumption: 1, icon: <WashingMachine size={16} /> },
+        { id: 'dish', name: 'Lavavajillas', consumption: 1.2, icon: <Utensils size={16} /> },
+        { id: 'car', name: 'Coche eléctrico', consumption: 7, icon: <Car size={16} /> },
+        { id: 'oven', name: 'Horno', consumption: 1.5, icon: <Flame size={16} /> },
+        { id: 'ac', name: 'Aire acondicionado', consumption: 1.2, icon: <Wind size={16} /> },
+        { id: 'water', name: 'Acumulador de agua', consumption: 2, icon: <Thermometer size={16} /> },
+    ].map(app => ({
+        ...app,
+        estCost: (cheapestWindow.avgPrice * app.consumption).toFixed(2)
+    })), [cheapestWindow]);
 
     const getBadgeStyle = (price: number) => {
         const ratio = price / data.average;
-        if (ratio < 0.8) return { label: "BAJO", classes: "bg-[#f0fdf4] text-[#064e3b]" };
-        if (ratio > 1.2) return { label: "ALTO", classes: "bg-[#fef2f2] text-[#991b1b]" };
-        return { label: "MEDIO", classes: "bg-[#fefce8] text-[#854f0b]" };
+        if (ratio < 0.8) return { label: "BAJO", classes: "bg-emerald-500/10 text-emerald-600" };
+        if (ratio > 1.2) return { label: "ALTO", classes: "bg-rose-500/10 text-rose-600" };
+        return { label: "MEDIO", classes: "bg-amber-500/10 text-amber-600" };
     };
 
     const currentBadge = getBadgeStyle(data.current);
@@ -103,40 +90,37 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* 1. Header & Quick Context */}
                 <div className="text-center max-w-4xl mx-auto mb-12 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest">
-                        <span>⚡</span> Mercado Regulado (PVPC)
-                    </div>
                     <h1 className="text-4xl md:text-7xl font-900 text-text-primary leading-[1.1] tracking-tight">
                         Analizador de <span className="text-primary italic">Precio Hoy</span>
                     </h1>
-                    
+
                     {/* Block 0: Quick metrics */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
                         <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
-                            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Precio ahora</span>
+                            <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Precio ahora</span>
                             <div className="flex items-center gap-2">
                                 <span className="text-xl font-900 text-slate-900 dark:text-white">{data.current.toFixed(3)}</span>
-                                <span className={`px-2 py-0.5 rounded-md text-[9px] font-black tracking-tighter ${currentBadge.classes}`}>
+                                <span className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-tighter ${currentBadge.classes}`}>
                                     {currentBadge.label}
                                 </span>
                             </div>
                         </div>
                         <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
-                            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Mínimo hoy</span>
+                            <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Mínimo hoy</span>
                             <span className="text-xl font-900 text-slate-900 dark:text-white">{data.min.toFixed(3)}</span>
                         </div>
                         <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
-                            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Máximo hoy</span>
+                            <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Máximo hoy</span>
                             <span className="text-xl font-900 text-slate-900 dark:text-white">{data.max.toFixed(3)}</span>
                         </div>
                         <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
-                            <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Media jornada</span>
+                            <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Media jornada</span>
                             <span className="text-xl font-900 text-slate-900 dark:text-white">{data.average.toFixed(3)}</span>
                         </div>
                     </div>
 
                 {/* SEO Paragraph */}
-                <p className="text-base text-text-secondary leading-relaxed max-w-3xl mx-auto pt-8">
+                <p className="text-base text-text-secondary leading-relaxed max-w-2xl mx-auto pt-8">
                     Mantente informado sobre el <strong>precio de la luz hoy en España</strong> en tiempo real con nuestra avanzada herramienta de análisis. 
                     Este monitor dinámico utiliza los datos oficiales publicados por OMIE para ofrecerte el <strong>precio kWh hoy en España</strong> bajo la 
                     modalidad de la tarifa regulada (<strong>PVPC hoy</strong>), fundamental para cualquier hogar que busque optimizar su consumo. 
@@ -174,11 +158,11 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-slate-50 dark:bg-surface-2 border-b border-border">
-                                    <th className="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Hora</th>
-                                    <th className="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Precio €/kWh</th>
-                                    <th className="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Tramo</th>
-                                    <th className="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest hidden md:table-cell">vs Media</th>
-                                    <th className="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest hidden md:table-cell">Acción</th>
+                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest">Hora</th>
+                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest">Precio €/kWh</th>
+                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest" title="Tramo horario: Valle (barato), Llano (normal) o Punta (caro)">Tramo</th>
+                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest hidden md:table-cell">vs Media</th>
+                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest hidden md:table-cell">Acción</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -187,42 +171,40 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                                     const isCurrent = initialHour === hNum;
                                     const isSelected = selectedHour === hNum;
                                     const diff = ((p.price - stats.avg) / stats.avg) * 100;
-                                    
-                                    let priceColor = "text-slate-900 dark:text-white";
-                                    let actionText = "Espera si puedes";
-                                    if (diff < -15) {
-                                        priceColor = "text-[#059669]";
-                                        actionText = "Ideal lavadora";
-                                    } else if (diff > 15) {
-                                        priceColor = "text-[#dc2626]";
-                                        actionText = "Evitar consumo";
-                                    } else if (diff < 0) {
-                                        priceColor = "text-[#d97706]";
-                                    }
 
-                                    const tramoType = p.price < stats.avg ? "Valle" : p.price > (stats.avg * 1.2) ? "Punta" : "Llano";
+                                    const { tramo: tramoType, action: actionText, isCheap, isExpensive } = getPriceTramo(p.price, stats.avg);
+                                    let priceColor = "text-slate-900 dark:text-white";
+                                    if (isCheap) priceColor = "text-[#059669]";
+                                    else if (isExpensive) priceColor = "text-[#dc2626]";
+                                    else if (diff < 0) priceColor = "text-[#d97706]";
+
                                     const tramoBadge = tramoType === "Valle" ? "bg-emerald-500/10 text-emerald-600" : tramoType === "Punta" ? "bg-rose-500/10 text-rose-600" : "bg-warning/10 text-amber-600";
 
                                     return (
-                                        <tr 
-                                            key={i} 
+                                        <tr
+                                            key={i}
                                             onClick={() => setSelectedHour(hNum)}
-                                            className={`group cursor-pointer border-b border-border transition-all hover:bg-slate-50 dark:hover:bg-white/5 
-                                                ${isCurrent ? 'bg-[#eff6ff] dark:bg-primary/5 border-l-4 border-l-primary' : ''}
-                                                ${isSelected && !isCurrent ? 'bg-slate-100 dark:bg-white/10' : ''}
+                                            className={`group cursor-pointer border-b border-border transition-all hover:bg-slate-50 dark:hover:bg-white/5
+                                                ${isCurrent ? 'bg-primary/5' : ''}
+                                                ${isSelected && !isCurrent ? 'bg-primary/10' : ''}
                                             `}
                                         >
-                                            <td className="px-6 py-4 font-bold text-sm text-text-primary">{p.hour}</td>
+                                            <td className="px-6 py-4 font-bold text-sm text-text-primary">
+                                                <span className="inline-flex items-center gap-2">
+                                                    {p.hour}
+                                                    {isCurrent && <span className="px-1.5 py-0.5 rounded text-[11px] font-black uppercase bg-primary/10 text-primary">Ahora</span>}
+                                                </span>
+                                            </td>
                                             <td className={`px-6 py-4 font-900 text-sm ${priceColor}`}>{p.price.toFixed(3)}</td>
                                             <td className="px-6 py-4">
-                                                <span className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter ${tramoBadge}`}>
+                                                <span className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-tighter ${tramoBadge}`}>
                                                     {tramoType}
                                                 </span>
                                             </td>
                                             <td className={`px-6 py-4 text-xs font-black hidden md:table-cell ${diff < 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
                                                 {diff > 0 ? '+' : ''}{diff.toFixed(1)}%
                                             </td>
-                                            <td className="px-6 py-4 text-[11px] font-medium text-slate-500 hidden md:table-cell">{actionText}</td>
+                                            <td className="px-6 py-4 text-[11px] font-medium text-text-secondary hidden md:table-cell">{actionText}</td>
                                         </tr>
                                     );
                                 })}
@@ -233,7 +215,10 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
 
                 {/* 4. Appliances Recommendation */}
                 <div className="mb-24 mt-32">
-                    <h2 className="text-3xl font-900 text-text-primary tracking-tight mb-8">¿Cuándo encender cada electrodoméstico hoy?</h2>
+                    <h2 className="text-3xl font-900 text-text-primary tracking-tight mb-4">¿Cuándo encender cada electrodoméstico hoy?</h2>
+                    <p className="text-sm text-text-secondary mb-8">
+                        La ventana más barata de hoy es <strong className="text-emerald-600">{cheapestWindow.hoursList}</strong>. Cada aparato consume distinto, así que el coste estimado varía aunque la hora ideal sea la misma para todos.
+                    </p>
                     <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
                         {appliances.map((app, i) => (
                             <div key={i} className="bg-white dark:bg-surface border border-border/50 rounded-2xl p-6 flex items-start gap-4 shadow-sm hover:shadow-md transition-all">
@@ -241,9 +226,8 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                                     {app.icon}
                                 </div>
                                 <div className="space-y-1">
-                                    <h4 className="font-700 text-text-primary">{app.name}</h4>
-                                    <p className="text-emerald-600 font-bold text-[13px]">Mejor hora: {app.bestHour}</p>
-                                    <p className="text-[11px] text-slate-500">Precio estimado: <span className="font-bold text-slate-900 dark:text-white">{app.estCost}€</span></p>
+                                    <h3 className="font-700 text-text-primary">{app.name}</h3>
+                                    <p className="text-[11px] text-text-secondary">Coste estimado: <span className="font-bold text-slate-900 dark:text-white">{app.estCost}€</span></p>
                                 </div>
                             </div>
                         ))}

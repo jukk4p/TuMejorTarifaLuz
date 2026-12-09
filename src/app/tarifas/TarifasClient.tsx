@@ -49,7 +49,7 @@ const COMPANY_SLUGS: Record<string, string> = {
     "Esluz": "esluz",
     "Gana Energía": "gana-energia",
     "CHC Energía": "chc-energia",
-    "Comercializadoras de Referencia": "comercializadoras-referencia"
+    "Comercializadoras de Referencia": "cor"
 };
 
 export default function TarifasClient() {

@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { AlertCircle } from "lucide-react";
 import { Metadata } from "next";
 import { getElectricityPrices } from "@/lib/energy-prices";
 import PrecioLuzHoyClient from "./PrecioLuzHoyClient";
@@ -33,9 +34,31 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PrecioLuzHoyPage() {
     const pricesData = await getElectricityPrices();
-    
+
     if (!pricesData) {
-        return <div>Error cargando datos...</div>;
+        return (
+            <>
+                <Navbar />
+                <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-24 flex items-center justify-center">
+                    <div className="max-w-md mx-auto text-center px-6 space-y-6">
+                        <div className="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center mx-auto">
+                            <AlertCircle size={28} />
+                        </div>
+                        <h1 className="text-2xl font-900 text-text-primary">No hemos podido cargar el precio de la luz</h1>
+                        <p className="text-sm text-text-secondary leading-relaxed">
+                            La fuente oficial de precios (ESIOS/OMIE) no ha respondido. Es temporal: vuelve a intentarlo en unos minutos.
+                        </p>
+                        <a
+                            href="/precio-luz-hoy"
+                            className="inline-flex items-center justify-center px-6 py-3 bg-primary text-white font-black text-[11px] uppercase tracking-widest rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all"
+                        >
+                            Reintentar
+                        </a>
+                    </div>
+                </main>
+                <Footer />
+            </>
+        );
     }
 
     const pricesArray = (pricesData.allHours || []).map((p) => ({

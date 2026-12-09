@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { providers } from "./companias/providersData";
 
 export const metadata: Metadata = {
     title: "Página no encontrada",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 const SUGGESTIONS = [
     { href: "/comparador", label: "Comparador de tarifas", detail: "Encuentra tu mejor tarifa en 2 minutos" },
-    { href: "/companias", label: "Compañías de luz", detail: "Análisis y opiniones de 14 comercializadoras" },
+    { href: "/companias", label: "Compañías de luz", detail: `Análisis y opiniones de ${providers.length} comercializadoras` },
     { href: "/precio-luz-hoy", label: "Precio de la luz hoy", detail: "PVPC hora a hora, actualizado a diario" },
     { href: "/blog", label: "Blog", detail: "Guías para entender y bajar tu factura" },
 ];

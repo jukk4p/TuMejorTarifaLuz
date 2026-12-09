@@ -283,7 +283,7 @@ const staticProviders: Provider[] = [
         prosDetail: ["Basado en el pool", "Ayuda a vulnerables", "Control estatal", "Total libertad"],
         cons: ["Precio volátil", "Sin servicios añadidos"],
         consDetail: ["Cambia cada hora", "Luz básica solamente"],
-        slug: "comercializadoras-referencia",
+        slug: "cor",
         color: "var(--primary)",
         minPrice: 0.1047,
         category: 'regulated',
