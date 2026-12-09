@@ -39,7 +39,16 @@ export default function LoginPage() {
     const getRedirectTarget = () => {
         if (typeof window === "undefined") return "/mi-cuenta";
         const redirect = new URLSearchParams(window.location.search).get("redirect");
-        return redirect && redirect.startsWith("/") ? redirect : "/mi-cuenta";
+        if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//") || redirect.includes("\\")) {
+            return "/mi-cuenta";
+        }
+        try {
+            const target = new URL(redirect, window.location.origin);
+            if (target.origin !== window.location.origin) return "/mi-cuenta";
+            return target.pathname + target.search + target.hash;
+        } catch {
+            return "/mi-cuenta";
+        }
     };
 
     const handleGoogleLogin = async () => {
