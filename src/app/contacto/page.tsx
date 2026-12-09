@@ -21,19 +21,14 @@ export default function ContactoPage() {
                 {/* Background Decorative Elements */}
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                     <div className="absolute top-[10%] left-[5%] w-[40rem] h-[40rem] bg-primary/5 rounded-full blur-[120px] animate-pulse"></div>
-                    <div className="absolute bottom-[10%] right-[5%] w-[30rem] h-[30rem] bg-accent/5 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '2s' }}></div>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-grid-pattern opacity-[0.03] dark:opacity-[0.05]"></div>
                 </div>
 
                 <div className="max-w-7xl mx-auto relative z-10">
                     {/* Header Section */}
-                    <div className="text-center mb-20 space-y-4">
-                        <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-[0.2em] mb-2">
-                            Canales de atención
-                        </span>
+                    <div className="text-center mb-16 space-y-4">
                         <h1 className="text-5xl md:text-7xl font-black text-text-primary tracking-tight leading-[0.9]">
                             Estamos aquí para <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">ayudarte a ahorrar.</span>
+                            ayudarte a ahorrar.
                         </h1>
                         <p className="text-xl text-text-secondary max-w-2xl mx-auto font-medium leading-relaxed">
                             Resuelve tus dudas sobre el mercado eléctrico o recibe asesoramiento gratuito sobre tu factura de luz.
@@ -44,7 +39,7 @@ export default function ContactoPage() {
                         {/* Info Column */}
                         <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-32">
                             <div className="premium-3d-card p-8 bg-surface/50 backdrop-blur-xl border border-border/50 rounded-[2.5rem] shadow-2xl">
-                                <h3 className="text-2xl font-black text-text-primary mb-8">Información Directa</h3>
+                                <h2 className="text-2xl font-black text-text-primary mb-8">Información Directa</h2>
                                 
                                 <div className="space-y-8">
                                     <div className="flex gap-6 group">
@@ -78,15 +73,15 @@ export default function ContactoPage() {
                                         <CheckCircle2 className="w-5 h-5 text-accent" />
                                         <span className="text-xs font-bold uppercase tracking-widest">Servicio Gratuito</span>
                                     </div>
-                                    <h4 className="text-xl font-black mb-2">¿Quieres que te llamemos?</h4>
+                                    <h3 className="text-xl font-black mb-2">¿Quieres un análisis gratuito?</h3>
                                     <p className="text-white/80 text-sm mb-6 leading-relaxed">
-                                        Uno de nuestros expertos energéticos puede analizar tu factura actual totalmente gratis y sin compromiso.
+                                        Cuéntanos tu caso en el formulario y uno de nuestros expertos energéticos analizará tu factura actual totalmente gratis y sin compromiso.
                                     </p>
                                     <a
                                         href="#contacto-form"
                                         className="w-full flex items-center justify-center bg-white text-primary font-black py-4 rounded-2xl shadow-lg hover:shadow-white/20 hover:-translate-y-1 active:translate-y-0 transition-all duration-300"
                                     >
-                                        Escríbenos y te contactamos
+                                        Ir al formulario
                                     </a>
                                 </div>
                             </div>

@@ -30,6 +30,18 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
+/* Foco y selección de texto con la marca en vez del azul por defecto del navegador (ver crítica /contacto). */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--primary), transparent 75%);
+  color: inherit;
+}
+
 :root {
 
   /* === FONDOS DE SECCIÓN === */

@@ -9,15 +9,14 @@ export default function FundadorSection() {
       <div className="lg:col-span-12 space-y-8 relative z-10">
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="space-y-4 text-center mb-12">
-            <h2 className="text-primary font-bold uppercase tracking-[0.2em] text-xs">El Fundador</h2>
-            <p className="text-4xl md:text-5xl font-900 text-text-primary tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-900 text-text-primary tracking-tight">
               Iván González
-            </p>
+            </h2>
             <p className="text-lg text-slate-500 font-700">Desarrollador y fundador de TuMejorTarifaLuz</p>
           </div>
 
           <div className="prose prose-lg prose-slate dark:prose-invert max-w-none space-y-8">
-            <blockquote className="text-xl md:text-2xl text-text-primary leading-relaxed italic border-l-8 border-primary pl-8 py-6 bg-primary/5 rounded-r-3xl my-10 font-medium">
+            <blockquote className="text-xl md:text-2xl text-text-primary leading-relaxed italic border border-primary/20 px-8 py-6 bg-primary/5 rounded-3xl my-10 font-medium">
               "Durante más de dos años estuve analizando y optimizando las facturas de luz de mis familiares y amigos. Lo que empezó como un favor puntual se convirtió en una rutina: alguien me mandaba su factura, yo la cruzaba con el mercado, y casi siempre encontraba un ahorro significativo que nadie les había contado."
             </blockquote>
 
@@ -52,12 +51,12 @@ export default function FundadorSection() {
                 <div className="bg-slate-900 rounded-[2rem] p-8 flex items-center justify-around text-center">
                   <div className="space-y-1">
                     <p className="text-white font-900 text-3xl">2025</p>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Fundación</p>
+                    <p className="text-[11px] font-bold text-slate-300 uppercase tracking-widest">Fundación</p>
                   </div>
                   <div className="w-px h-12 bg-white/10"></div>
                   <div className="space-y-1">
                     <p className="text-primary font-900 text-3xl">100%</p>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Independiente</p>
+                    <p className="text-[11px] font-bold text-slate-300 uppercase tracking-widest">Independiente</p>
                   </div>
                 </div>
               </div>

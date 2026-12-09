@@ -22,13 +22,24 @@ export default function Privacidad() {
                             <p className="text-slate-500 uppercase tracking-widest text-[10px] font-bold">Última actualización: Marzo 2026</p>
                         </div>
 
-                        <div className="prose prose-slate dark:prose-invert max-w-none">
-                            <h2 className="text-xl font-bold mb-4">1. Tratamiento de Datos Personales</h2>
+                        <nav aria-label="Índice de secciones" className="max-w-[70ch] mx-auto p-6 bg-surface-2/50 border border-border rounded-2xl">
+                            <p className="text-xs font-black text-text-muted uppercase tracking-widest mb-3">Índice</p>
+                            <ol className="space-y-2 text-sm">
+                                <li><a href="#tratamiento" className="text-primary hover:underline">1. Tratamiento de Datos Personales</a></li>
+                                <li><a href="#finalidad" className="text-primary hover:underline">2. Finalidad del Tratamiento e IA</a></li>
+                                <li><a href="#conservacion" className="text-primary hover:underline">3. Conservación y Almacenamiento</a></li>
+                                <li><a href="#derechos" className="text-primary hover:underline">4. Derechos de los Usuarios</a></li>
+                                <li><a href="#seguridad" className="text-primary hover:underline">5. Seguridad de la Información</a></li>
+                            </ol>
+                        </nav>
+
+                        <div className="prose prose-slate dark:prose-invert max-w-[70ch] mx-auto">
+                            <h2 id="tratamiento" className="text-xl font-bold mb-4 leading-snug scroll-mt-32">1. Tratamiento de Datos Personales</h2>
                             <p className="mb-8">
                                 En TuMejorTarifaLuz nos tomamos muy en serio tu privacidad. Los datos recogidos a través de nuestro comparador (consumos, potencias y datos de factura) se utilizan exclusivamente para realizar el análisis comparativo solicitado y mostrarte las mejores opciones de ahorro.
                             </p>
 
-                            <h2 className="text-xl font-bold mb-4">2. Finalidad del Tratamiento e Inteligencia Artificial</h2>
+                            <h2 id="finalidad" className="text-xl font-bold mb-4 leading-snug scroll-mt-32">2. Finalidad del Tratamiento e Inteligencia Artificial</h2>
                             <p className="mb-4">
                                 La finalidad principal es proporcionarte una comparativa precisa de tarifas eléctricas. Para ello, utilizamos tecnologías de <strong>Inteligencia Artificial (Google Gemini API)</strong> que analizan automáticamente tu factura para extraer consumos y potencias de forma eficiente.
                             </p>
@@ -36,7 +47,7 @@ export default function Privacidad() {
                                 Al subir tu factura, consientes expresamente este procesamiento automatizado necesario para la prestación del servicio.
                             </p>
 
-                            <h2 className="text-xl font-bold mb-4">3. Conservación y Almacenamiento</h2>
+                            <h2 id="conservacion" className="text-xl font-bold mb-4 leading-snug scroll-mt-32">3. Conservación y Almacenamiento</h2>
                             <p className="mb-4">
                                 Las facturas subidas se procesan para permitirte consultar tu historial de ahorros. Estos archivos se almacenan de forma segura en servidores protegidos bajo estrictos protocolos de seguridad, pero el usuario mantiene el control total sobre ellos en todo momento.
                             </p>
@@ -47,12 +58,12 @@ export default function Privacidad() {
                                 Es importante destacar que TuMejorTarifaLuz no "colecciona" tus documentos; solo conservamos el análisis técnico (consumos y potencias) necesario para el funcionamiento del comparador mientras tú decidas mantener los datos en tu cuenta.
                             </p>
 
-                            <h2 className="text-xl font-bold mb-4">4. Derechos de los Usuarios</h2>
+                            <h2 id="derechos" className="text-xl font-bold mb-4 leading-snug scroll-mt-32">4. Derechos de los Usuarios</h2>
                             <p className="mb-8">
                                 De acuerdo con el RGPD, tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. Puedes ejercer estos derechos enviando un correo a contacto@tumejortarifaluz.es adjuntando una copia de tu documento de identidad.
                             </p>
 
-                            <h2 className="text-xl font-bold mb-4">5. Seguridad de la Información</h2>
+                            <h2 id="seguridad" className="text-xl font-bold mb-4 leading-snug scroll-mt-32">5. Seguridad de la Información</h2>
                             <p className="mb-8">
                                 Aplicamos medidas técnicas de última generación, incluyendo cifrado SSL en todas las comunicaciones y almacenamiento en servidores seguros ubicados en la Unión Europea, para garantizar que tu información esté protegida en todo momento.
                             </p>

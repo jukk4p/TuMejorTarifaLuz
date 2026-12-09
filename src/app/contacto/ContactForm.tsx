@@ -4,21 +4,37 @@ import { useState } from "react";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { submitContactForm } from "./actions";
 
+type FieldErrors = { name?: string; email?: string; subject?: string; message?: string };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export default function ContactForm() {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [message, setMessage] = useState("");
+    const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        setStatus('loading');
-        
+
         const formData = new FormData(e.currentTarget);
         const data = {
-            name: formData.get('name') as string,
-            email: formData.get('email') as string,
-            subject: formData.get('subject') as string,
-            message: formData.get('message') as string,
+            name: (formData.get('name') as string || "").trim(),
+            email: (formData.get('email') as string || "").trim(),
+            subject: (formData.get('subject') as string || "").trim(),
+            message: (formData.get('message') as string || "").trim(),
         };
+
+        const errors: FieldErrors = {};
+        if (!data.name) errors.name = "Indica tu nombre.";
+        if (!data.email) errors.email = "Indica tu email de contacto.";
+        else if (!EMAIL_RE.test(data.email)) errors.email = "Introduce un email válido.";
+        if (!data.subject) errors.subject = "Elige el motivo de tu consulta.";
+        if (!data.message) errors.message = "Cuéntanos brevemente en qué podemos ayudarte.";
+
+        setFieldErrors(errors);
+        if (Object.keys(errors).length > 0) return;
+
+        setStatus('loading');
 
         try {
             const result = await submitContactForm(data);
@@ -57,44 +73,49 @@ export default function ContactForm() {
     }
 
     return (
-        <div className="glass-card premium-card p-8 md:p-12 shadow-2xl relative overflow-hidden group">
-            <div className="absolute top-0 left-0 w-2 h-full bg-primary/50"></div>
-            
-            <form onSubmit={handleSubmit} className="relative z-10 space-y-8">
+        <div className="glass-card premium-card p-8 md:p-12 shadow-2xl relative overflow-hidden group border-t-4 border-primary/50">
+            <form onSubmit={handleSubmit} noValidate className="relative z-10 space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-3">
-                        <label htmlFor="name" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Nombre Completo</label>
+                        <label htmlFor="name" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Nombre Completo <span className="text-primary">*</span></label>
                         <input
                             type="text"
                             id="name"
                             name="name"
-                            required
+                            aria-invalid={!!fieldErrors.name}
+                            aria-describedby={fieldErrors.name ? "name-error" : undefined}
                             placeholder="Ej. Laura García"
-                            className="w-full bg-surface-2 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-2xl px-6 py-4 transition-all placeholder:text-text-subtle font-medium outline-none text-text-primary"
+                            className={`w-full bg-surface-2 border rounded-2xl px-6 py-4 transition-all placeholder:text-text-subtle font-medium outline-none text-text-primary ${fieldErrors.name ? "border-red-400 focus:border-red-400 focus:ring-4 focus:ring-red-400/10" : "border-border focus:border-primary focus:ring-4 focus:ring-primary/10"}`}
                         />
+                        {fieldErrors.name && <p id="name-error" className="text-xs font-bold text-red-600 dark:text-red-400 pl-1">{fieldErrors.name}</p>}
                     </div>
                     <div className="space-y-3">
-                        <label htmlFor="email" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Email de contacto</label>
+                        <label htmlFor="email" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Email de contacto <span className="text-primary">*</span></label>
                         <input
                             type="email"
                             id="email"
                             name="email"
-                            required
+                            aria-invalid={!!fieldErrors.email}
+                            aria-describedby={fieldErrors.email ? "email-error" : undefined}
                             placeholder="laura@ejemplo.com"
-                            className="w-full bg-surface-2 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-2xl px-6 py-4 transition-all placeholder:text-text-subtle font-medium outline-none text-text-primary"
+                            className={`w-full bg-surface-2 border rounded-2xl px-6 py-4 transition-all placeholder:text-text-subtle font-medium outline-none text-text-primary ${fieldErrors.email ? "border-red-400 focus:border-red-400 focus:ring-4 focus:ring-red-400/10" : "border-border focus:border-primary focus:ring-4 focus:ring-primary/10"}`}
                         />
+                        {fieldErrors.email && <p id="email-error" className="text-xs font-bold text-red-600 dark:text-red-400 pl-1">{fieldErrors.email}</p>}
                     </div>
                 </div>
 
                 <div className="space-y-3">
-                    <label htmlFor="subject" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Motivo de la consulta</label>
+                    <label htmlFor="subject" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Motivo de la consulta <span className="text-primary">*</span></label>
                     <div className="relative">
                         <select
                             id="subject"
                             name="subject"
-                            required
-                            className="w-full bg-surface-2 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-2xl px-6 py-4 transition-all text-text-primary font-medium appearance-none outline-none"
+                            defaultValue=""
+                            aria-invalid={!!fieldErrors.subject}
+                            aria-describedby={fieldErrors.subject ? "subject-error" : undefined}
+                            className={`w-full bg-surface-2 border rounded-2xl px-6 py-4 transition-all text-text-primary font-medium appearance-none outline-none ${fieldErrors.subject ? "border-red-400 focus:border-red-400 focus:ring-4 focus:ring-red-400/10" : "border-border focus:border-primary focus:ring-4 focus:ring-primary/10"}`}
                         >
+                            <option value="" disabled>Selecciona un motivo...</option>
                             <option value="Analizar mi factura actual (Gratis)">Analizar mi factura actual (Gratis)</option>
                             <option value="Problema con el comparador">Problema con el comparador</option>
                             <option value="Sugerencia de mejora">Sugerencia de mejora</option>
@@ -104,18 +125,21 @@ export default function ContactForm() {
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"></path></svg>
                         </div>
                     </div>
+                    {fieldErrors.subject && <p id="subject-error" className="text-xs font-bold text-red-600 dark:text-red-400 pl-1">{fieldErrors.subject}</p>}
                 </div>
 
                 <div className="space-y-3">
-                    <label htmlFor="message" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Mensaje o Comentarios</label>
+                    <label htmlFor="message" className="text-xs font-black text-text-primary uppercase tracking-widest pl-1">Mensaje o Comentarios <span className="text-primary">*</span></label>
                     <textarea
                         id="message"
                         name="message"
                         rows={5}
-                        required
+                        aria-invalid={!!fieldErrors.message}
+                        aria-describedby={fieldErrors.message ? "message-error" : undefined}
                         placeholder="Cuéntanos brevemente en qué podemos ayudarte..."
-                        className="w-full bg-surface-2 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 rounded-2xl px-6 py-4 transition-all resize-none placeholder:text-text-subtle font-medium outline-none text-text-primary"
+                        className={`w-full bg-surface-2 border rounded-2xl px-6 py-4 transition-all resize-none placeholder:text-text-subtle font-medium outline-none text-text-primary ${fieldErrors.message ? "border-red-400 focus:border-red-400 focus:ring-4 focus:ring-red-400/10" : "border-border focus:border-primary focus:ring-4 focus:ring-primary/10"}`}
                     ></textarea>
+                    {fieldErrors.message && <p id="message-error" className="text-xs font-bold text-red-600 dark:text-red-400 pl-1">{fieldErrors.message}</p>}
                 </div>
 
                 {status === 'error' && (
