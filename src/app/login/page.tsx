@@ -45,7 +45,9 @@ export default function LoginPage() {
         try {
             const target = new URL(redirect, window.location.origin);
             if (target.origin !== window.location.origin) return "/mi-cuenta";
-            return target.pathname + target.search + target.hash;
+            const path = target.pathname;
+            if (!path.startsWith("/") || path.startsWith("//") || path.startsWith("/\\")) return "/mi-cuenta";
+            return path + target.search + target.hash;
         } catch {
             return "/mi-cuenta";
         }
