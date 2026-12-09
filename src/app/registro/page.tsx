@@ -11,7 +11,7 @@ import { auth, db } from "@/lib/firebase";
 import { doc, setDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, ShieldCheck, Zap, Heart } from "lucide-react";
+import { CheckCircle2, ArrowRight, ShieldCheck, Zap, Heart, Eye, EyeOff } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -21,6 +21,7 @@ export default function RegistroPage() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const router = useRouter();
 
     const initializeUserProfile = async (user: any, customName?: string) => {
@@ -90,8 +91,6 @@ export default function RegistroPage() {
                 {/* Background Decorations */}
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                     <div className="absolute top-[20%] right-[-5%] w-[40rem] h-[40rem] bg-primary/5 rounded-full blur-[120px] animate-pulse"></div>
-                    <div className="absolute bottom-0 left-[-10%] w-[35rem] h-[35rem] bg-accent/5 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '3s' }}></div>
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-grid-pattern opacity-[0.03]"></div>
                 </div>
 
                 <div className="max-w-6xl mx-auto relative z-10">
@@ -100,12 +99,9 @@ export default function RegistroPage() {
                         {/* Content Column */}
                         <div className="space-y-10 order-2 lg:order-1">
                             <div className="space-y-4">
-                                <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-black uppercase tracking-[0.2em]">
-                                    Únete a la comunidad
-                                </span>
                                 <h1 className="text-5xl md:text-6xl font-black text-text-primary tracking-tight leading-[0.95]">
                                     Controla tu gasto <br />
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">con inteligencia.</span>
+                                    con inteligencia.
                                 </h1>
                                 <p className="text-xl text-text-secondary font-medium leading-relaxed max-w-lg">
                                     Regístrate gratis para guardar tus comparativas, recibir alertas de ahorro y gestionar tus facturas en un solo lugar.
@@ -114,16 +110,16 @@ export default function RegistroPage() {
 
                             <div className="space-y-6">
                                 {[
-                                    { icon: <Zap className="w-5 h-5" />, title: "Análisis instantáneo", desc: "Sube tu factura y descubre el ahorro real en segundos." },
-                                    { icon: <ShieldCheck className="w-5 h-5" />, title: "Independencia total", desc: "No dependemos de ninguna eléctrica. Solo buscamos tu beneficio." },
-                                    { icon: <Heart className="w-5 h-5" />, title: "Guarda favoritos", desc: "Sigue las tarifas que más te interesen y contrata cuando quieras." }
+                                    { icon: <Zap className="w-5 h-5" />, title: "Análisis instantáneo", desc: "Sube tu factura y descubre el ahorro real en segundos.", primary: true },
+                                    { icon: <ShieldCheck className="w-5 h-5" />, title: "Independencia total", desc: "No dependemos de ninguna eléctrica. Solo buscamos tu beneficio.", primary: false },
+                                    { icon: <Heart className="w-5 h-5" />, title: "Guarda favoritos", desc: "Sigue las tarifas que más te interesen y contrata cuando quieras.", primary: false }
                                 ].map((benefit, i) => (
                                     <div key={i} className="flex gap-5 group">
-                                        <div className="w-12 h-12 shrink-0 rounded-2xl bg-surface border border-border flex items-center justify-center text-primary shadow-sm group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                        <div className={`w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center shadow-sm transition-all duration-300 ${benefit.primary ? "bg-primary text-white" : "bg-surface border border-border text-primary group-hover:scale-110 group-hover:bg-primary group-hover:text-white"}`}>
                                             {benefit.icon}
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-text-primary">{benefit.title}</h4>
+                                            <p className={`font-bold text-text-primary ${benefit.primary ? "text-base" : "text-sm"}`}>{benefit.title}</p>
                                             <p className="text-sm text-text-secondary">{benefit.desc}</p>
                                         </div>
                                     </div>
@@ -179,14 +175,14 @@ export default function RegistroPage() {
                                         <div className="absolute inset-0 flex items-center">
                                             <div className="w-full border-t border-border"></div>
                                         </div>
-                                        <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-[0.2em]">
+                                        <div className="relative flex justify-center text-[11px] uppercase font-bold tracking-[0.2em]">
                                             <span className="px-4 bg-surface text-text-subtle">O rellena tus datos</span>
                                         </div>
                                     </div>
 
                                     <form onSubmit={handleEmailRegister} className="space-y-5">
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Nombre Completo</label>
+                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Nombre Completo</label>
                                             <input
                                                 type="text"
                                                 required
@@ -198,7 +194,7 @@ export default function RegistroPage() {
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
+                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
                                             <input
                                                 type="email"
                                                 required
@@ -210,16 +206,27 @@ export default function RegistroPage() {
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Contraseña</label>
-                                            <input
-                                                type="password"
-                                                required
-                                                autoComplete="new-password"
-                                                value={password}
-                                                onChange={(e) => setPassword(e.target.value)}
-                                                className="w-full h-14 bg-surface-2 border border-border rounded-2xl px-6 text-sm font-bold focus:ring-4 focus:ring-primary/10 outline-none transition-all dark:text-white"
-                                                placeholder="••••••••"
-                                            />
+                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Contraseña</label>
+                                            <div className="relative group">
+                                                <input
+                                                    type={showPassword ? "text" : "password"}
+                                                    required
+                                                    minLength={6}
+                                                    autoComplete="new-password"
+                                                    value={password}
+                                                    onChange={(e) => setPassword(e.target.value)}
+                                                    className="w-full h-14 bg-surface-2 border border-border rounded-2xl px-6 pr-12 text-sm font-bold focus:ring-4 focus:ring-primary/10 outline-none transition-all dark:text-white"
+                                                    placeholder="Mínimo 6 caracteres"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowPassword(!showPassword)}
+                                                    aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                                                    className="absolute right-5 top-1/2 -translate-y-1/2 text-text-muted hover:text-primary transition-colors"
+                                                >
+                                                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                                </button>
+                                            </div>
                                         </div>
 
                                         {error && (
@@ -240,6 +247,13 @@ export default function RegistroPage() {
                                                 </>
                                             )}
                                         </button>
+
+                                        <p className="text-[11px] text-text-subtle text-center leading-relaxed">
+                                            Al registrarte, aceptas nuestro{" "}
+                                            <Link href="/legal/aviso-legal" className="text-primary font-bold hover:underline">Aviso Legal</Link>
+                                            {" "}y nuestra{" "}
+                                            <Link href="/legal/privacidad" className="text-primary font-bold hover:underline">Política de Privacidad</Link>.
+                                        </p>
                                     </form>
 
                                     <div className="text-center pt-4">
@@ -250,10 +264,10 @@ export default function RegistroPage() {
                                             </Link>
                                         </p>
                                     </div>
-                                    
-                                    <div className="flex items-center justify-center gap-2 text-[10px] text-text-subtle font-bold uppercase tracking-widest">
+
+                                    <div className="flex items-center justify-center gap-2 text-[11px] text-text-subtle font-bold uppercase tracking-widest">
                                         <ShieldCheck className="w-3 h-3" />
-                                        Protegido por cifrado SSL de 256 bits
+                                        Nunca compartimos tus datos con terceros
                                     </div>
                                 </div>
                             </div>

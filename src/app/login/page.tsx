@@ -11,7 +11,7 @@ import { auth, db } from "@/lib/firebase";
 import { doc, setDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, ShieldCheck, Zap, Heart, Mail, Lock } from "lucide-react";
+import { CheckCircle2, ArrowRight, ShieldCheck, Zap, Heart, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -21,6 +21,7 @@ export default function LoginPage() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const [resetSent, setResetSent] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     const router = useRouter();
 
     const initializeUserProfile = async (user: any) => {
@@ -35,6 +36,12 @@ export default function LoginPage() {
         }
     };
 
+    const getRedirectTarget = () => {
+        if (typeof window === "undefined") return "/mi-cuenta";
+        const redirect = new URLSearchParams(window.location.search).get("redirect");
+        return redirect && redirect.startsWith("/") ? redirect : "/mi-cuenta";
+    };
+
     const handleGoogleLogin = async () => {
         setLoading(true);
         setError("");
@@ -42,7 +49,7 @@ export default function LoginPage() {
             const provider = new GoogleAuthProvider();
             const result = await signInWithPopup(auth, provider);
             await initializeUserProfile(result.user);
-            router.push("/mi-cuenta");
+            router.push(getRedirectTarget());
         } catch (err: any) {
             const errorMessage = err.code === 'auth/unauthorized-domain' 
                 ? "Dominio no autorizado. Añade 'tumejortarifaluz.es' en Firebase Console."
@@ -61,10 +68,12 @@ export default function LoginPage() {
         try {
             const result = await signInWithEmailAndPassword(auth, email, password);
             await initializeUserProfile(result.user);
-            router.push("/mi-cuenta");
+            router.push(getRedirectTarget());
         } catch (err: any) {
-            if (err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+            if (err.code === "auth/wrong-password" || err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
                 setError("Email o contraseña incorrectos.");
+            } else if (err.code === "auth/too-many-requests") {
+                setError("Demasiados intentos. Espera unos minutos antes de volver a intentarlo.");
             } else {
                 setError("Ocurrió un error al iniciar sesión. Inténtalo más tarde.");
             }
@@ -108,33 +117,28 @@ export default function LoginPage() {
                         {/* Content Column */}
                         <div className="space-y-10 order-2 lg:order-1">
                             <div className="space-y-4 text-center lg:text-left">
-                                <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-[0.2em]">
-                                    Bienvenido de nuevo
-                                </span>
                                 <h1 className="text-5xl md:text-6xl font-black text-text-primary tracking-tight leading-[0.95]">
                                     Accede a tu <br />
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">panel de ahorro.</span>
+                                    panel de ahorro.
                                 </h1>
                                 <p className="text-xl text-text-secondary font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
                                     Inicia sesión para ver tus facturas guardadas, gestionar tus favoritos y recibir alertas de precios.
                                 </p>
                             </div>
 
-                            <div className="hidden lg:grid grid-cols-2 gap-6">
-                                {[
-                                    { icon: <FileText className="w-5 h-5" />, title: "Facturas", desc: "Tus facturas digitalizadas." },
-                                    { icon: <Star className="w-5 h-5" />, title: "Favoritos", desc: "Tarifas que estás siguiendo." },
-                                    { icon: <Zap className="w-5 h-5" />, title: "Alertas", desc: "Avisos de ahorro real." },
-                                    { icon: <ShieldCheck className="w-5 h-5" />, title: "Seguro", desc: "Tus datos están protegidos." }
-                                ].map((item, i) => (
-                                    <div key={i} className="p-6 bg-surface/50 backdrop-blur-md rounded-3xl border border-border group hover:bg-white dark:hover:bg-slate-800 transition-all duration-300">
-                                        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all">
-                                            {item.icon}
-                                        </div>
-                                        <h4 className="font-bold text-text-primary text-sm mb-1">{item.title}</h4>
-                                        <p className="text-xs text-text-secondary">{item.desc}</p>
+                            <div className="hidden lg:block space-y-5">
+                                <div className="p-6 bg-primary/5 rounded-3xl border border-primary/15">
+                                    <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white mb-4">
+                                        <FileText className="w-5 h-5" />
                                     </div>
-                                ))}
+                                    <p className="font-bold text-text-primary text-sm mb-1">Facturas digitalizadas</p>
+                                    <p className="text-xs text-text-secondary">Siempre a mano, sin volver a subirlas.</p>
+                                </div>
+                                <div className="flex flex-wrap gap-5 text-sm text-text-secondary font-medium">
+                                    <span className="flex items-center gap-2"><Star className="w-4 h-4 text-primary" /> Favoritos guardados</span>
+                                    <span className="flex items-center gap-2"><Zap className="w-4 h-4 text-primary" /> Alertas de ahorro</span>
+                                    <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-primary" /> Datos protegidos</span>
+                                </div>
                             </div>
                         </div>
 
@@ -179,14 +183,14 @@ export default function LoginPage() {
                                         <div className="absolute inset-0 flex items-center">
                                             <div className="w-full border-t border-border"></div>
                                         </div>
-                                        <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-[0.2em]">
+                                        <div className="relative flex justify-center text-[11px] uppercase font-bold tracking-[0.2em]">
                                             <span className="px-4 bg-surface text-text-subtle">O con tu email</span>
                                         </div>
                                     </div>
 
                                     <form onSubmit={handleEmailLogin} className="space-y-5">
                                         <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
+                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
                                             <div className="relative group">
                                                 <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors" />
                                                 <input
@@ -202,11 +206,11 @@ export default function LoginPage() {
 
                                         <div className="space-y-2">
                                             <div className="flex justify-between items-center px-1">
-                                                <label className="text-[10px] font-black text-text-muted uppercase tracking-widest">Contraseña</label>
-                                                <button 
-                                                    type="button" 
+                                                <label className="text-[11px] font-black text-text-muted uppercase tracking-widest">Contraseña</label>
+                                                <button
+                                                    type="button"
                                                     onClick={handleResetPassword}
-                                                    className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline"
+                                                    className="text-[11px] font-black text-primary uppercase tracking-widest hover:underline"
                                                 >
                                                     ¿Olvidaste la clave?
                                                 </button>
@@ -214,14 +218,21 @@ export default function LoginPage() {
                                             <div className="relative group">
                                                 <Lock className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors" />
                                                 <input
-                                                    type="password"
+                                                    type={showPassword ? "text" : "password"}
                                                     required
                                                     autoComplete="current-password"
                                                     value={password}
                                                     onChange={(e) => setPassword(e.target.value)}
-                                                    className="w-full h-14 bg-surface-2 border border-border rounded-2xl pl-12 pr-6 text-sm font-bold focus:ring-4 focus:ring-primary/10 outline-none transition-all dark:text-white"
-                                                    placeholder="••••••••"
+                                                    className="w-full h-14 bg-surface-2 border border-border rounded-2xl pl-12 pr-12 text-sm font-bold focus:ring-4 focus:ring-primary/10 outline-none transition-all dark:text-white"
                                                 />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowPassword(!showPassword)}
+                                                    aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                                                    className="absolute right-5 top-1/2 -translate-y-1/2 text-text-muted hover:text-primary transition-colors"
+                                                >
+                                                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                                </button>
                                             </div>
                                         </div>
 
@@ -255,9 +266,9 @@ export default function LoginPage() {
                                         </p>
                                     </div>
                                     
-                                    <div className="flex items-center justify-center gap-2 text-[10px] text-text-subtle font-bold uppercase tracking-widest">
+                                    <div className="flex items-center justify-center gap-2 text-[11px] text-text-subtle font-bold uppercase tracking-widest">
                                         <ShieldCheck className="w-3 h-3" />
-                                        Acceso seguro y encriptado
+                                        Nunca compartimos tus datos con terceros
                                     </div>
                                 </div>
                             </div>

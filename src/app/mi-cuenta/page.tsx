@@ -12,7 +12,7 @@ import { useTheme } from "next-themes";
 import { db, auth } from "@/lib/firebase";
 import { collection, onSnapshot, query, orderBy, Timestamp, deleteDoc, doc, getDoc, setDoc, Firestore } from "firebase/firestore";
 import { updateProfile } from "firebase/auth";
-import { User as UserIcon, LogOut, FileText, Layout, Star, ChevronRight, ChevronDown, Settings, Trash2, X, User, Link as LinkIcon, Zap, Plus, BarChart3, ZoomIn, Clock, Calendar, Info, ShieldAlert } from "lucide-react";
+import { User as UserIcon, LogOut, FileText, Layout, Star, ChevronRight, ChevronDown, Settings, Trash2, X, User, Link as LinkIcon, Zap, Plus, BarChart3, ZoomIn, Clock, Calendar, Info, ShieldAlert, Plug, AlertTriangle } from "lucide-react";
 import { useToast } from "@/components/providers/ToastProvider";
 
 type Tab = "facturas" | "comparativas" | "favoritos";
@@ -59,6 +59,7 @@ export default function ProfilePage() {
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isZoomed, setIsZoomed] = useState(false);
+    const [billPendingDelete, setBillPendingDelete] = useState<SavedBill | null>(null);
 
     // Consumption state
     const [consumptionSettings, setConsumptionSettings] = useState({
@@ -136,7 +137,7 @@ export default function ProfilePage() {
         // Validar que no haya NaNs en consumos
         const hasNaN = Object.values(numericSettings).some(val => isNaN(val));
         if (hasNaN) {
-            alert("⚠️ Por favor, introduce solo números válidos en los consumos (usa coma o punto para decimales).");
+            showToast("Datos inválidos", "error", "Introduce solo números válidos en los consumos (usa coma o punto para decimales).");
             return;
         }
 
@@ -169,6 +170,17 @@ export default function ProfilePage() {
         setMounted(true);
     }, []);
 
+    useEffect(() => {
+        const handleEscape = (e: KeyboardEvent) => {
+            if (e.key !== "Escape") return;
+            if (billPendingDelete) setBillPendingDelete(null);
+            else if (isDetailsModalOpen) setIsDetailsModalOpen(false);
+            else if (isEditModalOpen) setIsEditModalOpen(false);
+        };
+        window.addEventListener("keydown", handleEscape);
+        return () => window.removeEventListener("keydown", handleEscape);
+    }, [billPendingDelete, isDetailsModalOpen, isEditModalOpen]);
+
     // Auto-generate PRO avatar when name changes
     useEffect(() => {
         if (editName.trim()) {
@@ -180,13 +192,12 @@ export default function ProfilePage() {
 
     useEffect(() => {
         if (!authLoading && !user) {
-            router.push("/login");
+            router.push("/login?redirect=/mi-cuenta");
         }
     }, [user, authLoading, router]);
 
     const deleteBill = async (billId: string, filePath?: string) => {
         if (!user) return;
-        if (!confirm("⚠️ ¿Estás seguro? Se eliminará el estudio y su factura de tu cuenta de forma permanente. Esta acción no se puede deshacer.")) return;
 
         try {
             // 1. Borrar de Cloudflare R2 PRIMERO (si existe ruta)
@@ -214,9 +225,11 @@ export default function ProfilePage() {
             await deleteDoc(doc(db, "users", user.uid, "billInputs", billId));
 
             if (isDetailsModalOpen) setIsDetailsModalOpen(false);
+            setBillPendingDelete(null);
             showToast("Estudio eliminado", "success", "El registro ha sido borrado de forma permanente");
         } catch (error) {
             console.error("Error general en el proceso de borrado:", error);
+            setBillPendingDelete(null);
             showToast("Error al borrar", "error", "No se pudo eliminar el registro del servidor");
         }
     };
@@ -257,8 +270,12 @@ export default function ProfilePage() {
 
     if (authLoading || !user) {
         return (
-            <div className="min-h-screen bg-slate-50 dark:bg-background flex items-center justify-center">
-                <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+            <div className="min-h-screen bg-slate-50 dark:bg-background flex flex-col">
+                <Navbar />
+                <div className="flex-1 flex flex-col items-center justify-center gap-4">
+                    <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+                    <p className="text-xs font-bold text-text-secondary uppercase tracking-widest">Cargando tu cuenta…</p>
+                </div>
             </div>
         );
     }
@@ -273,10 +290,6 @@ export default function ProfilePage() {
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/5 to-orange-500/10 rounded-[2rem] sm:rounded-[2.5rem] blur-2xl opacity-50 group-hover:opacity-70 transition-opacity pointer-events-none"></div>
                     
                     <div className="relative bg-surface backdrop-blur-xl rounded-[2rem] sm:rounded-[2.5rem] p-5 sm:p-8 shadow-2xl shadow-primary/5 border border-white dark:border-slate-800 flex flex-col lg:flex-row items-center gap-6 lg:gap-10 overflow-hidden">
-                        {/* Decorative background shapes */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-32 -mt-32"></div>
-                        <div className="absolute bottom-0 left-0 w-48 h-48 bg-orange-500/5 rounded-full blur-3xl -ml-24 -mb-24"></div>
-
                         {/* Avatar con Efecto Glow - Reducido */}
                         <div className="relative shrink-0">
                             <div className="absolute inset-0 bg-primary/20 rounded-[1.75rem] sm:rounded-[2rem] blur-xl animate-pulse"></div>
@@ -298,11 +311,12 @@ export default function ProfilePage() {
                         <div className="grow text-center lg:text-left space-y-3 relative z-10">
                             <div className="space-y-0.5">
                                 <div className="flex flex-wrap justify-center lg:justify-start gap-1.5 mb-2">
-                                    <span className="px-2.5 py-0.5 bg-primary text-white text-[8px] font-black uppercase tracking-widest rounded-full shadow-lg shadow-primary/20">Usuario Premium</span>
-                                    <span className="px-2.5 py-0.5 bg-surface-2 text-text-secondary text-[8px] font-black uppercase tracking-widest rounded-full border border-border">Miembro 2026</span>
+                                    <span className="px-2.5 py-0.5 bg-surface-2 text-text-secondary text-[8px] font-black uppercase tracking-widest rounded-full border border-border">
+                                        Miembro desde {user.metadata?.creationTime ? new Date(user.metadata.creationTime).getFullYear() : new Date().getFullYear()}
+                                    </span>
                                 </div>
                                 <h1 className="text-2xl sm:text-4xl font-900 tracking-tight dark:text-white leading-tight">
-                                    Hola, <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500">{user.displayName || user.email?.split('@')[0]}</span>!
+                                    Hola, <span className="text-primary">{user.displayName || user.email?.split('@')[0]}</span>!
                                 </h1>
                                 <p className="text-xs sm:text-sm text-text-secondary font-medium">{user.email}</p>
                             </div>
@@ -503,8 +517,8 @@ export default function ProfilePage() {
                                                         </div>
                                                     </div>
                                                     <div className="flex items-center gap-3">
-                                                        <div className="w-8 h-8 rounded-xl bg-surface flex items-center justify-center shadow-sm">
-                                                            <span className="text-sm">⚡</span>
+                                                        <div className="w-8 h-8 rounded-xl bg-surface flex items-center justify-center shadow-sm text-primary">
+                                                            <Zap size={14} />
                                                         </div>
                                                         <span className="text-[10px] font-black text-text-secondary uppercase tracking-widest">Total Detectado</span>
                                                     </div>
@@ -543,7 +557,7 @@ export default function ProfilePage() {
                             ) : (
                                 <div className="bg-surface rounded-[2rem] p-12 text-center border border-border border-dashed">
                                     <div className="w-16 h-16 bg-surface-2 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                                        <span className="text-3xl text-slate-300">⚡</span>
+                                        <Zap size={28} className="text-slate-300" />
                                     </div>
                                     <h3 className="text-lg font-800 dark:text-white mb-2">Sin facturas digitalizadas</h3>
                                     <p className="text-sm text-slate-500 max-w-sm mx-auto mb-8">
@@ -615,7 +629,7 @@ export default function ProfilePage() {
                                                     <button
                                                         onClick={(e) => {
                                                             e.stopPropagation();
-                                                            deleteBill(bill.id, bill.invoiceFilePath);
+                                                            setBillPendingDelete(bill);
                                                         }}
                                                         className="w-12 h-12 bg-red-500/10 text-red-500 rounded-[1.25rem] flex items-center justify-center hover:bg-red-500 hover:text-white transition-all border border-red-500/10 active:scale-95"
                                                     >
@@ -692,14 +706,14 @@ export default function ProfilePage() {
                                                 <div className="grid grid-cols-1 gap-2 mb-8">
                                                     <div className="flex items-center justify-between p-4 bg-white/40 dark:bg-slate-800/20 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center text-xs">⚡</div>
+                                                            <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center"><Zap size={14} /></div>
                                                             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Energía P1</span>
                                                         </div>
                                                         <span className="text-sm font-mono font-black dark:text-white">{(tariff.e1_kwh || 0).toFixed(4)} <span className="text-[9px] text-slate-400 font-bold italic ml-0.5">€/kWh</span></span>
                                                     </div>
                                                     <div className="flex items-center justify-between p-4 bg-white/40 dark:bg-slate-800/20 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center text-xs">🔌</div>
+                                                            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center"><Plug size={14} /></div>
                                                             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Potencia P1</span>
                                                         </div>
                                                         <span className="text-sm font-mono font-black dark:text-white">{(tariff.p1_kw_day || 0).toFixed(4)} <span className="text-[9px] text-slate-400 font-bold italic ml-0.5">€/kW</span></span>
@@ -751,9 +765,7 @@ export default function ProfilePage() {
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Sublime Ambient Glows - Enhanced Saturation */}
-                        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -mr-48 -mt-48 pointer-events-none opacity-40"></div>
-                        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500/20 rounded-full blur-[100px] -ml-40 -mb-40 pointer-events-none opacity-30"></div>
-                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[150px] pointer-events-none opacity-20"></div>
+                        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/15 rounded-full blur-[120px] -mr-48 -mt-48 pointer-events-none opacity-40"></div>
 
                         {/* Minimalist Header with Subtle Color */}
                         <div className="relative z-10 px-6 py-5 sm:px-10 sm:py-6 flex items-center justify-between border-b border-slate-100 dark:border-white/5 bg-white/50 dark:bg-[#0a0e15]/60 backdrop-blur-2xl overflow-hidden">
@@ -811,6 +823,7 @@ export default function ProfilePage() {
                                                             <label className="text-[9px] font-bold text-text-secondary uppercase">Días</label>
                                                             <input
                                                                 type="text"
+                                                                inputMode="numeric"
                                                                 name="days"
                                                                 value={consumptionSettings.days}
                                                                 onChange={handleConsumptionChange}
@@ -821,6 +834,7 @@ export default function ProfilePage() {
                                                             <label className="text-[9px] font-bold text-text-secondary uppercase">Gasto (€)</label>
                                                             <input
                                                                 type="text"
+                                                                inputMode="decimal"
                                                                 name="current_bill_total"
                                                                 value={consumptionSettings.current_bill_total}
                                                                 onChange={handleConsumptionChange}
@@ -835,9 +849,10 @@ export default function ProfilePage() {
                                                     <h4 className="text-[9px] font-bold text-text-muted uppercase tracking-widest text-center">Potencias (kW)</h4>
                                                     <div className="flex flex-wrap justify-center gap-6">
                                                         <div className="flex flex-col items-center space-y-1.5">
-                                                            <label className="text-[9px] font-bold text-text-secondary uppercase tracking-tight">Punta (P1)</label>
+                                                            <label title="Horas punta: 10-14h y 18-22h" className="text-[9px] font-bold text-text-secondary uppercase tracking-tight cursor-help underline decoration-dotted decoration-text-muted/50">Punta (P1)</label>
                                                             <input
                                                                 type="text"
+                                                                inputMode="decimal"
                                                                 name="power_p1"
                                                                 value={consumptionSettings.power_p1}
                                                                 onChange={handleConsumptionChange}
@@ -845,9 +860,10 @@ export default function ProfilePage() {
                                                             />
                                                         </div>
                                                         <div className="flex flex-col items-center space-y-1.5">
-                                                            <label className="text-[9px] font-bold text-text-secondary uppercase tracking-tight">Valle (P2)</label>
+                                                            <label title="Horas valle: noches y fin de semana" className="text-[9px] font-bold text-text-secondary uppercase tracking-tight cursor-help underline decoration-dotted decoration-text-muted/50">Valle (P2)</label>
                                                             <input
                                                                 type="text"
+                                                                inputMode="decimal"
                                                                 name="power_p2"
                                                                 value={consumptionSettings.power_p2}
                                                                 onChange={handleConsumptionChange}
@@ -862,14 +878,15 @@ export default function ProfilePage() {
                                                     <h4 className="text-[9px] font-bold text-text-muted uppercase tracking-widest text-center">Consumo (kWh)</h4>
                                                     <div className="flex flex-wrap justify-center gap-4">
                                                         {[
-                                                            { label: "Punta (E1)", name: "energy_p1" },
-                                                            { label: "Llano (E2)", name: "energy_p2" },
-                                                            { label: "Valle (E3)", name: "energy_p3" },
+                                                            { label: "Punta (E1)", name: "energy_p1", hint: "10-14h y 18-22h" },
+                                                            { label: "Llano (E2)", name: "energy_p2", hint: "08-10h, 14-18h y 22-00h" },
+                                                            { label: "Valle (E3)", name: "energy_p3", hint: "Noches y fin de semana" },
                                                         ].map((item, idx) => (
                                                             <div key={idx} className="flex flex-col items-center space-y-1.5">
-                                                                <label className="text-[9px] font-bold text-text-secondary uppercase tracking-tight">{item.label}</label>
+                                                                <label title={item.hint} className="text-[9px] font-bold text-text-secondary uppercase tracking-tight cursor-help underline decoration-dotted decoration-text-muted/50">{item.label}</label>
                                                                 <input
                                                                     type="text"
+                                                                    inputMode="decimal"
                                                                     name={item.name}
                                                                     value={consumptionSettings[item.name as keyof typeof consumptionSettings]}
                                                                     onChange={handleConsumptionChange}
@@ -881,8 +898,8 @@ export default function ProfilePage() {
                                                 </div>
 
                                                 {/* PRECIOS DE ENERGÍA (OPCIONAL) */}
-                                                <div className="flex flex-col items-center space-y-3">
-                                                    <h4 className="text-[9px] font-bold text-text-muted uppercase tracking-widest text-center">Precios Opcionales (€/kWh)</h4>
+                                                <div className="flex flex-col items-center space-y-3 opacity-70 border border-dashed border-border rounded-2xl p-4 w-full">
+                                                    <h4 className="text-[9px] font-bold text-text-muted uppercase tracking-widest text-center">Precios Opcionales (€/kWh) · Déjalo en blanco si no lo sabes</h4>
                                                     <div className="flex flex-wrap justify-center gap-4">
                                                         {[
                                                             { label: "Punta (P1)", name: "current_price_p1" },
@@ -893,6 +910,7 @@ export default function ProfilePage() {
                                                                 <label className="text-[9px] font-bold text-text-secondary uppercase tracking-tight">{item.label}</label>
                                                                 <input
                                                                     type="text"
+                                                                    inputMode="decimal"
                                                                     name={item.name}
                                                                     value={consumptionSettings[item.name as keyof typeof consumptionSettings]}
                                                                     onChange={handleConsumptionChange}
@@ -1017,7 +1035,7 @@ export default function ProfilePage() {
                                 <div className="space-y-4 lg:space-y-6">
                                     <div className="p-3.5 sm:p-5 bg-surface-2 rounded-2xl border border-border flex flex-col items-center text-center lg:items-start lg:text-left">
                                         <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                            <span>🔌</span> Término de Potencia
+                                            <Plug size={12} /> Término de Potencia
                                         </p>
                                         <div className="grid grid-cols-2 gap-4 w-full">
                                             <div>
@@ -1033,7 +1051,7 @@ export default function ProfilePage() {
 
                                     <div className="p-3.5 sm:p-5 bg-surface-2 rounded-2xl border border-border flex flex-col items-center text-center lg:items-start lg:text-left">
                                         <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                            <span>📄</span> Información General
+                                            <FileText size={12} /> Información General
                                         </p>
                                         <div className="grid grid-cols-2 gap-4 w-full">
                                             <div>
@@ -1050,7 +1068,7 @@ export default function ProfilePage() {
 
                                 <div className="p-3.5 sm:p-5 bg-surface-2 rounded-2xl border border-border h-full flex flex-col items-center text-center lg:items-start lg:text-left">
                                     <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                                        <span>⚡</span> Energía Consumida (kWh)
+                                        <Zap size={12} /> Energía Consumida (kWh)
                                     </p>
                                     <div className="space-y-4 w-full">
                                         <div className="flex justify-between items-center pb-2 border-b border-border">
@@ -1174,7 +1192,7 @@ export default function ProfilePage() {
                                 )}
                                 <div className="flex gap-2.5 w-full sm:w-auto sm:flex-1 justify-center">
                                     <button
-                                        onClick={() => deleteBill(selectedBill.id, selectedBill.invoiceFilePath)}
+                                        onClick={() => setBillPendingDelete(selectedBill)}
                                         className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-red-500/10 text-red-500 rounded-2xl flex items-center justify-center hover:bg-red-500 hover:text-white transition-all border border-red-500/20"
                                         title="Borrar Análisis"
                                     >
@@ -1189,6 +1207,42 @@ export default function ProfilePage() {
                                     </button>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Confirmación de Borrado Permanente */}
+            {billPendingDelete && (
+                <div
+                    className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-300"
+                    onClick={() => setBillPendingDelete(null)}
+                >
+                    <div
+                        className="bg-white dark:bg-[#080b0f] w-full max-w-md rounded-[2rem] shadow-[0_40px_80px_rgba(0,0,0,0.6)] border border-border p-8 relative animate-in zoom-in-95 duration-300"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center mb-5">
+                            <AlertTriangle size={26} />
+                        </div>
+                        <h3 className="text-xl font-900 text-text-primary mb-2">¿Borrar este estudio?</h3>
+                        <p className="text-sm text-text-secondary leading-relaxed mb-1">
+                            Se eliminará permanentemente <span className="font-bold text-text-primary">"{billPendingDelete.name}"</span> y su factura asociada de tu cuenta.
+                        </p>
+                        <p className="text-xs text-red-500 font-bold mb-8">Esta acción no se puede deshacer.</p>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setBillPendingDelete(null)}
+                                className="flex-1 h-12 bg-surface-2 text-text-primary rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                onClick={() => deleteBill(billPendingDelete.id, billPendingDelete.invoiceFilePath)}
+                                className="flex-1 h-12 bg-red-500 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-red-600 transition-all shadow-lg shadow-red-500/20"
+                            >
+                                Borrar definitivamente
+                            </button>
                         </div>
                     </div>
                 </div>

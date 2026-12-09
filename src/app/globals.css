@@ -19,6 +19,17 @@
   color-scheme: light;
 }
 
+/* Evita que Chrome/autofill y gestores de contraseñas oculten el texto
+   escrito detrás de un fondo opaco (ver crítica /login, /registro). */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: currentColor;
+  caret-color: currentColor;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 :root {
 
   /* === FONDOS DE SECCIÓN === */
