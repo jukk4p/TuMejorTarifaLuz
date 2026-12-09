@@ -13,6 +13,17 @@ import {
 } from "firebase/firestore";
 import { useAuth } from "./useAuth";
 
+const ANONYMOUS_FAVORITES_KEY = "tmtl_favorites";
+
+function readAnonymousFavorites(): string[] {
+    try {
+        const raw = localStorage.getItem(ANONYMOUS_FAVORITES_KEY);
+        return raw ? JSON.parse(raw) : [];
+    } catch {
+        return [];
+    }
+}
+
 export function useFavorites() {
     const { user } = useAuth();
     const [favorites, setFavorites] = useState<string[]>([]);
@@ -20,7 +31,7 @@ export function useFavorites() {
 
     useEffect(() => {
         if (!user) {
-            setFavorites([]);
+            setFavorites(readAnonymousFavorites());
             setLoading(false);
             return;
         }
@@ -48,7 +59,18 @@ export function useFavorites() {
     }, [user]);
 
     const toggleFavorite = async (tariffId: string) => {
-        if (!user) return false;
+        if (!user) {
+            const isFavorite = favorites.includes(tariffId);
+            const next = isFavorite ? favorites.filter(id => id !== tariffId) : [...favorites, tariffId];
+            try {
+                localStorage.setItem(ANONYMOUS_FAVORITES_KEY, JSON.stringify(next));
+            } catch (error) {
+                console.error("Error saving anonymous favorite:", error);
+                return false;
+            }
+            setFavorites(next);
+            return true;
+        }
 
         try {
             const userDocRef = doc(db, "users", user.uid);

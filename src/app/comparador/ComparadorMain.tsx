@@ -79,7 +79,8 @@ import {
     ArrowUpRight,
     Plug,
     Sun,
-    SunDim
+    SunDim,
+    AlertTriangle
 } from "lucide-react";
 
 import { useToast } from "@/components/providers/ToastProvider";
@@ -89,12 +90,15 @@ import { collection, addDoc, serverTimestamp, doc, getDoc } from "firebase/fires
 
 type Step = "input" | "validation" | "results" | "detail" | "analysis" | "study";
 
+const COMPARADOR_SESSION_KEY = "tmtl_comparador_session";
+
 export default function ComparadorMain() {
     const { resolvedTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
     const { user } = useAuth();
     const { favorites, toggleFavorite } = useFavorites();
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+    const [ocrFailed, setOcrFailed] = useState(false);
     const { showToast } = useToast();
 
     const { tariffs } = useTariffs();
@@ -152,23 +156,11 @@ export default function ComparadorMain() {
     const [studyMode, setStudyMode] = useState<"monthly" | "annual" | null>(null);
     const [isStudySelectorOpen, setIsStudySelectorOpen] = useState(false);
     const [detectedCompany, setDetectedCompany] = useState<string | null>(null);
-    const [pendingStudyMode, setPendingStudyMode] = useState<"monthly" | "annual" | null>(null);
 
     const [isProfileCollapsed, setIsProfileCollapsed] = useState(false);
     const [isFiltersCollapsed, setIsFiltersCollapsed] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [isBreakdownOpen, setIsBreakdownOpen] = useState(false);
-
-    // Auto-open Study view after login if user had a pending mode
-    useEffect(() => {
-        if (user && pendingStudyMode && results.length > 0) {
-            setSelectedTariffId(results[0].tariff.id!);
-            setStudyMode(pendingStudyMode);
-            setStep("study");
-            setPendingStudyMode(null);
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [user, pendingStudyMode]);
 
     const applyTaxes = (price: number, priceWithTaxes?: number) => {
         if (!showWithTaxes) return price;
@@ -264,8 +256,32 @@ export default function ComparadorMain() {
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
 
-        // Check for history load
+        // Check for tariff ID in URL
+        const tariffIdFromUrl = params.get("tariff");
+        // Check for direct upload or manual mode start
+        const mode = params.get("mode");
+        const hasSubir = params.has("subir") || params.get("subir") === "true";
         const historyId = params.get("historyId");
+
+        // Resume an in-progress session (refresh/back) when nothing in the URL claims the initial state
+        if (!historyId && !tariffIdFromUrl && !mode && !hasSubir) {
+            try {
+                const saved = sessionStorage.getItem(COMPARADOR_SESSION_KEY);
+                if (saved) {
+                    const snapshot = JSON.parse(saved);
+                    if (snapshot.input) setInput(snapshot.input);
+                    if (snapshot.displayValues) setDisplayValues(snapshot.displayValues);
+                    if (snapshot.inputMethod) setInputMethod(snapshot.inputMethod);
+                    if (snapshot.hasAnalyzed) setHasAnalyzed(snapshot.hasAnalyzed);
+                    if (snapshot.selectedTariffId) setSelectedTariffId(snapshot.selectedTariffId);
+                    if (snapshot.studyMode) setStudyMode(snapshot.studyMode);
+                    if (snapshot.step) setStep(snapshot.step);
+                }
+            } catch (error) {
+                console.error("Error restoring comparador session:", error);
+            }
+        }
+
         if (historyId && user) {
             const fetchHistory = async () => {
                 try {
@@ -351,23 +367,29 @@ export default function ComparadorMain() {
             fetchProfileDefaults();
         }
 
-        // Check for tariff ID in URL
-        const tariffIdFromUrl = params.get("tariff");
         if (tariffIdFromUrl && tariffs.length > 0) {
             setSelectedTariffId(tariffIdFromUrl);
             setStep("detail");
         }
 
-        // Check for direct upload or manual mode start
-        const mode = params.get("mode");
-        const hasSubir = params.has("subir") || params.get("subir") === "true";
-        
         if (mode === "upload" || hasSubir) {
             setInputMethod("upload");
         } else if (mode === "manual") {
             setInputMethod("manual");
         }
     }, [tariffs, user]);
+
+    // Persist in-progress session so a refresh or back-navigation doesn't silently lose entered data
+    useEffect(() => {
+        if (step === "input" && !hasAnalyzed) return;
+        try {
+            sessionStorage.setItem(COMPARADOR_SESSION_KEY, JSON.stringify({
+                step, input, displayValues, inputMethod, hasAnalyzed, selectedTariffId, studyMode
+            }));
+        } catch (error) {
+            console.error("Error saving comparador session:", error);
+        }
+    }, [step, input, displayValues, inputMethod, hasAnalyzed, selectedTariffId, studyMode]);
 
     // SMART PROGRESS ANIMATION
     useEffect(() => {
@@ -606,6 +628,7 @@ export default function ComparadorMain() {
 
         setIsProcessing(true);
         setIsAiGenerated(true);
+        setOcrFailed(false);
 
         const reader = new FileReader();
         reader.onload = async (event) => {
@@ -685,7 +708,8 @@ export default function ComparadorMain() {
             } catch (err) {
                 console.error("Error OCR simulación:", err);
                 const msg = err instanceof Error ? err.message : "Error desconocido";
-                alert("Ocurrió un error leyendo la factura: " + msg);
+                showToast("No pudimos leer tu factura", "error", msg, 6000);
+                setOcrFailed(true);
 
                 // Fallback a los datos mockeados si el API falla, para que no se congele
                 setInput({
@@ -872,7 +896,7 @@ export default function ComparadorMain() {
                                         Subir mi factura
                                         <ArrowRight size={18} />
                                     </span>
-                                    <p className="text-[10px] font-bold text-primary tracking-widest bg-primary/5 py-2 px-4 rounded-full inline-block">Recomendado • Máxima precisión</p>
+                                    <p className="text-[11px] font-bold text-primary tracking-widest bg-primary/5 py-2 px-4 rounded-full inline-block">Recomendado • Máxima precisión</p>
                                 </div>
                             </button>
 
@@ -893,7 +917,7 @@ export default function ComparadorMain() {
                                     <span className="w-fit px-10 bg-white dark:bg-surface-2 text-text-primary font-bold py-4 rounded-2xl shadow-lg border border-slate-200 dark:border-border/50 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/80 transition-all flex items-center justify-center mx-auto">
                                         Introducir datos a mano
                                     </span>
-                                    <p className="text-[10px] font-bold text-text-muted tracking-widest bg-slate-100 dark:bg-slate-800/40 py-2 px-4 rounded-full inline-block">Control total • Sin archivos</p>
+                                    <p className="text-[11px] font-bold text-text-secondary tracking-widest bg-slate-100 dark:bg-slate-800/40 py-2 px-4 rounded-full inline-block">Control total • Sin archivos</p>
                                 </div>
                             </button>
                         </div>
@@ -963,16 +987,16 @@ export default function ComparadorMain() {
                                                 <div className="flex justify-center py-2">
                                                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/[0.03] border border-primary/10 rounded-full">
                                                         <div className="w-1 h-1 bg-primary rounded-full animate-pulse"></div>
-                                                        <span className="text-[8px] font-900 uppercase tracking-[0.2em] text-primary">Ajuste técnico manual</span>
+                                                        <span className="text-[11px] font-900 uppercase tracking-[0.2em] text-primary">Ajuste técnico manual</span>
                                                     </div>
                                                 </div>
 
                                                 <div className="space-y-4">
                                                     <div className="space-y-2">
-                                                        <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest px-1">Información Factura</h4>
+                                                        <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest px-1">Información Factura</h4>
                                                         <div className="grid grid-cols-2 gap-3">
                                                             <div className="space-y-1">
-                                                                <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider ml-1">Días</label>
+                                                                <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider ml-1">Días</label>
                                                                 <input
                                                                     type="number"
                                                                     value={input.days || ''}
@@ -982,7 +1006,7 @@ export default function ComparadorMain() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider ml-1">Total (€)</label>
+                                                                <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider ml-1">Total (€)</label>
                                                                 <input
                                                                     type="number"
                                                                     value={input.current_bill_total || ''}
@@ -995,10 +1019,10 @@ export default function ComparadorMain() {
                                                     </div>
 
                                                     <div className="space-y-2">
-                                                        <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest px-1">Potencias (kW)</h4>
+                                                        <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest px-1">Potencias (kW)</h4>
                                                         <div className="grid grid-cols-2 gap-3">
                                                             <div className="space-y-1">
-                                                                <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider ml-1">Punta (P1)</label>
+                                                                <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider ml-1">Punta (P1)</label>
                                                                 <input
                                                                     type="text"
                                                                     inputMode="decimal"
@@ -1010,7 +1034,7 @@ export default function ComparadorMain() {
                                                                 />
                                                             </div>
                                                             <div className="space-y-1">
-                                                                <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider ml-1">Valle (P2)</label>
+                                                                <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider ml-1">Valle (P2)</label>
                                                                 <input
                                                                     type="text"
                                                                     inputMode="decimal"
@@ -1025,7 +1049,7 @@ export default function ComparadorMain() {
                                                     </div>
 
                                                     <div className="space-y-2">
-                                                        <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest px-1">Consumo Energía (kWh)</h4>
+                                                        <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest px-1">Consumo Energía (kWh)</h4>
                                                         <div className="grid grid-cols-3 gap-3">
                                                             {[
                                                                 { label: "Punta (E1)", name: "energy_p1" },
@@ -1033,7 +1057,7 @@ export default function ComparadorMain() {
                                                                 { label: "Valle (E3)", name: "energy_p3" },
                                                             ].map((item, idx) => (
                                                                 <div key={idx} className="space-y-1">
-                                                                    <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider ml-1">{item.label}</label>
+                                                                    <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider ml-1">{item.label}</label>
                                                                     <input
                                                                         type="text"
                                                                         inputMode="decimal"
@@ -1049,7 +1073,7 @@ export default function ComparadorMain() {
                                                     </div>
 
                                                     <div className="space-y-2">
-                                                        <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest px-1">Precios Energía (€/kWh)</h4>
+                                                        <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest px-1">Precios Energía (€/kWh)</h4>
                                                         <div className="grid grid-cols-3 gap-3">
                                                             {[
                                                                 { label: "Punta (P1)", name: "current_price_p1" },
@@ -1057,7 +1081,7 @@ export default function ComparadorMain() {
                                                                 { label: "Valle (P3)", name: "current_price_p3" },
                                                             ].map((item, idx) => (
                                                                 <div key={idx} className="space-y-1">
-                                                                    <label className="text-[10px] font-bold text-text-muted uppercase tracking-wider ml-1">{item.label}</label>
+                                                                    <label className="text-[11px] font-bold text-text-muted uppercase tracking-wider ml-1">{item.label}</label>
                                                                     <input
                                                                         type="text"
                                                                         inputMode="decimal"
@@ -1213,7 +1237,7 @@ export default function ComparadorMain() {
                                         </div>
 
                                         <div className="mt-8">
-                                            <h3 className="text-4xl font-800 mb-6 tracking-tight bg-gradient-to-br from-text-primary to-text-secondary bg-clip-text text-transparent">
+                                            <h3 className="text-4xl font-800 mb-6 tracking-tight text-text-primary">
                                                 Comparador Inteligente
                                             </h3>
                                             <p className="text-text-secondary leading-relaxed mb-12 text-lg max-w-lg mx-auto leading-relaxed">
@@ -1329,25 +1353,37 @@ export default function ComparadorMain() {
 
                             {/* RIGHT: MAPPING PANEL */}
                             <div className="w-full lg:w-[450px] space-y-6">
-                                <div className="bg-emerald-50/50 dark:bg-emerald-900/10 border border-emerald-500/20 p-6 rounded-[1.25rem] flex items-start gap-4 backdrop-blur-sm">
-                                    <div className="bg-emerald-500 p-2 rounded-xl text-white shadow-lg shadow-emerald-500/20">
-                                        <CheckCircle2 className="w-4 h-4" />
+                                {ocrFailed ? (
+                                    <div className="bg-amber-50/50 dark:bg-amber-900/10 border border-amber-500/20 p-6 rounded-[1.25rem] flex items-start gap-4 backdrop-blur-sm">
+                                        <div className="bg-amber-500 p-2 rounded-xl text-white shadow-lg shadow-amber-500/20">
+                                            <AlertTriangle className="w-4 h-4" />
+                                        </div>
+                                        <div>
+                                            <p className="text-[11px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-[0.15em] mb-1">NO PUDIMOS LEER TU FACTURA</p>
+                                            <p className="text-[11px] text-text-secondary font-medium leading-relaxed">Estos son valores de ejemplo, no datos de tu factura. Revisa y corrige cada campo antes de continuar.</p>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <p className="text-[10px] font-black text-savings-text uppercase tracking-[0.2em] mb-1">VALIDACIÓN TÉCNICA DE DATOS</p>
-                                        <p className="text-[11px] text-text-secondary font-medium leading-relaxed">Verifique los datos extraídos automáticamente para asegurar la máxima precisión en el cálculo.</p>
+                                ) : (
+                                    <div className="bg-emerald-50/50 dark:bg-emerald-900/10 border border-emerald-500/20 p-6 rounded-[1.25rem] flex items-start gap-4 backdrop-blur-sm">
+                                        <div className="bg-emerald-500 p-2 rounded-xl text-white shadow-lg shadow-emerald-500/20">
+                                            <CheckCircle2 className="w-4 h-4" />
+                                        </div>
+                                        <div>
+                                            <p className="text-[11px] font-black text-savings-text uppercase tracking-[0.15em] mb-1">VALIDACIÓN TÉCNICA DE DATOS</p>
+                                            <p className="text-[11px] text-text-secondary font-medium leading-relaxed">Verifique los datos extraídos automáticamente para asegurar la máxima precisión en el cálculo.</p>
+                                        </div>
                                     </div>
-                                </div>
+                                )}
 
                                 <div className="premium-card p-8 space-y-8">
                                     <div className="space-y-5">
                                         <div className="space-y-4">
-                                            <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">METADATA DE FACTURACIÓN</h4>
+                                            <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">METADATA DE FACTURACIÓN</h4>
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="space-y-1.5">
                                                     <div className="flex items-center gap-1">
                                                         <label className="text-[11px] font-bold text-text-secondary uppercase">Total (€)</label>
-                                                        <CheckCircle2 className="text-green-500 w-3 h-3" />
+                                                        {ocrFailed ? <AlertTriangle className="text-amber-500 w-3 h-3" /> : <CheckCircle2 className="text-green-500 w-3 h-3" />}
                                                     </div>
                                                     <input
                                                         type="text"
@@ -1361,7 +1397,7 @@ export default function ComparadorMain() {
                                                 <div className="space-y-1.5">
                                                     <div className="flex items-center gap-1">
                                                         <label className="text-[11px] font-bold text-text-secondary uppercase">Días</label>
-                                                        <CheckCircle2 className="text-green-500 w-3 h-3" />
+                                                        {ocrFailed ? <AlertTriangle className="text-amber-500 w-3 h-3" /> : <CheckCircle2 className="text-green-500 w-3 h-3" />}
                                                     </div>
                                                     <input
                                                         type="text"
@@ -1376,12 +1412,12 @@ export default function ComparadorMain() {
                                         </div>
  
                                         <div className="space-y-4">
-                                            <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">POTENCIA CONTRATADA</h4>
+                                            <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">POTENCIA CONTRATADA</h4>
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="space-y-1.5">
                                                     <div className="flex items-center gap-1">
                                                         <label className="text-[11px] font-bold text-text-secondary capitalize">Punta (P1)</label>
-                                                        <CheckCircle2 className="text-green-500 w-3 h-3" />
+                                                        {ocrFailed ? <AlertTriangle className="text-amber-500 w-3 h-3" /> : <CheckCircle2 className="text-green-500 w-3 h-3" />}
                                                     </div>
                                                     <input
                                                         type="text"
@@ -1395,7 +1431,7 @@ export default function ComparadorMain() {
                                                 <div className="space-y-1.5">
                                                     <div className="flex items-center gap-1">
                                                         <label className="text-[11px] font-bold text-text-secondary capitalize">Valle (P2)</label>
-                                                        <CheckCircle2 className="text-green-500 w-3 h-3" />
+                                                        {ocrFailed ? <AlertTriangle className="text-amber-500 w-3 h-3" /> : <CheckCircle2 className="text-green-500 w-3 h-3" />}
                                                     </div>
                                                     <input
                                                         type="text"
@@ -1410,10 +1446,10 @@ export default function ComparadorMain() {
                                         </div>
  
                                         <div className="space-y-4">
-                                            <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">CONSUMO ENERGÍA (KWH)</h4>
+                                            <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">CONSUMO ENERGÍA (KWH)</h4>
                                             <div className="grid grid-cols-3 gap-3">
                                                 <div className="space-y-1.5">
-                                                    <label className="text-[10px] font-bold text-text-secondary uppercase opacity-60">Punta</label>
+                                                    <label className="text-[11px] font-bold text-text-secondary uppercase">Punta</label>
                                                     <input
                                                         type="text"
                                                         inputMode="decimal"
@@ -1424,7 +1460,7 @@ export default function ComparadorMain() {
                                                     />
                                                 </div>
                                                 <div className="space-y-1.5">
-                                                    <label className="text-[10px] font-bold text-text-secondary uppercase opacity-60">Llano</label>
+                                                    <label className="text-[11px] font-bold text-text-secondary uppercase">Llano</label>
                                                     <input
                                                         type="text"
                                                         inputMode="decimal"
@@ -1435,7 +1471,7 @@ export default function ComparadorMain() {
                                                     />
                                                 </div>
                                                 <div className="space-y-1.5">
-                                                    <label className="text-[10px] font-bold text-text-secondary uppercase opacity-60">Valle</label>
+                                                    <label className="text-[11px] font-bold text-text-secondary uppercase">Valle</label>
                                                     <input
                                                         type="text"
                                                         inputMode="decimal"
@@ -1449,10 +1485,10 @@ export default function ComparadorMain() {
                                         </div>
  
                                         <div className="space-y-4">
-                                            <h4 className="text-[10px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">PRECIO ENERGÍA (€/KWH)</h4>
+                                            <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest border-b border-border pb-2">PRECIO ENERGÍA (€/KWH)</h4>
                                             <div className="grid grid-cols-3 gap-3">
                                                 <div className="space-y-1.5">
-                                                    <label className="text-[10px] font-bold text-text-secondary uppercase opacity-60">Punta</label>
+                                                    <label className="text-[11px] font-bold text-text-secondary uppercase">Punta</label>
                                                     <input
                                                         type="text"
                                                         inputMode="decimal"
@@ -1463,7 +1499,7 @@ export default function ComparadorMain() {
                                                     />
                                                 </div>
                                                 <div className="space-y-1.5">
-                                                    <label className="text-[10px] font-bold text-text-secondary uppercase opacity-60">Llano</label>
+                                                    <label className="text-[11px] font-bold text-text-secondary uppercase">Llano</label>
                                                     <input
                                                         type="text"
                                                         inputMode="decimal"
@@ -1474,7 +1510,7 @@ export default function ComparadorMain() {
                                                     />
                                                 </div>
                                                 <div className="space-y-1.5">
-                                                    <label className="text-[10px] font-bold text-text-secondary uppercase opacity-60">Valle</label>
+                                                    <label className="text-[11px] font-bold text-text-secondary uppercase">Valle</label>
                                                     <input
                                                         type="text"
                                                         inputMode="decimal"
@@ -2178,7 +2214,10 @@ export default function ComparadorMain() {
                                     {/* Actions row */}
                                     <div className="flex items-center justify-center gap-3">
                                         <button
-                                            onClick={() => setStep("input")}
+                                            onClick={() => {
+                                                try { sessionStorage.removeItem(COMPARADOR_SESSION_KEY); } catch { /* noop */ }
+                                                setStep("input");
+                                            }}
                                             className="flex items-center justify-center gap-2 text-text-secondary px-5 py-2.5 rounded-full border border-border/70 hover:border-text-secondary/30 hover:bg-slate-50 dark:hover:bg-surface-2 transition-all duration-300 active:scale-95"
                                         >
                                             <History className="w-4 h-4 opacity-70" />
@@ -2198,7 +2237,6 @@ export default function ComparadorMain() {
                                     {/* CARD: TOTAL MENSUAL */}
                                     <div
                                         onClick={() => {
-                                            if (!user) { setPendingStudyMode("monthly"); setIsAuthModalOpen(true); return; }
                                             if (results[0]) { setSelectedTariffId(results[0].tariff.id!); setStudyMode("monthly"); setStep("study"); }
                                         }}
                                         className={`bg-surface-2 border border-border/60 p-8 rounded-[2rem] relative overflow-hidden transition-all duration-300 group h-[260px] ${results[0] ? 'hover:shadow-xl hover:-translate-y-1 hover:border-border cursor-pointer' : 'opacity-50'}`}
@@ -2230,7 +2268,6 @@ export default function ComparadorMain() {
                                     {/* CARD: TOTAL ANUAL */}
                                     <div
                                         onClick={() => {
-                                            if (!user) { setPendingStudyMode("annual"); setIsAuthModalOpen(true); return; }
                                             if (results[0]) { setSelectedTariffId(results[0].tariff.id!); setStudyMode("annual"); setStep("study"); }
                                         }}
                                         className={`bg-surface-2 border border-border/60 p-8 rounded-[2rem] relative overflow-hidden transition-all duration-300 group h-[260px] ${results[0] ? 'hover:shadow-xl hover:-translate-y-1 hover:border-border cursor-pointer' : 'opacity-50'}`}
@@ -2346,14 +2383,10 @@ export default function ComparadorMain() {
                                                         : "bg-surface border-border shadow-sm"
                                                         }`}
                                                 >
-                                                    {isWinner && (
-                                                        <div className={`absolute left-0 top-0 bottom-0 w-1.5 z-10 ${res.tariff.type === '3 Periodos' ? 'bg-emerald-500' : 'bg-orange-500'}`}></div>
-                                                    )}
-
                                                     <div className="p-6 space-y-5">
                                                         <div className="flex flex-col items-center text-center space-y-3">
                                                             {isWinner && (
-                                                                <span className={`${res.tariff.type === '3 Periodos' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-orange-500/10 text-orange-600 border-orange-500/20'} border text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1 animate-in fade-in slide-in-from-top-2 duration-500`}>
+                                                                <span className={`${res.tariff.type === '3 Periodos' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-orange-500/10 text-orange-600 border-orange-500/20'} border text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1 animate-in fade-in slide-in-from-top-2 duration-500`}>
                                                                     Mejor opción
                                                                 </span>
                                                             )}
@@ -2371,7 +2404,7 @@ export default function ComparadorMain() {
                                                                 )}
                                                             </div>
                                                             <div className="flex flex-col items-center max-w-[240px]">
-                                                                <span className="text-[10px] font-black text-text-muted uppercase tracking-[0.2em] mb-1.5">{res.tariff.company}</span>
+                                                                <span className="text-[11px] font-black text-text-muted uppercase tracking-[0.2em] mb-1.5">{res.tariff.company}</span>
                                                                 <span className="text-base font-black text-text-primary tracking-tight leading-tight uppercase font-heading">{res.tariff.name}</span>
                                                             </div>
                                                         </div>
@@ -2417,17 +2450,13 @@ export default function ComparadorMain() {
                                                                     setSelectedTariffId(res.tariff.id!);
                                                                     setStep("detail");
                                                                 }}
-                                                                className="flex-[1.4] flex items-center justify-center bg-primary text-white h-[52px] rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-md shadow-primary/20 transition-all active:scale-95 whitespace-nowrap"
+                                                                className="flex-[1.4] flex items-center justify-center bg-primary text-white h-[52px] rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-md shadow-primary/20 transition-all active:scale-95 whitespace-nowrap"
                                                             >
                                                                 Ver detalles →
                                                             </button>
                                                             <button
                                                                 onClick={(e) => {
                                                                     e.stopPropagation();
-                                                                    if (!user) {
-                                                                        setIsAuthModalOpen(true);
-                                                                        return;
-                                                                    }
                                                                     if (res.tariff.id) toggleFavorite(res.tariff.id);
                                                                 }}
                                                                 className={`flex-1 flex items-center justify-center gap-2 px-3 h-[52px] rounded-2xl border transition-all active:scale-95 ${res.tariff.id && favorites.includes(res.tariff.id)
@@ -2436,7 +2465,7 @@ export default function ComparadorMain() {
                                                                     }`}
                                                             >
                                                                 <Heart className={`w-3.5 h-3.5 ${res.tariff.id && favorites.includes(res.tariff.id) ? "fill-current" : ""}`} />
-                                                                <span className="text-[10px] font-black uppercase tracking-widest whitespace-nowrap">
+                                                                <span className="text-[11px] font-black uppercase tracking-widest whitespace-nowrap">
                                                                     {res.tariff.id && favorites.includes(res.tariff.id) ? "Guardado" : "Guardar"}
                                                                 </span>
                                                             </button>
@@ -2615,10 +2644,6 @@ export default function ComparadorMain() {
                                                                         <button 
                                                                             onClick={(e) => {
                                                                                 e.stopPropagation();
-                                                                                if (!user) {
-                                                                                    setIsAuthModalOpen(true);
-                                                                                    return;
-                                                                                }
                                                                                 if (res.tariff.id) toggleFavorite(res.tariff.id);
                                                                             }}
                                                                             className={`text-[10px] font-black px-4 py-2 rounded-xl transition-all flex items-center justify-center gap-2 uppercase tracking-widest active:scale-95 whitespace-nowrap ${
@@ -2936,8 +2961,8 @@ export default function ComparadorMain() {
                                                 {selectedResult === results[0] && (
                                                     <span className="bg-primary text-white text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest leading-none flex items-center shadow-md shadow-primary/20">Top Recomendado</span>
                                                 )}
-                                                <span className={`text-[9px] font-bold px-3 py-1 rounded-full uppercase tracking-widest leading-none flex items-center ${selectedResult.tariff.name.includes("PVPC") ? "bg-surface-2 text-text-secondary" : "bg-accent text-white shadow-md shadow-success/20"}`}>
-                                                    {selectedResult.tariff.name.includes("PVPC") ? "Mercado Regulado" : "Energía 100% Verde"}
+                                                <span className={`text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-widest leading-none flex items-center ${selectedResult.tariff.name.includes("PVPC") ? "bg-surface-2 text-text-secondary" : "bg-accent text-white shadow-md shadow-success/20"}`}>
+                                                    {selectedResult.tariff.name.includes("PVPC") ? "Mercado Regulado" : "Mercado Libre"}
                                                 </span>
                                             </div>
                                             <h2 className="text-3xl md:text-4xl font-800 tracking-tight">Tarifa {selectedResult.tariff.name}</h2>
