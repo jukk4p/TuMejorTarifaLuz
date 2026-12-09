@@ -5,11 +5,15 @@ import { useTariffs } from "@/hooks/useTariffs";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, BadgeCheck, Building2, Clock, PlusCircle, RefreshCcw, Megaphone, AlertCircle, TrendingDown, TrendingUp, CheckCircle2 } from "lucide-react";
+import { Archive, BadgeCheck, Building2, Clock, PlusCircle, RefreshCcw, Megaphone, AlertCircle, TrendingDown, TrendingUp, CheckCircle2, X, ShieldAlert } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { Tariff } from "@/lib/tariffs";
 import { notifySystemUpdate } from "@/lib/notifications";
+import { useToast } from "@/components/providers/ToastProvider";
+
+const DIFF_TOLERANCE = 0.0001;
+const MASS_CHANGE_WARNING_RATIO = 0.3;
 
 interface PriceChange {
     label: string;
@@ -34,6 +38,12 @@ export default function DashboardPage() {
     const [socialStatus, setSocialStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
     const [customSocialMessage, setCustomSocialMessage] = useState("");
     const [isSendingCustom, setIsSendingCustom] = useState(false);
+    const [showSyncConfirm, setShowSyncConfirm] = useState(false);
+    const [showGlobalNoticeModal, setShowGlobalNoticeModal] = useState(false);
+    const [globalNoticeTitle, setGlobalNoticeTitle] = useState("");
+    const [globalNoticeMessage, setGlobalNoticeMessage] = useState("");
+    const [isSendingGlobalNotice, setIsSendingGlobalNotice] = useState(false);
+    const { showToast } = useToast();
 
     useEffect(() => {
         setMounted(true);
@@ -76,8 +86,8 @@ export default function DashboardPage() {
                 fields.forEach(f => {
                     const oldVal = prev[f.key] !== undefined ? Number(prev[f.key]) : undefined;
                     const newVal = current[f.key] !== undefined ? Number(current[f.key]) : undefined;
-                    
-                    if (oldVal !== undefined && newVal !== undefined && oldVal !== newVal) {
+
+                    if (oldVal !== undefined && newVal !== undefined && Math.abs(oldVal - newVal) > DIFF_TOLERANCE) {
                         diffs.push({
                             label: f.label,
                             oldValue: oldVal,
@@ -103,10 +113,10 @@ export default function DashboardPage() {
         try {
             // 1. Send Notification
             const changeMessages = changes.map(c => {
-                const header = `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n${c.tariff.company.toUpperCase()} · ${c.tariff.name.toUpperCase()}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+                const header = `${c.tariff.company.toUpperCase()} · ${c.tariff.name.toUpperCase()}`;
                 const details = c.changes.map(d => {
                     const icon = d.label.includes('Energía') ? '⚡' : d.label.includes('Potencia') ? '🔌' : '☀️';
-                    return `${icon} ${d.label.padEnd(20)}: ${d.oldValue.toFixed(4)}€  →  ${d.newValue.toFixed(4)}€`;
+                    return `${icon} ${d.label}: ${d.oldValue.toFixed(4)}€ → ${d.newValue.toFixed(4)}€`;
                 }).join('\n');
                 return `${header}\n${details}`;
             }).join('\n\n');
@@ -147,14 +157,15 @@ export default function DashboardPage() {
 
             setSnapshot(TARIFF_DATABASE);
             setChanges([]);
-            
+            setShowSyncConfirm(false);
+
             const successMsg = postToSocial && socialStatus !== 'error'
-                ? "¡Sincronización completada, notificaciones enviadas y redes sociales actualizadas!"
-                : "¡Sincronización completada y notificaciones enviadas!";
-            
-            alert(successMsg);
+                ? "Sincronización completada, notificaciones enviadas y redes sociales actualizadas."
+                : "Sincronización completada y notificaciones enviadas.";
+
+            showToast("Sincronización completada", "success", successMsg);
         } catch (error) {
-            alert("Error al sincronizar: " + (error as any).message);
+            showToast("Error al sincronizar", "error", (error as any).message);
         } finally {
             setIsSyncing(false);
         }
@@ -175,17 +186,33 @@ export default function DashboardPage() {
                 })
             });
             if (socialRes.ok) {
-                alert("¡Anuncio enviado con éxito a redes sociales!");
+                showToast("Anuncio enviado", "success", "Se ha publicado con éxito en redes sociales.");
                 setCustomSocialMessage("");
             } else {
                 const errorData = await socialRes.json();
-                alert(`Error al enviar el anuncio: ${errorData.error || socialRes.statusText}`);
+                showToast("Error al enviar el anuncio", "error", errorData.error || socialRes.statusText);
             }
         } catch (err) {
             console.error("Manual social post failed:", err);
-            alert("Error de conexión.");
+            showToast("Error de conexión", "error", "No se pudo contactar con el servicio de redes sociales.");
         } finally {
             setIsSendingCustom(false);
+        }
+    };
+
+    const handleSendGlobalNotice = async () => {
+        if (!globalNoticeTitle.trim() || !globalNoticeMessage.trim()) return;
+        setIsSendingGlobalNotice(true);
+        try {
+            await notifySystemUpdate(globalNoticeTitle.trim(), globalNoticeMessage.trim());
+            showToast("Notificación global enviada", "success");
+            setShowGlobalNoticeModal(false);
+            setGlobalNoticeTitle("");
+            setGlobalNoticeMessage("");
+        } catch (error) {
+            showToast("Error al enviar la notificación", "error", (error as any).message);
+        } finally {
+            setIsSendingGlobalNotice(false);
         }
     };
 
@@ -193,11 +220,14 @@ export default function DashboardPage() {
     const totalTariffs = TARIFF_DATABASE.length;
     const totalCompanies = new Set(TARIFF_DATABASE.map(t => t.company)).size;
 
+    const massChangeRatio = totalTariffs > 0 ? changes.length / totalTariffs : 0;
+    const isMassChange = massChangeRatio > MASS_CHANGE_WARNING_RATIO;
+
     const stats = [
         { label: "Total Tarifas", value: totalTariffs, color: "text-primary", bg: "bg-primary/10", icon: Archive },
-        { label: "Compañías", value: totalCompanies, color: "text-emerald-500", bg: "bg-emerald-500/10", icon: Building2 },
+        { label: "Compañías", value: totalCompanies, color: "text-emerald-700 dark:text-emerald-400", bg: "bg-emerald-500/10", icon: Building2 },
         { label: "Servicio Cloud", value: "Online", color: "text-accent", bg: "bg-accent-bg", icon: BadgeCheck },
-        { label: "Sincronización", value: "Auto", color: "text-warning", bg: "bg-warning/10", icon: Clock },
+        { label: "Sincronización", value: "Auto", color: "text-amber-700 dark:text-warning", bg: "bg-warning/10", icon: Clock },
     ];
 
     return (
@@ -212,7 +242,7 @@ export default function DashboardPage() {
                 {stats.map((stat, i) => (
                     <div key={i} className="premium-card p-6 flex items-center justify-between group overflow-hidden">
                         <div className="space-y-1">
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{stat.label}</p>
+                            <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">{stat.label}</p>
                             <p className={`text-3xl font-extrabold ${stat.color}`}>{stat.value}</p>
                         </div>
                         <div className={`${stat.bg} ${stat.color} w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
@@ -229,7 +259,7 @@ export default function DashboardPage() {
                         <div className="px-8 py-6 border-b border-border flex justify-between items-center bg-surface">
                             <div>
                                 <h3 className="font-extrabold text-lg dark:text-white">Últimas Tarifas Añadidas</h3>
-                                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Sincronización en tiempo real con la nube</p>
+                                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest mt-1">Sincronización en tiempo real con la nube</p>
                             </div>
                             <button 
                                 onClick={() => router.push("/admin/dashboard/tarifas")}
@@ -240,7 +270,7 @@ export default function DashboardPage() {
                         </div>
                         <div className="overflow-x-auto bg-surface">
                             <table className="w-full text-left">
-                                <thead className="text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-border">
+                                <thead className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest border-b border-border">
                                     <tr>
                                         <th className="px-8 py-4">Empresa</th>
                                         <th className="px-8 py-4">Tarifa</th>
@@ -274,8 +304,8 @@ export default function DashboardPage() {
                                                 {(tariff.e1_kwh ?? 0).toFixed(4)}
                                             </td>
                                             <td className="px-8 py-5">
-                                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 text-[9px] font-black uppercase">
-                                                    <div className="w-1 h-1 rounded-full bg-emerald-500"></div>
+                                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[11px] font-black uppercase">
+                                                    <div className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400"></div>
                                                     PUBLICADA
                                                 </span>
                                             </td>
@@ -297,9 +327,18 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="space-y-1">
                                     <h3 className="font-black text-lg text-amber-900 dark:text-warning uppercase leading-none">Diferencias Detectadas</h3>
-                                    <p className="text-[10px] text-amber-700/60 dark:text-warning/60 font-black uppercase tracking-widest">data.json vs cloud snapshot</p>
+                                    <p className="text-[11px] text-amber-800 dark:text-warning/80 font-black uppercase tracking-widest">data.json vs cloud snapshot</p>
                                 </div>
                             </div>
+
+                            {isMassChange && (
+                                <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+                                    <ShieldAlert className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                                    <p className="text-xs font-bold text-red-700 dark:text-red-400 leading-relaxed">
+                                        Esto afecta a {changes.length} de {totalTariffs} tarifas ({Math.round(massChangeRatio * 100)}% del catálogo) en todos sus campos. Revisa si es un cambio real antes de confirmar — un porcentaje tan alto suele indicar un snapshot desactualizado o un error de comparación, no un movimiento de mercado real.
+                                    </p>
+                                </div>
+                            )}
 
                             <div className="space-y-3">
                                 {changes.map((change, i) => (
@@ -310,11 +349,16 @@ export default function DashboardPage() {
                                         </div>
                                         <div className="space-y-1.5">
                                             {change.changes.map((diff, j) => (
-                                                <div key={j} className="flex items-center justify-between text-[10px]">
-                                                    <span className="text-slate-400 font-bold uppercase tracking-tight">{diff.label}</span>
+                                                <div key={j} className="flex items-center justify-between text-[11px]">
+                                                    <span className="text-slate-600 dark:text-slate-400 font-bold uppercase tracking-tight">{diff.label}</span>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="text-slate-400 line-through opacity-50">{diff.oldValue.toFixed(4)}</span>
-                                                        <span className={`font-mono font-black ${diff.newValue < diff.oldValue ? 'text-emerald-500' : 'text-warning'}`}>
+                                                        <span className="text-slate-500 dark:text-slate-400 line-through">{diff.oldValue.toFixed(4)}</span>
+                                                        {diff.newValue < diff.oldValue ? (
+                                                            <TrendingDown className="w-3 h-3 text-emerald-600 dark:text-emerald-400" aria-hidden />
+                                                        ) : (
+                                                            <TrendingUp className="w-3 h-3 text-amber-700 dark:text-warning" aria-hidden />
+                                                        )}
+                                                        <span className={`font-mono font-black ${diff.newValue < diff.oldValue ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-warning'}`}>
                                                             {diff.newValue.toFixed(4)}€
                                                         </span>
                                                     </div>
@@ -334,8 +378,8 @@ export default function DashboardPage() {
                                         className="w-5 h-5 rounded border-amber-400 text-warning focus:ring-warning"
                                     />
                                     <div className="flex flex-col">
-                                        <span className="text-[10px] font-black uppercase tracking-widest text-amber-900 dark:text-warning">Publicar en Facebook y X</span>
-                                        <span className="text-[8px] font-medium text-amber-800/60 dark:text-warning/60 italic">Genera un post automático con los cambios</span>
+                                        <span className="text-[11px] font-black uppercase tracking-widest text-amber-900 dark:text-warning">Publicar en Facebook y X</span>
+                                        <span className="text-[11px] font-medium text-amber-800 dark:text-warning/80 italic">Genera un post automático con los cambios</span>
                                     </div>
                                     <div className="ml-auto flex gap-2">
                                         <div className={`w-2 h-2 rounded-full ${socialStatus === 'success' ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]' : socialStatus === 'error' ? 'bg-red-500' : 'bg-slate-300'}`}></div>
@@ -344,7 +388,7 @@ export default function DashboardPage() {
                             </div>
 
                             <button
-                                onClick={handleSyncAndNotify}
+                                onClick={() => setShowSyncConfirm(true)}
                                 disabled={isSyncing}
                                 className="w-full bg-warning hover:bg-amber-600 text-white font-black py-4 rounded-2xl shadow-xl shadow-amber-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest disabled:opacity-50"
                             >
@@ -363,7 +407,7 @@ export default function DashboardPage() {
                                 </div>
                                 <div className="space-y-1">
                                     <h3 className="font-black text-lg dark:text-white uppercase leading-none">Megáfono de Redes Sociales</h3>
-                                    <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Envío directo a Make.com (Facebook / X)</p>
+                                    <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest">Envío directo a Make.com (Facebook / X)</p>
                                 </div>
                             </div>
                             {/* Character counter including the appended link (+42 chars) */}
@@ -429,7 +473,7 @@ export default function DashboardPage() {
                     <div className="premium-card p-8 space-y-8">
                         <div>
                             <h3 className="font-extrabold text-lg dark:text-white leading-none">Acciones de Control</h3>
-                            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2">Herramientas operativas</p>
+                            <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest mt-2">Herramientas operativas</p>
                         </div>
                         
                         <div className="space-y-3">
@@ -444,14 +488,7 @@ export default function DashboardPage() {
                             </button>
                             
                             <button
-                                onClick={async () => {
-                                    const msg = prompt("Escribe el mensaje de la notificación global (Ej: Hemos añadido 10 nuevas tarifas):");
-                                    if (msg) {
-                                        const { notifySystemUpdate } = await import("@/lib/notifications");
-                                        await notifySystemUpdate("Nuevas Tarifas Disponibles", msg);
-                                        alert("¡Notificación global enviada!");
-                                    }
-                                }}
+                                onClick={() => setShowGlobalNoticeModal(true)}
                                 className="w-full flex items-center gap-4 p-4 bg-primary/5 rounded-2xl hover:bg-primary/10 text-primary transition-all group border border-dashed border-primary/20"
                             >
                                 <div className="p-2.5 bg-white dark:bg-slate-700 rounded-xl group-hover:bg-primary group-hover:text-white transition-colors shadow-sm">
@@ -473,13 +510,131 @@ export default function DashboardPage() {
                     </div>
 
                     <div className="p-6 bg-surface-2 rounded-[2rem] border border-border">
-                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3">CONSEJO DE SEGURIDAD</p>
+                        <p className="text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest mb-3">CONSEJO DE SEGURIDAD</p>
                         <p className="text-xs text-text-secondary leading-relaxed font-medium">
-                            Cualquier cambio en las tarifas o notificaciones globales es **irreversible** y afecta a todos los usuarios registrados en tiempo real.
+                            Cualquier cambio en las tarifas o notificaciones globales es <strong className="font-black">irreversible</strong> y afecta a todos los usuarios registrados en tiempo real.
                         </p>
                     </div>
                 </div>
             </div>
+
+            {/* Sync & Notify confirmation modal (F1) */}
+            {showSyncConfirm && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                    <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={() => !isSyncing && setShowSyncConfirm(false)} />
+                    <div className="relative bg-surface rounded-[2rem] shadow-2xl border border-border w-full max-w-lg p-8 space-y-6 animate-in zoom-in-95 duration-200">
+                        <div className="flex items-start gap-4">
+                            <div className="p-3 bg-warning rounded-2xl text-white shadow-lg shadow-amber-500/20 shrink-0">
+                                <ShieldAlert className="w-6 h-6" />
+                            </div>
+                            <div>
+                                <h3 className="font-black text-lg dark:text-white uppercase">Confirmar sincronización</h3>
+                                <p className="text-xs text-text-secondary font-medium mt-1">Esta acción es irreversible y afecta a usuarios reales.</p>
+                            </div>
+                        </div>
+
+                        {isMassChange && (
+                            <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+                                <ShieldAlert className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+                                <p className="text-xs font-bold text-red-700 dark:text-red-400 leading-relaxed">
+                                    {changes.length} de {totalTariffs} tarifas ({Math.round(massChangeRatio * 100)}%) están marcadas como cambiadas. Revisa que sea un cambio real antes de continuar.
+                                </p>
+                            </div>
+                        )}
+
+                        <div className="bg-surface-2 rounded-2xl p-4 space-y-2 max-h-48 overflow-y-auto">
+                            <p className="text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest">Se enviará una notificación a todos los usuarios sobre:</p>
+                            <ul className="space-y-1">
+                                {changes.map((c, i) => (
+                                    <li key={i} className="text-xs font-bold text-text-primary">{c.tariff.company} — {c.tariff.name} <span className="text-text-secondary font-medium">({c.changes.length} campo{c.changes.length !== 1 ? "s" : ""})</span></li>
+                                ))}
+                            </ul>
+                            {postToSocial && (
+                                <p className="text-xs font-bold text-primary pt-2 border-t border-border">También se publicará automáticamente en Facebook y X.</p>
+                            )}
+                        </div>
+
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setShowSyncConfirm(false)}
+                                disabled={isSyncing}
+                                className="flex-1 py-3 rounded-2xl border border-border font-bold text-sm text-text-secondary hover:bg-surface-2 transition-colors disabled:opacity-50"
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                onClick={handleSyncAndNotify}
+                                disabled={isSyncing}
+                                className="flex-1 py-3 rounded-2xl bg-warning hover:bg-amber-600 text-white font-black text-sm uppercase tracking-widest transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                            >
+                                {isSyncing ? <RefreshCcw className="animate-spin w-4 h-4" /> : null}
+                                Sí, notificar a todos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Global notice modal (F4) — replaces the previous window.prompt() flow */}
+            {showGlobalNoticeModal && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                    <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={() => !isSendingGlobalNotice && setShowGlobalNoticeModal(false)} />
+                    <div className="relative bg-surface rounded-[2rem] shadow-2xl border border-border w-full max-w-lg p-8 space-y-6 animate-in zoom-in-95 duration-200">
+                        <div className="flex items-start justify-between">
+                            <div className="flex items-center gap-4">
+                                <div className="p-3 bg-primary rounded-2xl text-white shadow-lg shadow-primary/20">
+                                    <Megaphone className="w-6 h-6" />
+                                </div>
+                                <h3 className="font-black text-lg dark:text-white uppercase">Enviar Aviso Global</h3>
+                            </div>
+                            <button onClick={() => setShowGlobalNoticeModal(false)} className="text-slate-400 hover:text-text-primary transition-colors">
+                                <X className="w-5 h-5" />
+                            </button>
+                        </div>
+
+                        <div className="space-y-4">
+                            <div className="space-y-2">
+                                <label className="text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest">Título</label>
+                                <input
+                                    type="text"
+                                    value={globalNoticeTitle}
+                                    onChange={(e) => setGlobalNoticeTitle(e.target.value)}
+                                    placeholder="Ej: Nuevas Tarifas Disponibles"
+                                    className="w-full bg-surface-2 border border-border rounded-xl px-4 py-3 text-sm font-medium outline-none focus:border-primary/50 dark:text-white"
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <label className="text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest">Mensaje</label>
+                                <textarea
+                                    value={globalNoticeMessage}
+                                    onChange={(e) => setGlobalNoticeMessage(e.target.value)}
+                                    placeholder="Ej: Hemos añadido 10 nuevas tarifas al comparador."
+                                    rows={4}
+                                    className="w-full bg-surface-2 border border-border rounded-xl px-4 py-3 text-sm font-medium outline-none focus:border-primary/50 resize-none dark:text-white"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="flex gap-3">
+                            <button
+                                onClick={() => setShowGlobalNoticeModal(false)}
+                                disabled={isSendingGlobalNotice}
+                                className="flex-1 py-3 rounded-2xl border border-border font-bold text-sm text-text-secondary hover:bg-surface-2 transition-colors disabled:opacity-50"
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                onClick={handleSendGlobalNotice}
+                                disabled={isSendingGlobalNotice || !globalNoticeTitle.trim() || !globalNoticeMessage.trim()}
+                                className="flex-1 py-3 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-widest transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                            >
+                                {isSendingGlobalNotice ? <RefreshCcw className="animate-spin w-4 h-4" /> : null}
+                                Enviar a todos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

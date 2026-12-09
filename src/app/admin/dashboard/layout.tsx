@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import AdminGuard from "@/components/admin/AdminGuard";
+import AdminGuard, { useAdminUser } from "@/components/admin/AdminGuard";
 import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
 import { Zap, LayoutDashboard, Building2, Code, User, LogOut, Menu, Bell, ChevronDown, Sun, Moon, ExternalLink, Settings } from "lucide-react";
@@ -15,6 +15,19 @@ export default function DashboardLayout({
 }: {
     children: React.ReactNode;
 }) {
+    return (
+        <AdminGuard>
+            <DashboardShell>{children}</DashboardShell>
+        </AdminGuard>
+    );
+}
+
+function DashboardShell({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
+    const adminUser = useAdminUser();
     const pathname = usePathname();
     const router = useRouter();
     const [isCollapsed, setIsCollapsed] = useState(false);
@@ -69,7 +82,6 @@ export default function DashboardLayout({
     ];
 
     return (
-        <AdminGuard>
             <div className="flex h-screen bg-slate-50 dark:bg-[#0B0F13] transition-colors duration-300">
                 {/* Backdrop for mobile */}
                 {isMobileMenuOpen && (
@@ -134,8 +146,8 @@ export default function DashboardLayout({
                                 <User className="text-slate-400 w-5 h-5" />
                             </div>
                             <div className="flex-1 overflow-hidden">
-                                <p className="text-xs font-extrabold truncate dark:text-white">Admin User</p>
-                                <p className="text-[10px] text-slate-400 font-bold truncate">admin@tarifa.es</p>
+                                <p className="text-xs font-extrabold truncate dark:text-white">{adminUser?.displayName || "Administrador"}</p>
+                                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold truncate">{adminUser?.email}</p>
                             </div>
                             <LogOut className="w-4 h-4 text-slate-300 group-hover:text-red-500 transition-colors" />
                         </div>
@@ -215,8 +227,8 @@ export default function DashboardLayout({
                                         ></div>
                                         <div className="absolute right-0 mt-3 w-56 bg-surface rounded-2xl shadow-2xl border border-border overflow-hidden z-20 animate-in fade-in zoom-in-95 duration-200 origin-top-right">
                                             <div className="p-4 border-b border-border bg-surface-2">
-                                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Sesión de Admin</p>
-                                                <p className="text-sm font-bold dark:text-white truncate">admin@tarifa.es</p>
+                                                <p className="text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest">Sesión de Admin</p>
+                                                <p className="text-sm font-bold dark:text-white truncate">{adminUser?.email}</p>
                                             </div>
                                             <div className="p-2">
                                                 <Link 
@@ -254,6 +266,5 @@ export default function DashboardLayout({
                     </div>
                 </main>
             </div>
-        </AdminGuard>
     );
 }

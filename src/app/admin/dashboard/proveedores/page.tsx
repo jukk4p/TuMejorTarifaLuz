@@ -20,7 +20,7 @@ export default function ProveedoresPage() {
         <div className="space-y-8">
             <div className="space-y-1">
                 <h1 className="text-2xl font-800 dark:text-white uppercase tracking-tight">Proveedores de Energía</h1>
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Gestión de comercializadoras activas</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest">Gestión de comercializadoras activas</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -28,10 +28,11 @@ export default function ProveedoresPage() {
                     const compLower = company.toLowerCase();
                     const isLargeLogo = compLower.includes("total") || compLower.includes("naturgy") || compLower.includes("repsol") || compLower.includes("iberdrola");
                     const paddingClass = isLargeLogo ? "p-1.5" : "p-4";
+                    const tariffCount = TARIFF_DATABASE.filter(t => t.company === company).length;
 
                     return (
-                        <div key={i} className="premium-card p-8 flex flex-col items-center text-center space-y-4 hover:border-primary/50 transition-colors group cursor-pointer">
-                            <div className={`w-40 h-16 rounded-2xl bg-surface-2 flex items-center justify-center text-2xl font-800 text-slate-400 shadow-sm border border-border ${paddingClass} overflow-hidden transition-all duration-300 group-hover:scale-105 group-hover:border-primary/30`}>
+                        <div key={i} className="premium-card p-8 flex flex-col items-center text-center space-y-4">
+                            <div className={`w-40 h-16 rounded-2xl bg-surface-2 flex items-center justify-center text-2xl font-800 text-slate-400 shadow-sm border border-border ${paddingClass} overflow-hidden`}>
                                 {getLogoPath(company, mounted && resolvedTheme === 'dark') ? (
                                     <img
                                         src={getLogoPath(company, mounted && resolvedTheme === 'dark')!}
@@ -43,8 +44,8 @@ export default function ProveedoresPage() {
                                 )}
                             </div>
                             <h3 className="font-800 dark:text-white">{company}</h3>
-                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                                {TARIFF_DATABASE.filter(t => t.company === company).length} Tarifas Activas
+                            <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">
+                                {tariffCount} {tariffCount === 1 ? "Tarifa Activa" : "Tarifas Activas"}
                             </p>
                         </div>
                     );

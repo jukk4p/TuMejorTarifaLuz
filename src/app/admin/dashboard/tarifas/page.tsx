@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Tariff, getLogoPath } from "@/lib/tariffs";
 import { useTariffs } from "@/hooks/useTariffs";
+import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, updateDoc, deleteDoc, doc } from "firebase/firestore";
@@ -20,6 +21,12 @@ export default function TarifasAdminPage() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [shouldNotify, setShouldNotify] = useState(false);
     const [notifMessage, setNotifMessage] = useState("");
+    const { resolvedTheme } = useTheme();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     const { tariffs: TARIFF_DATABASE } = useTariffs();
 
@@ -143,13 +150,12 @@ export default function TarifasAdminPage() {
             <div className="premium-card overflow-hidden !border-none !shadow-lg">
                 <div className="overflow-x-auto">
                     <table className="w-full text-left min-w-[700px] md:min-w-full">
-                        <thead className="bg-[#fcfdfe] dark:bg-slate-900/50 text-[10px] font-black text-slate-400 uppercase tracking-widest border-b border-border">
+                        <thead className="bg-[#fcfdfe] dark:bg-slate-900/50 text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest border-b border-border">
                             <tr>
                                 <th className="px-4 md:px-8 py-5 whitespace-nowrap">Distribuidora / Compañía</th>
                                 <th className="px-4 md:px-8 py-5 whitespace-nowrap">Nombre Tarifa</th>
                                 <th className="px-4 md:px-8 py-5 whitespace-nowrap">Tipo</th>
                                 <th className="px-4 md:px-8 py-5 whitespace-nowrap">Punta (P1)</th>
-                                <th className="px-4 md:px-8 py-5 whitespace-nowrap">Estado</th>
                                 <th className="px-4 md:px-8 py-5 whitespace-nowrap text-right">Acciones</th>
                             </tr>
                         </thead>
@@ -158,11 +164,11 @@ export default function TarifasAdminPage() {
                                 <tr key={i} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-all group">
                                     <td className="px-4 md:px-8 py-6 whitespace-nowrap">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-20 h-10 flex items-center justify-center rounded-lg bg-surface-2 font-bold text-[10px] text-slate-400 border border-border overflow-hidden p-1 shadow-sm shrink-0">
+                                            <div className="w-20 h-10 flex items-center justify-center rounded-lg bg-surface-2 font-bold text-[11px] text-slate-400 border border-border overflow-hidden p-1 shadow-sm shrink-0">
                                                 {tariff.logo_url ? (
                                                     <Image src={tariff.logo_url} alt={tariff.company} width={80} height={40} className="w-full h-full object-contain" />
-                                                ) : getLogoPath(tariff.company) ? (
-                                                    <Image src={getLogoPath(tariff.company)!} alt={tariff.company} width={80} height={40} className="w-full h-full object-contain" />
+                                                ) : getLogoPath(tariff.company, mounted && resolvedTheme === 'dark') ? (
+                                                    <Image src={getLogoPath(tariff.company, mounted && resolvedTheme === 'dark')!} alt={tariff.company} width={80} height={40} className="w-full h-full object-contain" />
                                                 ) : (
                                                     (tariff.company || "?").charAt(0)
                                                 )}
@@ -174,18 +180,12 @@ export default function TarifasAdminPage() {
                                         <span className="text-xs font-bold text-text-secondary">{tariff.name}</span>
                                     </td>
                                     <td className="px-4 md:px-8 py-6 whitespace-nowrap">
-                                        <span className="px-2.5 py-1 rounded-md bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-tighter border border-primary/10">
+                                        <span className="px-2.5 py-1 rounded-md bg-primary/5 text-primary text-[11px] font-bold uppercase tracking-tighter border border-primary/10">
                                             {tariff.type}
                                         </span>
                                     </td>
                                     <td className="px-4 md:px-8 py-6 whitespace-nowrap">
                                         <span className="font-mono text-xs font-bold text-text-body">{(tariff.e1_kwh ?? 0).toFixed(4)} €</span>
-                                    </td>
-                                    <td className="px-4 md:px-8 py-6 whitespace-nowrap">
-                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent-bg text-accent text-[10px] font-bold uppercase tracking-tighter">
-                                            <span className="w-1.5 h-1.5 rounded-full bg-accent"></span>
-                                            Activa
-                                        </span>
                                     </td>
                                     <td className="px-4 md:px-8 py-6 text-right whitespace-nowrap">
                                         <button
@@ -208,7 +208,7 @@ export default function TarifasAdminPage() {
                         <div className="w-16 h-16 flex items-center justify-center bg-surface-2 rounded-full mx-auto">
                             <SearchX className="w-10 h-10 text-slate-200" />
                         </div>
-                        <p className="text-slate-400 font-bold uppercase text-[10px] tracking-widest">No se encontraron resultados para "{searchTerm}"</p>
+                        <p className="text-slate-400 font-bold uppercase text-[11px] tracking-widest">No se encontraron resultados para "{searchTerm}"</p>
                     </div>
                 )}
             </div>
@@ -222,7 +222,7 @@ export default function TarifasAdminPage() {
                         <div className="p-8 border-b border-border flex justify-between items-center">
                             <div>
                                 <h2 className="text-xl font-extrabold dark:text-white uppercase tracking-tight">Editor Manual de Tarifas</h2>
-                                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">
+                                <p className="text-[11px] text-slate-400 font-bold uppercase tracking-widest mt-1">
                                     Consistencia: <span className="text-primary">backend_schema_v2</span>
                                 </p>
                             </div>
@@ -246,7 +246,7 @@ export default function TarifasAdminPage() {
                                     <div className="space-y-2">
                                         <div className="flex justify-between">
                                             <label className="text-xs font-bold text-text-secondary">Nombre Distribuidora / Compañía</label>
-                                            <span className="text-[10px] font-mono text-primary/50">provider_name</span>
+                                            <span className="text-[11px] font-mono text-primary/50">provider_name</span>
                                         </div>
                                         <div className="flex gap-3">
                                             <div className="flex-1">
@@ -267,16 +267,16 @@ export default function TarifasAdminPage() {
                                                         height={56}
                                                         className="max-h-full max-w-full object-contain transition-all"
                                                     />
-                                                ) : getLogoPath(selectedTariff?.company || "") ? (
+                                                ) : getLogoPath(selectedTariff?.company || "", mounted && resolvedTheme === 'dark') ? (
                                                     <Image
-                                                        src={getLogoPath(selectedTariff?.company || "")!}
+                                                        src={getLogoPath(selectedTariff?.company || "", mounted && resolvedTheme === 'dark')!}
                                                         alt="System Preview"
                                                         width={80}
                                                         height={56}
                                                         className="max-h-full max-w-full object-contain transition-all"
                                                     />
                                                 ) : (
-                                                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">No Logo</span>
+                                                    <span className="text-[11px] text-slate-400 font-bold uppercase tracking-tighter">No Logo</span>
                                                 )}
                                             </div>
                                         </div>
@@ -284,7 +284,7 @@ export default function TarifasAdminPage() {
                                     <div className="space-y-2">
                                         <div className="flex justify-between">
                                             <label className="text-xs font-bold text-text-secondary">Nombre de la Tarifa</label>
-                                            <span className="text-[10px] font-mono text-primary/50">tariff_name</span>
+                                            <span className="text-[11px] font-mono text-primary/50">tariff_name</span>
                                         </div>
                                         <input
                                             type="text"
@@ -298,7 +298,7 @@ export default function TarifasAdminPage() {
                                         <div className="space-y-2">
                                             <div className="flex justify-between">
                                                 <label className="text-xs font-bold text-text-secondary">URL de Contratación</label>
-                                                <span className="text-[10px] font-mono text-primary/50">contract_url</span>
+                                                <span className="text-[11px] font-mono text-primary/50">contract_url</span>
                                             </div>
                                             <input
                                                 type="text"
@@ -311,7 +311,7 @@ export default function TarifasAdminPage() {
                                         <div className="space-y-2">
                                             <div className="flex justify-between">
                                                 <label className="text-xs font-bold text-text-secondary">URL del Logo (Opcional)</label>
-                                                <span className="text-[10px] font-mono text-primary/50">logo_custom_url</span>
+                                                <span className="text-[11px] font-mono text-primary/50">logo_custom_url</span>
                                             </div>
                                             <input
                                                 type="text"
@@ -322,24 +322,15 @@ export default function TarifasAdminPage() {
                                             />
                                         </div>
                                     </div>
-                                    <div className="grid grid-cols-2 gap-6">
-                                        <div className="space-y-2">
-                                            <label className="text-xs font-bold text-text-secondary">Tipo de Tarifa</label>
-                                            <select
-                                                value={selectedTariff?.type}
-                                                onChange={e => setSelectedTariff({ ...selectedTariff!, type: e.target.value as Tariff['type'] })}
-                                                className="w-full bg-surface-2 border-transparent rounded-xl px-5 py-4 text-sm font-bold focus:ring-2 focus:ring-primary/20 outline-none transition-all appearance-none cursor-pointer">
-                                                <option value="Fijo (1 Periodo)">Fixed / Fijo</option>
-                                                <option value="3 Periodos">3 Periods / Indexado</option>
-                                            </select>
-                                        </div>
-                                        <div className="space-y-2">
-                                            <label className="text-xs font-bold text-text-secondary">Estado del Registro</label>
-                                            <select className="w-full bg-surface-2 border-transparent rounded-xl px-5 py-4 text-sm font-bold focus:ring-2 focus:ring-primary/20 outline-none transition-all appearance-none cursor-pointer">
-                                                <option>Active / Publicado</option>
-                                                <option>Draft / Borrador</option>
-                                            </select>
-                                        </div>
+                                    <div className="space-y-2">
+                                        <label className="text-xs font-bold text-text-secondary">Tipo de Tarifa</label>
+                                        <select
+                                            value={selectedTariff?.type}
+                                            onChange={e => setSelectedTariff({ ...selectedTariff!, type: e.target.value as Tariff['type'] })}
+                                            className="w-full bg-surface-2 border-transparent rounded-xl px-5 py-4 text-sm font-bold focus:ring-2 focus:ring-primary/20 outline-none transition-all appearance-none cursor-pointer">
+                                            <option value="Fijo (1 Periodo)">Fixed / Fijo</option>
+                                            <option value="3 Periodos">3 Periods / Indexado</option>
+                                        </select>
                                     </div>
                                 </div>
                             </section>
@@ -354,7 +345,7 @@ export default function TarifasAdminPage() {
                                     <div className="space-y-2">
                                         <div className="flex justify-between">
                                             <label className="text-xs font-bold text-text-secondary">Potencia Punta (P1)</label>
-                                            <span className="text-[10px] font-mono text-primary/50">price_power_peak</span>
+                                            <span className="text-[11px] font-mono text-primary/50">price_power_peak</span>
                                         </div>
                                         <div className="relative">
                                             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">€</span>
@@ -370,7 +361,7 @@ export default function TarifasAdminPage() {
                                     <div className="space-y-2">
                                         <div className="flex justify-between">
                                             <label className="text-xs font-bold text-text-secondary">Potencia Valle (P2)</label>
-                                            <span className="text-[10px] font-mono text-primary/50">price_power_offpeak</span>
+                                            <span className="text-[11px] font-mono text-primary/50">price_power_offpeak</span>
                                         </div>
                                         <div className="relative">
                                             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">€</span>
@@ -396,7 +387,7 @@ export default function TarifasAdminPage() {
                                     <div className="space-y-2">
                                         <div className="flex justify-between">
                                             <label className="text-xs font-bold text-text-secondary">Energía Punta / Única (E1)</label>
-                                            <span className="text-[10px] font-mono text-primary/50">price_energy_peak</span>
+                                            <span className="text-[11px] font-mono text-primary/50">price_energy_peak</span>
                                         </div>
                                         <div className="relative">
                                             <input
@@ -406,14 +397,14 @@ export default function TarifasAdminPage() {
                                                 onChange={e => setSelectedTariff({ ...selectedTariff!, e1_kwh: e.target.value.replace(',', '.') as any })}
                                                 className="w-full bg-surface-2 border-transparent rounded-xl px-5 py-4 text-sm font-mono font-bold focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                                             />
-                                            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 uppercase">KWH</span>
+                                            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 uppercase">KWH</span>
                                         </div>
                                     </div>
                                     <div className="grid grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <div className="flex justify-between">
                                                 <label className="text-xs font-bold text-text-secondary">Energía Llano (E2)</label>
-                                                <span className="text-[10px] font-mono text-primary/50">price_energy_mid</span>
+                                                <span className="text-[11px] font-mono text-primary/50">price_energy_mid</span>
                                             </div>
                                             <div className="relative">
                                                 <input
@@ -423,13 +414,13 @@ export default function TarifasAdminPage() {
                                                     onChange={e => setSelectedTariff({ ...selectedTariff!, e2_kwh: e.target.value.replace(',', '.') as any })}
                                                     className="w-full bg-surface-2 border-transparent rounded-xl px-5 py-4 text-sm font-mono font-bold focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                                                 />
-                                                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 uppercase">KWH</span>
+                                                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 uppercase">KWH</span>
                                             </div>
                                         </div>
                                         <div className="space-y-2">
                                             <div className="flex justify-between">
                                                 <label className="text-xs font-bold text-text-secondary">Energía Valle (E3)</label>
-                                                <span className="text-[10px] font-mono text-primary/50">price_energy_offpeak</span>
+                                                <span className="text-[11px] font-mono text-primary/50">price_energy_offpeak</span>
                                             </div>
                                             <div className="relative">
                                                 <input
@@ -439,7 +430,7 @@ export default function TarifasAdminPage() {
                                                     onChange={e => setSelectedTariff({ ...selectedTariff!, e3_kwh: e.target.value.replace(',', '.') as any })}
                                                     className="w-full bg-surface-2 border-transparent rounded-xl px-5 py-4 text-sm font-mono font-bold focus:ring-2 focus:ring-primary/20 outline-none transition-all"
                                                 />
-                                                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400 uppercase">KWH</span>
+                                                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 uppercase">KWH</span>
                                             </div>
                                         </div>
                                     </div>
@@ -453,8 +444,8 @@ export default function TarifasAdminPage() {
                                 </div>
                                 <div className="space-y-1">
                                     <p className="text-xs font-bold text-text-primary uppercase">Aviso de Sincronización</p>
-                                    <p className="text-[11px] text-slate-500 leading-relaxed font-medium">
-                                        Las modificaciones manuales en campos mapeados por <span className="text-primary">price_*</span> se bloquearán hasta la próxima conciliación de CSV para mantener la integridad del motor de cálculo.
+                                    <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                                        Este cambio se guarda en la base de datos, pero el comparador público lee sus precios de un archivo estático aparte. No se reflejará en la web hasta que ese archivo se actualice y se vuelva a desplegar el sitio.
                                     </p>
                                 </div>
                             </div>
@@ -487,7 +478,7 @@ export default function TarifasAdminPage() {
                                                 placeholder="Ej: Bajada de precios en el tramo valle..."
                                                 className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all min-h-[100px]"
                                             ></textarea>
-                                            <p className="text-[10px] text-slate-400 italic">Este mensaje aparecerá en la campana de notificaciones de todos los usuarios registrados.</p>
+                                            <p className="text-[11px] text-slate-400 italic">Este mensaje aparecerá en la campana de notificaciones de todos los usuarios registrados.</p>
                                         </div>
                                     </div>
                                 )}
