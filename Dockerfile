@@ -1,5 +1,8 @@
 # Build Stage
-FROM node:20-alpine AS builder
+# better-sqlite3@13 requires Node >=22 (npm only warns, doesn't block install,
+# but the compiled native addon segfaults the Next.js build worker under
+# Node 20 — SIGSEGV during "Collecting page data").
+FROM node:22-alpine AS builder
 WORKDIR /app
 
 # Declare Build Arguments (EasyPanel passes these as --build-arg)
@@ -45,7 +48,7 @@ ARG CACHEBUST=1
 RUN npm run build
 
 # Production Stage
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
