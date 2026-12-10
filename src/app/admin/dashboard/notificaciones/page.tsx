@@ -195,7 +195,43 @@ export default function NotificationsManagementPage() {
                         </div>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto">
+                    <>
+                    {/* Mobile card list (<md): the data table below is unusable at phone widths */}
+                    <div className="md:hidden divide-y divide-slate-50 dark:divide-slate-800">
+                        {filteredNotifications.map((notif) => (
+                            <div key={notif.id} className="p-4 flex items-start gap-3">
+                                <div className="w-10 h-10 rounded-xl bg-surface border border-border flex items-center justify-center shadow-sm shrink-0">
+                                    {getIcon(notif.type)}
+                                </div>
+                                <div className="flex-1 min-w-0 space-y-1">
+                                    <p className="text-sm font-black dark:text-white truncate">{notif.title}</p>
+                                    <p className="text-xs text-text-secondary line-clamp-2 font-medium whitespace-pre-line">{notif.message}</p>
+                                    <div className="flex items-center gap-2 flex-wrap pt-1">
+                                        <span className="text-[11px] font-black px-1.5 py-0.5 bg-surface-2 text-slate-600 dark:text-slate-400 rounded uppercase">{notif.type.replace('_', ' ')}</span>
+                                        <span className={`text-[11px] font-black px-2 py-0.5 rounded-lg border ${
+                                            notif.isGlobal
+                                            ? "bg-primary/5 text-primary border-primary/20"
+                                            : "bg-slate-100 text-slate-600 dark:text-slate-400 border-slate-200"
+                                        }`}>
+                                            {notif.isGlobal ? "🌐 GLOBAL" : "👤 PERSONAL"}
+                                        </span>
+                                        <span className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
+                                            {notif.createdAt?.seconds ? `${formatDate(new Date(notif.createdAt.seconds * 1000))} · ${formatTime(new Date(notif.createdAt.seconds * 1000))}` : "Pendiente"}
+                                        </span>
+                                    </div>
+                                </div>
+                                <button
+                                    onClick={() => notif.id && handleDelete(notif.id)}
+                                    className="p-2 rounded-lg flex items-center justify-center text-slate-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all shrink-0"
+                                    title="Eliminar Notificación"
+                                >
+                                    <Trash2 size={18} />
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="hidden md:block overflow-x-auto">
                         <table className="w-full text-left">
                             <thead className="text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest border-b border-border">
                                 <tr>
@@ -258,9 +294,10 @@ export default function NotificationsManagementPage() {
                             </tbody>
                         </table>
                     </div>
+                    </>
                 )}
             </div>
-            
+
             <p className="text-center text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest pt-4">
                 Tip: Las notificaciones eliminadas desaparecen instantáneamente de las campanas de los usuarios.
             </p>

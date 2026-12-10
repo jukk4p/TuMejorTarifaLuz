@@ -221,19 +221,50 @@ export default function DashboardPage() {
             <div className="grid lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
                     <div className="premium-card overflow-hidden !border-none !shadow-md">
-                        <div className="px-8 py-6 border-b border-border flex justify-between items-center bg-surface">
+                        <div className="px-4 md:px-8 py-6 border-b border-border flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-surface">
                             <div>
                                 <h3 className="font-extrabold text-lg dark:text-white">Últimas Tarifas Añadidas</h3>
                                 <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest mt-1">Sincronización en tiempo real con la nube</p>
                             </div>
-                            <button 
+                            <button
                                 onClick={() => router.push("/admin/dashboard/tarifas")}
-                                className="text-xs font-bold text-primary hover:underline hover:translate-x-1 transition-transform cursor-pointer"
+                                className="text-xs font-bold text-primary hover:underline hover:translate-x-1 transition-transform cursor-pointer self-start sm:self-auto"
                             >
                                 Ver base completa →
                             </button>
                         </div>
-                        <div className="overflow-x-auto bg-surface">
+
+                        {/* Mobile card list (<md): the data table below is unusable at phone widths */}
+                        <div className="md:hidden divide-y divide-slate-50 dark:divide-slate-800 bg-surface">
+                            {TARIFF_DATABASE.slice(0, 5).map((tariff, i) => (
+                                <div key={i} className="p-4 flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-lg bg-surface-2 flex items-center justify-center border border-border overflow-hidden p-1 shadow-sm shrink-0">
+                                        {getLogoPath(tariff.company, mounted && resolvedTheme === 'dark') ? (
+                                            <img
+                                                src={getLogoPath(tariff.company, mounted && resolvedTheme === 'dark')!}
+                                                alt={tariff.company}
+                                                className="w-full h-full object-contain"
+                                            />
+                                        ) : (
+                                            (tariff.company || "?").charAt(0)
+                                        )}
+                                    </div>
+                                    <div className="flex-1 min-w-0 space-y-0.5">
+                                        <p className="text-sm font-bold dark:text-white truncate">{tariff.company}</p>
+                                        <p className="text-xs text-text-secondary font-medium truncate">{tariff.name}</p>
+                                    </div>
+                                    <div className="text-right shrink-0 space-y-1">
+                                        <p className="font-mono text-xs font-bold text-text-primary">{(tariff.e1_kwh ?? 0).toFixed(4)}</p>
+                                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-black uppercase">
+                                            <div className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400"></div>
+                                            OK
+                                        </span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="hidden md:block overflow-x-auto bg-surface">
                             <table className="w-full text-left">
                                 <thead className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest border-b border-border">
                                     <tr>

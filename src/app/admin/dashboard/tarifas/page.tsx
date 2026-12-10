@@ -173,8 +173,51 @@ export default function TarifasAdminPage() {
             </div>
 
             <div className="premium-card overflow-hidden !border-none !shadow-lg">
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left min-w-[700px] md:min-w-full">
+                {/* Mobile card list (<md): the data table below is unusable at phone widths */}
+                <div className="md:hidden divide-y divide-slate-50 dark:divide-slate-800">
+                    {loadingTariffs && filteredTariffs.length === 0 && (
+                        <p className="px-4 py-10 text-center text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                            Cargando tarifas...
+                        </p>
+                    )}
+                    {filteredTariffs.map((tariff, i) => (
+                        <div key={i} className="p-4 flex items-start gap-3">
+                            <div className="w-16 h-9 flex items-center justify-center rounded-lg bg-surface-2 font-bold text-[11px] text-slate-400 border border-border overflow-hidden p-1 shadow-sm shrink-0">
+                                {tariff.logo_url ? (
+                                    <Image src={tariff.logo_url} alt={tariff.company} width={64} height={36} className="w-full h-full object-contain" />
+                                ) : getLogoPath(tariff.company, mounted && resolvedTheme === 'dark') ? (
+                                    <Image src={getLogoPath(tariff.company, mounted && resolvedTheme === 'dark')!} alt={tariff.company} width={64} height={36} className="w-full h-full object-contain" />
+                                ) : (
+                                    (tariff.company || "?").charAt(0)
+                                )}
+                            </div>
+                            <div className="flex-1 min-w-0 space-y-1.5">
+                                <p className="text-sm font-bold text-text-secondary truncate">{tariff.company}</p>
+                                <p className="text-xs font-medium text-text-secondary truncate">{tariff.name}</p>
+                                <div className="flex items-center gap-2 flex-wrap">
+                                    <span className="px-2 py-0.5 rounded-md bg-primary/5 text-primary text-[10px] font-bold uppercase tracking-tighter border border-primary/10">
+                                        {tariff.type}
+                                    </span>
+                                    <span className="font-mono text-xs font-bold text-text-body">{(tariff.e1_kwh ?? 0).toFixed(4)} €</span>
+                                </div>
+                            </div>
+                            <div className="flex flex-col gap-1 shrink-0">
+                                <button
+                                    onClick={() => openEditor(tariff)}
+                                    className="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-all text-slate-400"
+                                >
+                                    <Edit2 className="w-4 h-4" />
+                                </button>
+                                <button onClick={() => handleDelete(tariff.id)} className="p-2 hover:bg-red-500/10 hover:text-red-500 rounded-lg transition-all text-slate-400">
+                                    <Trash2 className="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full text-left">
                         <thead className="bg-[#fcfdfe] dark:bg-slate-900/50 text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest border-b border-border">
                             <tr>
                                 <th className="px-4 md:px-8 py-5 whitespace-nowrap">Distribuidora / Compañía</th>
@@ -373,7 +416,7 @@ export default function TarifasAdminPage() {
                                     <Zap className="w-5 h-5 fill-current" />
                                     <h4 className="text-[11px] font-black uppercase tracking-widest">Potencia / Power Capacity</h4>
                                 </div>
-                                <div className="grid grid-cols-2 gap-6">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                     <div className="space-y-2">
                                         <div className="flex justify-between">
                                             <label className="text-xs font-bold text-text-secondary">Potencia Punta (P1)</label>
@@ -432,7 +475,7 @@ export default function TarifasAdminPage() {
                                             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-bold text-slate-400 uppercase">KWH</span>
                                         </div>
                                     </div>
-                                    <div className="grid grid-cols-2 gap-6">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <div className="flex justify-between">
                                                 <label className="text-xs font-bold text-text-secondary">Energía Llano (E2)</label>

@@ -50,7 +50,7 @@ export default function LogsPage() {
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest">Actividad real de creación, edición y borrado de tarifas</p>
             </div>
 
-            <div className="premium-card p-8">
+            <div className="premium-card p-4 sm:p-8">
                 {loading ? (
                     <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 text-center py-10">Cargando...</p>
                 ) : logs.length === 0 ? (
