@@ -1854,22 +1854,12 @@ export default function ComparadorMain() {
                                                         </div>
                                                     </div>
 
-                                                    {/* ── TOTAL ── */}
-                                                    <div className="p-5 bg-gradient-to-br from-success/5 to-primary/5 rounded-3xl border border-accent/20 relative overflow-hidden">
-                                                        <div className="absolute top-0 right-0 w-24 h-24 bg-accent-bg blur-3xl rounded-full -mr-12 -mt-12"></div>
-                                                        <div className="flex items-center justify-between relative z-10">
-                                                            <div>
-                                                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">Impacto Global</p>
-                                                                <h4 className="text-xl font-black text-text-primary uppercase tracking-tighter">Ahorro {isAnnual ? 'Anual' : 'Mensual'}</h4>
-                                                            </div>
-                                                            <div className="text-right">
-                                                                <div className="text-3xl font-black text-accent tracking-tighter">
-                                                                    {Math.abs(totalSaving).toFixed(2)}€
-                                                                </div>
-                                                                <div className="text-[9px] font-black bg-accent-bg text-accent px-2 py-0.5 rounded-full inline-block mt-1">
-                                                                    {totalSaving >= 0 ? '-' : '+'}{Math.round((Math.abs(totalSaving) / (totalActual || 1)) * 100)}% {isAnnual ? 'año' : 'factura'}
-                                                                </div>
-                                                            </div>
+                                                    {/* ── TOTAL (resumen del desglose; el ahorro destacado vive en el panel derecho) ── */}
+                                                    <div className="flex items-center justify-between px-1">
+                                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total {isAnnual ? 'anual' : 'mensual'}</p>
+                                                        <div className="flex items-baseline gap-2">
+                                                            <span className="text-sm font-bold text-text-muted line-through">{totalActual.toFixed(2)}€</span>
+                                                            <span className="text-lg font-black text-text-primary">{totalOptimized.toFixed(2)}€</span>
                                                         </div>
                                                     </div>
                                                 </>
@@ -1881,69 +1871,57 @@ export default function ComparadorMain() {
 
                             {/* Panel Derecho: Comparativa y Análisis */}
                             <div className="col-span-1 lg:col-span-7 space-y-8">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    {/* Card Actual */}
-                                    <div className="premium-card p-6 border-l-4 border-slate-300 dark:border-slate-700 overflow-hidden relative group">
-                                        <div className="flex justify-between items-start mb-3">
-                                            <p className="text-[10px] font-black text-text-muted uppercase tracking-widest">Tu gasto actual</p>
-                                        </div>
-                                        <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                                            <CreditCard className="w-16 h-16" />
-                                        </div>
-                                        <div className="flex items-baseline gap-1">
-                                            <span className="text-3xl font-black text-text-primary">{(studyMode === 'monthly' ? (input.current_bill_total || 0) : (input.current_bill_total || 0) * 12).toFixed(2)}</span>
-                                            <span className="text-lg font-bold text-text-muted">€/{studyMode === 'monthly' ? 'mes' : 'año'}</span>
-                                        </div>
-                                        <div className="mt-4 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                            <div className="h-full bg-slate-300 dark:bg-slate-600 w-full opacity-50"></div>
-                                        </div>
-                                    </div>
+                                {/* Hero unificado: actual vs. nueva tarifa + ahorro, en un único bloque (antes repetido en 3 tarjetas distintas) */}
+                                {(() => {
+                                    const heroActual = studyMode === 'monthly' ? (input.current_bill_total || 0) : (input.current_bill_total || 0) * 12;
+                                    const heroNew = studyMode === 'monthly' ? selectedResult.total : selectedResult.total * 12;
+                                    const heroSaving = heroActual - heroNew;
+                                    const heroPct = Math.round((Math.abs(heroSaving) / (heroActual || 1)) * 100);
+                                    return (
+                                        <div className="premium-card p-8 sm:p-10 bg-gradient-to-br from-accent/5 to-primary/5 border-2 border-accent/20 relative overflow-hidden">
+                                            <div className="absolute top-0 right-0 w-48 h-48 bg-accent-bg blur-3xl rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+                                            <div className="relative z-10 space-y-8">
+                                                <div className="flex items-center justify-between gap-4">
+                                                    <div>
+                                                        <p className="text-[10px] font-black text-text-muted uppercase tracking-widest mb-1">Tu gasto actual</p>
+                                                        <div className="flex items-baseline gap-1">
+                                                            <span className="text-2xl sm:text-3xl font-black text-text-muted line-through decoration-2">{heroActual.toFixed(2)}</span>
+                                                            <span className="text-sm font-bold text-text-muted">€/{studyMode === 'monthly' ? 'mes' : 'año'}</span>
+                                                        </div>
+                                                    </div>
+                                                    <ArrowRight className="w-6 h-6 text-accent shrink-0" />
+                                                    <div className="text-right">
+                                                        <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">Con {selectedResult.tariff.company}</p>
+                                                        <div className="flex items-baseline gap-1 justify-end">
+                                                            <span className="text-2xl sm:text-3xl font-black text-primary">{heroNew.toFixed(2)}</span>
+                                                            <span className="text-sm font-bold text-primary/60">€/{studyMode === 'monthly' ? 'mes' : 'año'}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
 
-                                    {/* Card Nueva */}
-                                    <div className="premium-card p-6 border-l-4 border-primary overflow-hidden relative group bg-gradient-to-br from-primary/5 to-transparent">
-                                        <div className="flex justify-between items-start mb-3">
-                                            <p className="text-[10px] font-black text-primary uppercase tracking-widest">Nueva optimización</p>
-                                        </div>
-                                        <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                                            <span className="text-6xl">⚡</span>
-                                        </div>
-                                        <div className="flex items-baseline gap-1">
-                                            <span className="text-3xl font-black text-primary">{(studyMode === 'monthly' ? selectedResult.total : selectedResult.total * 12).toFixed(2)}</span>
-                                            <span className="text-lg font-bold text-primary/60">€/{studyMode === 'monthly' ? 'mes' : 'año'}</span>
-                                        </div>
-                                        <div className="mt-4 w-full h-1.5 bg-primary/10 rounded-full overflow-hidden">
-                                            <div
-                                                className="h-full bg-primary animate-pulse-slow shadow-[0_0_10px_rgba(26,188,156,0.5)]"
-                                                style={{ width: `${Math.min(100, (selectedResult.total / (input.current_bill_total || 1)) * 100)}%` }}
-                                            ></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Gran Banner de Ahorro */}
-                                <div className="premium-card p-0 overflow-hidden bg-accent/5 border-2 border-accent/20 hover:border-accent/40 transition-all relative">
-                                    <div className="flex flex-col sm:flex-row items-center">
-                                        <div className="bg-accent px-10 py-10 sm:py-12 flex flex-col items-center justify-center text-accent-text shrink-0 w-full sm:w-auto">
-                                            <Trophy className="w-12 h-12 mb-3" />
-                                            <span className="text-[10px] font-black uppercase tracking-widest opacity-80">Logro</span>
-                                        </div>
-                                        <div className="p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between w-full gap-6">
-                                            <div>
-                                                <h4 className="text-sm font-black text-accent uppercase tracking-widest mb-1">Ahorro total calculado</h4>
-                                                <p className="text-text-secondary text-xs font-bold leading-relaxed px-1">Se han aplicado todos los impuestos y cánones vigentes.</p>
-                                            </div>
-                                            <div className="text-center sm:text-right">
-                                                <div className={`text-5xl font-black tracking-tighter ${((input.current_bill_total || 0) - selectedResult.total) >= 0 ? "text-accent" : "text-warning"}`}>
-                                                    {Math.abs(studyMode === 'monthly' 
-                                                        ? (input.current_bill_total || 0) - selectedResult.total 
-                                                        : ((input.current_bill_total || 0) - selectedResult.total) * 12
-                                                    ).toFixed(2)}
-                                                    <span className="text-2xl ml-1 italic">€</span>
+                                                <div className="border-t border-accent/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+                                                    <div className="flex items-center gap-4">
+                                                        <div className="w-12 h-12 rounded-2xl bg-accent flex items-center justify-center text-accent-text shrink-0">
+                                                            <Trophy className="w-6 h-6" />
+                                                        </div>
+                                                        <div>
+                                                            <h4 className="text-xs font-black text-accent uppercase tracking-widest mb-1">Ahorro total calculado</h4>
+                                                            <p className="text-text-secondary text-[11px] font-bold leading-relaxed">Con todos los impuestos y cánones aplicados.</p>
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-center sm:text-right shrink-0">
+                                                        <div className={`text-4xl font-black tracking-tighter ${heroSaving >= 0 ? "text-accent" : "text-warning"}`}>
+                                                            {Math.abs(heroSaving).toFixed(2)}<span className="text-xl ml-1 italic">€</span>
+                                                        </div>
+                                                        <div className="text-[9px] font-black bg-accent-bg text-accent px-2 py-0.5 rounded-full inline-block mt-1">
+                                                            {heroSaving >= 0 ? '-' : '+'}{heroPct}% {studyMode === 'monthly' ? 'factura' : 'año'}
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
+                                    );
+                                })()}
 
                                 {/* Análisis Experto Refinado */}
                                 <div className="premium-card p-8 bg-surface border border-border shadow-xl relative overflow-hidden">
@@ -1959,6 +1937,26 @@ export default function ComparadorMain() {
                                             </p>
                                         </div>
                                     </div>
+                                </div>
+
+                                {/* CTA: siguiente paso accionable, para que el estudio no sea un callejón sin salida */}
+                                <div className="flex flex-col sm:flex-row gap-4">
+                                    <button
+                                        onClick={() => window.open(selectedResult.tariff.url, '_blank')}
+                                        className="flex-1 h-16 bg-primary hover:bg-primary-hover text-white font-black text-xs uppercase tracking-widest rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center gap-2 group transition-all active:scale-95"
+                                    >
+                                        Contratar esta tarifa
+                                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                    </button>
+                                    <button
+                                        onClick={() => {
+                                            const text = encodeURIComponent(`¡Mira cuánto puedo ahorrar con ${selectedResult.tariff.company}! ${window.location.href}`);
+                                            window.open(`https://wa.me/?text=${text}`, '_blank');
+                                        }}
+                                        className="h-16 px-6 bg-surface border border-border rounded-2xl flex items-center justify-center gap-2 text-text-secondary hover:text-primary hover:border-primary/40 transition-all font-black text-[10px] uppercase tracking-widest active:scale-95"
+                                    >
+                                        <Share2Icon className="w-4 h-4" /> Compartir
+                                    </button>
                                 </div>
                             </div>
                         </div>
