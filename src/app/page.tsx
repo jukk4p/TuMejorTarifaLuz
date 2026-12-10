@@ -208,12 +208,12 @@ export default async function Home() {
 
         {/* FAQ Section */}
         <section id="faq" className="py-16 md:py-20 scroll-mt-32 transition-colors duration-300" style={{ background: 'var(--color-section-muted)' }}>
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn className="text-center mb-12">
               <h2 className="font-heading text-3xl font-semibold text-text-primary mb-4">Preguntas Frecuentes</h2>
               <p className="text-lg text-text-secondary">Todo lo que necesitas saber sobre nuestro motor de comparación.</p>
             </FadeIn>
-            <FadeInStagger className="space-y-4">
+            <FadeInStagger className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
               {HOME_FAQS.map((faq, i) => (
                 <FadeIn key={i} direction="none">
                   <details
