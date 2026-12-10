@@ -88,19 +88,19 @@ export default function HerramientasPage() {
                 <div className="lg:col-span-2 space-y-6">
                     {/* Manual Social Media Megaphone */}
                     <div className="premium-card p-8 space-y-6 border-2 border-primary/20 shadow-xl shadow-primary/5 bg-surface/50 backdrop-blur-sm">
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-4">
-                                <div className="p-3 bg-primary rounded-2xl text-white shadow-lg shadow-primary/20">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                            <div className="flex items-center gap-4 min-w-0">
+                                <div className="p-3 bg-primary rounded-2xl text-white shadow-lg shadow-primary/20 shrink-0">
                                     <Megaphone className="w-6 h-6" />
                                 </div>
-                                <div className="space-y-1">
+                                <div className="space-y-1 min-w-0">
                                     <h3 className="font-black text-lg dark:text-white uppercase leading-none">Megáfono de Redes Sociales</h3>
                                     <p className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest">Envío directo a Make.com (Facebook / X)</p>
                                 </div>
                             </div>
                             {/* Character counter including the appended link (+42 chars) */}
-                            <div className="text-right">
-                                <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-lg border ${
+                            <div className="text-right shrink-0">
+                                <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-lg border whitespace-nowrap ${
                                     (customSocialMessage.length + 42) > 280
                                         ? 'bg-red-500/10 text-red-500 border-red-500/20 animate-pulse'
                                         : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-transparent'
