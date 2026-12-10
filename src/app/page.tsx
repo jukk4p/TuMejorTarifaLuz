@@ -463,11 +463,15 @@ export default async function Home() {
                   <PremiumTiltCard className="h-full">
                     <Link href={`/blog/${post.slug}`} className="group premium-card premium-3d-card p-8 flex flex-col h-full hover:shadow-2xl transition-all duration-500 border border-border">
                       <p className="font-body text-xs font-normal text-text-muted uppercase tracking-widest mb-6">{post.date}</p>
-                      <h3 className="font-heading text-lg font-semibold text-text-primary mb-4 group-hover:text-primary transition-colors leading-tight h-[3.5rem] overflow-hidden line-clamp-2">{post.title}</h3>
+                      <div className="h-[3.5rem] mb-4 flex items-start">
+                        <h3 className="font-heading text-lg font-semibold text-text-primary group-hover:text-primary transition-colors leading-tight overflow-hidden line-clamp-2">{post.title}</h3>
+                      </div>
                       <div className="aspect-video mb-6 rounded-xl overflow-hidden bg-surface-2">
                         <Image src={post.image} alt={post.title} width={400} height={225} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                       </div>
-                      <p className="text-sm text-text-secondary leading-relaxed mb-8 flex-grow h-[4.25rem] overflow-hidden line-clamp-3">{post.excerpt}</p>
+                      <div className="h-[4.25rem] mb-8 flex-grow flex items-start">
+                        <p className="text-sm text-text-secondary leading-relaxed overflow-hidden line-clamp-3">{post.excerpt}</p>
+                      </div>
                       <div className="pt-6 border-t border-border flex items-center justify-between mt-auto">
                         <span className="text-xs font-bold text-primary tracking-widest">Leer artículo completo<span className="sr-only"> sobre {post.title}</span></span>
                         <ArrowRight className="text-primary group-hover:translate-x-2 transition-transform" size={24} aria-hidden="true" />
