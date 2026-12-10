@@ -292,22 +292,22 @@ export default async function Home() {
                     <span className="text-primary italic">solo mirar un número?</span>
                   </h2>
                   <p className="text-lg text-text-secondary leading-relaxed font-medium">
-                    <span className="text-text-primary font-bold">Sin cuenta solo ves el resultado una vez.</span> Con tu cuenta gratuita guardas tu análisis, recibes alertas automáticas y comparas tu ahorro en el tiempo para no volver a pagar de más nunca.
+                    <span className="text-text-primary font-bold">El comparador y tus tarifas favoritas son gratis para cualquiera, sin registro.</span> Con tu cuenta gratuita guardas el histórico de tus facturas y recibes alertas automáticas si tu tarifa sube o aparece una opción mejor.
                   </p>
                 </div>
 
                  <FadeInStagger className="grid sm:grid-cols-2 gap-4">
                   {[
-                    { icon: "analytics", title: "Desglose detallado", desc: "Ve el desglose de potencia y energía de tu factura para entender exactamente en qué se te va el dinero cada mes." },
-                    { icon: "filesearch", title: "Revisión de condiciones", desc: "Revisamos las condiciones de cada tarifa y te avisamos si detectamos permanencia u otros cargos que conviene conocer antes de contratar." },
-                    { icon: "heart", title: "Tarifas favoritas", desc: "Guarda las tarifas que te interesan y te avisamos si baja su precio o aparece una opción mejor para tu perfil." },
-                    { icon: "bell", title: "Aviso de subidas", desc: "Si tu tarifa actual deja de ser competitiva o detectamos una subida, te lo notificamos para que puedas cambiar a tiempo." }
+                    { icon: "history", title: "Historial de facturas", desc: "Guarda cada factura que analices y consulta tu evolución de consumo y ahorro siempre que quieras." },
+                    { icon: "bell", title: "Aviso de subidas", desc: "Si tu tarifa actual deja de ser competitiva o detectamos una subida, te lo notificamos para que puedas cambiar a tiempo." },
+                    { icon: "heart", title: "Tarifas favoritas", desc: "Guarda las tarifas que te interesan y compáralas cuando quieras. Funciona incluso sin crear una cuenta." },
+                    { icon: "filesearch", title: "Revisión de condiciones", desc: "Revisamos las condiciones de cada tarifa y te avisamos si detectamos permanencia u otros cargos que conviene conocer antes de contratar." }
                   ].map((benefit, i) => (
                     <FadeIn key={i} direction="none" className="flex">
                       <PremiumTiltCard className="w-full flex">
                         <div className="flex gap-4 group p-4 rounded-3xl hover:bg-surface transition-colors w-full h-full">
                           <div className="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/20 group-hover:bg-primary group-hover:text-surface transition-all duration-300">
-                            {benefit.icon === 'analytics' && <BarChart3 size={24} />}
+                            {benefit.icon === 'history' && <HistoryIcon size={24} />}
                             {benefit.icon === 'filesearch' && <FileSearch size={24} />}
                             {benefit.icon === 'heart' && <Heart size={24} />}
                             {benefit.icon === 'bell' && <Bell size={24} />}
