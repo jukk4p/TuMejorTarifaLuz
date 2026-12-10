@@ -512,6 +512,26 @@ export default function TarifasAdminPage() {
                                 </div>
                             </section>
 
+                            {/* Section: NOTA PROMOCIONAL */}
+                            <section className="space-y-6">
+                                <div className="flex items-center gap-3 text-primary">
+                                    <Info className="w-5 h-5" />
+                                    <h4 className="text-[11px] font-black uppercase tracking-widest">Nota Promocional (Opcional)</h4>
+                                </div>
+                                <div className="space-y-2">
+                                    <div className="flex justify-between">
+                                        <label className="text-xs font-bold text-text-secondary">Aviso de precio promocional / condiciones temporales</label>
+                                        <span className="text-[11px] font-mono text-primary/50">promoNote</span>
+                                    </div>
+                                    <textarea
+                                        value={selectedTariff?.promoNote || ""}
+                                        onChange={e => setSelectedTariff({ ...selectedTariff!, promoNote: e.target.value })}
+                                        placeholder="Ej: Precio promocional (-20%) actual: 0,129 €/kWh. Precio base sin descuento: 0,162 €/kWh."
+                                        className="w-full bg-surface-2 border-transparent rounded-xl px-5 py-4 text-sm font-medium focus:ring-2 focus:ring-primary/20 outline-none transition-all min-h-[90px]"
+                                    ></textarea>
+                                </div>
+                            </section>
+
                             {/* Warning Box */}
                             <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 flex items-start gap-4">
                                 <div className="text-primary mt-1">

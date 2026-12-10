@@ -1,7 +1,16 @@
 import { NextResponse } from "next/server";
 import { getAllTariffs, upsertTariffInDb, addLog } from "@/lib/db";
 import { requireAdmin } from "@/lib/adminAuth";
+import { CONSTANTS } from "@/lib/tariffs";
 import type { Tariff } from "@/lib/tariffs";
+
+// El precio "con impuestos" se deriva siempre del precio base aquí, nunca se
+// confía en lo que mande el cliente: el editor del panel no tiene campos para
+// tocarlo, así que si se guardara tal cual vino (el valor viejo, sin cambios)
+// calculateTariffCost() lo seguiría prefiriendo sobre el precio base nuevo
+// (ver getEffectivePrice en tariffs.ts) y la edición de precio quedaría
+// anulada en silencio en el comparador real.
+const withTaxes = (base: number) => Math.round(base * (1 + CONSTANTS.IEE) * (1 + CONSTANTS.IVA) * 1e6) / 1e6;
 
 export async function GET() {
     const tariffs = getAllTariffs();
@@ -22,13 +31,25 @@ export async function POST(request: Request) {
         }
     }
 
+    const p1_kw_day = Number(body.p1_kw_day || 0);
+    const p2_kw_day = Number(body.p2_kw_day || 0);
+    const e1_kwh = Number(body.e1_kwh || 0);
+    const e2_kwh = Number(body.e2_kwh || 0);
+    const e3_kwh = Number(body.e3_kwh || 0);
+
     const tariff: Tariff = {
         ...body,
-        p1_kw_day: Number(body.p1_kw_day || 0),
-        p2_kw_day: Number(body.p2_kw_day || 0),
-        e1_kwh: Number(body.e1_kwh || 0),
-        e2_kwh: Number(body.e2_kwh || 0),
-        e3_kwh: Number(body.e3_kwh || 0),
+        p1_kw_day,
+        p2_kw_day,
+        e1_kwh,
+        e2_kwh,
+        e3_kwh,
+        p1_kw_day_with_taxes: withTaxes(p1_kw_day),
+        p2_kw_day_with_taxes: withTaxes(p2_kw_day),
+        e1_kwh_with_taxes: withTaxes(e1_kwh),
+        e2_kwh_with_taxes: withTaxes(e2_kwh),
+        e3_kwh_with_taxes: withTaxes(e3_kwh),
+        updatedAt: new Date().toISOString().split("T")[0],
         permanence: Boolean(body.permanence),
     };
 
