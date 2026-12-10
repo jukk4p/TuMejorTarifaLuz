@@ -108,27 +108,31 @@ export default function ComparadorMain() {
     }, [tariffs]);
     const [step, setStep] = useState<Step>("input");
     const [inputMethod, setInputMethod] = useState<"upload" | "manual" | null>(null);
+    // Perfil de hogar medio en España (~300 kWh/mes, 4,6 kW contratados), igual que
+    // AVERAGE_HOUSEHOLD_INPUT en faqContent.ts. El total de referencia (90€) se
+    // aproxima a la PVPC para este perfil, para que el formulario sin rellenar
+    // muestre un mix realista de tarifas más baratas y más caras, no "cualquiera gana".
     const [input, setInput] = useState<CalculationInput>({
-        power_p1: 3.5,
-        power_p2: 3.5,
-        energy_p1: 50,
-        energy_p2: 50,
-        energy_p3: 100,
+        power_p1: 4.6,
+        power_p2: 4.6,
+        energy_p1: 90,
+        energy_p2: 120,
+        energy_p3: 90,
         days: 30,
-        current_bill_total: 70,
+        current_bill_total: 90,
         current_price_p1: 0,
         current_price_p2: 0,
         current_price_p3: 0
     });
 
     const [displayValues, setDisplayValues] = useState({
-        power_p1: "3,5",
-        power_p2: "3,5",
-        energy_p1: "50",
-        energy_p2: "50",
-        energy_p3: "100",
+        power_p1: "4,6",
+        power_p2: "4,6",
+        energy_p1: "90",
+        energy_p2: "120",
+        energy_p3: "90",
         days: "30",
-        current_bill_total: "70",
+        current_bill_total: "90",
         current_price_p1: "0",
         current_price_p2: "0",
         current_price_p3: "0"
