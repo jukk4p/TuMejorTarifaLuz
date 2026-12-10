@@ -8,7 +8,7 @@ import { useTheme } from "next-themes";
 import AdminGuard, { useAdminUser } from "@/components/admin/AdminGuard";
 import { auth } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
-import { Zap, LayoutDashboard, Building2, Code, User, LogOut, Menu, Bell, ChevronDown, Sun, Moon, ExternalLink, Settings } from "lucide-react";
+import { Zap, LayoutDashboard, Building2, Code, User, LogOut, Menu, Bell, ChevronDown, Sun, Moon, ExternalLink, Settings, Wrench } from "lucide-react";
 
 export default function DashboardLayout({
     children,
@@ -77,7 +77,9 @@ function DashboardShell({
     const menuItems = [
         { name: "Dashboard", icon: LayoutDashboard, href: "/admin/dashboard" },
         { name: "Gestión Tarifas", icon: Zap, href: "/admin/dashboard/tarifas" },
-        { name: "Proveedores", icon: Building2, href: "/admin/dashboard/proveedores" },
+        { name: "Comercializadoras", icon: Building2, href: "/admin/dashboard/comercializadoras" },
+        { name: "Herramientas", icon: Wrench, href: "/admin/dashboard/herramientas" },
+        { name: "Notificaciones", icon: Bell, href: "/admin/dashboard/notificaciones" },
         { name: "Logs Sistema", icon: Code, href: "/admin/dashboard/logs" },
     ];
 

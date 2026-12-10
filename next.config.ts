@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   output: 'standalone',
+  serverExternalPackages: ['better-sqlite3'],
   // Next.js 16 streamea el metadata de rutas dinámicas (precio-luz-hoy usa
   // `dynamic = 'force-dynamic'`) salvo para una lista de bots que reciben el
   // <head> bloqueante de siempre. Esa lista por defecto matchea sufijos

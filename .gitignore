@@ -50,6 +50,9 @@ next-env.d.ts
 *.sql
 *.sqlite
 
+# local SQLite tariffs database (dev only; production path is a Coolify volume)
+/data/
+
 # IDEs
 .vscode/
 .idea/

@@ -54,8 +54,12 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
-# Pre-create cache and data directories and grant permissions to nextjs user
-RUN mkdir -p .next/cache && chown -R nextjs:nodejs /app
+# Pre-create cache and data directories and grant permissions to nextjs user.
+# /app/data is where the SQLite tariffs DB lives; mount a persistent volume
+# there in Coolify so it survives redeploys (mounting onto this pre-created,
+# correctly-owned empty dir makes Docker seed a fresh volume with the right
+# permissions instead of defaulting to root).
+RUN mkdir -p .next/cache data && chown -R nextjs:nodejs /app
 
 USER nextjs
 
@@ -63,5 +67,6 @@ EXPOSE 3000
 
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
+ENV DATABASE_PATH=/app/data/tariffs.db
 
 CMD ["node", "server.js"]

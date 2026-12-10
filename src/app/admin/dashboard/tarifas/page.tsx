@@ -4,17 +4,17 @@ import Image from "next/image";
 
 import { useEffect, useState } from "react";
 import { Tariff, getLogoPath } from "@/lib/tariffs";
-import { useTariffs } from "@/hooks/useTariffs";
 import { useTheme } from "next-themes";
-import { useRouter } from "next/navigation";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, updateDoc, deleteDoc, doc } from "firebase/firestore";
+import { useRouter, useSearchParams } from "next/navigation";
+import { auth } from "@/lib/firebase";
 import { Search, Plus, Edit2, Trash2, SearchX, X, Tag, Zap, CreditCard, Info, Megaphone } from "lucide-react";
 import { notifyTariffUpdate } from "@/lib/notifications";
+import { useToast } from "@/components/providers/ToastProvider";
 
 export default function TarifasAdminPage() {
     const router = useRouter();
-    const [searchTerm, setSearchTerm] = useState("");
+    const searchParams = useSearchParams();
+    const [searchTerm, setSearchTerm] = useState(() => searchParams.get("company") || "");
     const [selectedTariff, setSelectedTariff] = useState<Tariff | null>(null);
     const [selectedIndex, setSelectedIndex] = useState<string | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,12 +23,32 @@ export default function TarifasAdminPage() {
     const [notifMessage, setNotifMessage] = useState("");
     const { resolvedTheme } = useTheme();
     const [mounted, setMounted] = useState(false);
+    const { showToast } = useToast();
+    const [TARIFF_DATABASE, setTariffDatabase] = useState<Tariff[]>([]);
+    const [loadingTariffs, setLoadingTariffs] = useState(true);
 
     useEffect(() => {
         setMounted(true);
     }, []);
 
-    const { tariffs: TARIFF_DATABASE } = useTariffs();
+    const fetchTariffs = async () => {
+        setLoadingTariffs(true);
+        try {
+            const res = await fetch("/api/tariffs");
+            const data = await res.json();
+            setTariffDatabase(data.tariffs || []);
+        } catch (error) {
+            console.error("Error al cargar tarifas:", error);
+            showToast("No se pudieron cargar las tarifas", "error");
+        } finally {
+            setLoadingTariffs(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchTariffs();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const filteredTariffs = TARIFF_DATABASE.filter(t =>
         (t.company?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
@@ -59,48 +79,39 @@ export default function TarifasAdminPage() {
         if (!selectedTariff) return;
         setIsSubmitting(true);
         try {
-            // Clean up the object to remove things like id if it's there as a field
-            const { id, ...payload } = selectedTariff as any;
+            const idToken = await auth.currentUser?.getIdToken();
+            if (!idToken) throw new Error("Sesión no válida, vuelve a iniciar sesión.");
 
-            if (selectedIndex) {
-                // Update
-                const docRef = doc(db, "tariffs", selectedIndex);
-                // Ensure numeric fields are actually numbers before saving
-                const cleanPayload = {
-                    ...payload,
-                    p1_kw_day: Number(payload.p1_kw_day || 0),
-                    p2_kw_day: Number(payload.p2_kw_day || 0),
-                    e1_kwh: Number(payload.e1_kwh || 0),
-                    e2_kwh: Number(payload.e2_kwh || 0),
-                    e3_kwh: Number(payload.e3_kwh || 0),
-                };
-                await updateDoc(docRef, cleanPayload);
-            } else {
-                // Add
-                const cleanPayload = {
-                    ...payload,
-                    p1_kw_day: Number(payload.p1_kw_day || 0),
-                    p2_kw_day: Number(payload.p2_kw_day || 0),
-                    e1_kwh: Number(payload.e1_kwh || 0),
-                    e2_kwh: Number(payload.e2_kwh || 0),
-                    e3_kwh: Number(payload.e3_kwh || 0),
-                };
-                await addDoc(collection(db, "tariffs"), cleanPayload);
+            const payload = selectedIndex ? { ...selectedTariff, id: selectedIndex } : selectedTariff;
+
+            const res = await fetch("/api/tariffs", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${idToken}`,
+                },
+                body: JSON.stringify(payload),
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.error || "Error al guardar la tarifa");
             }
 
             if (shouldNotify) {
                 await notifyTariffUpdate(
-                    selectedTariff.name, 
-                    selectedTariff.company, 
+                    selectedTariff.name,
+                    selectedTariff.company,
                     notifMessage || "Se han actualizado los precios y condiciones."
                 );
             }
 
+            await fetchTariffs();
             setIsModalOpen(false);
-            // No need for window.location.reload() because useTariffs is real-time!
+            showToast("Tarifa guardada correctamente", "success");
         } catch (error) {
-            console.error("Error saving to Firebase:", error);
-            alert("Error al guardar: " + (error as any).message);
+            console.error("Error saving tariff:", error);
+            showToast("Error al guardar: " + (error as Error).message, "error");
         } finally {
             setIsSubmitting(false);
         }
@@ -110,10 +121,24 @@ export default function TarifasAdminPage() {
         if (!id) return;
         if (!confirm("¿Estás seguro de que deseas eliminar esta tarifa de la base de datos?")) return;
         try {
-            await deleteDoc(doc(db, "tariffs", id));
+            const idToken = await auth.currentUser?.getIdToken();
+            if (!idToken) throw new Error("Sesión no válida, vuelve a iniciar sesión.");
+
+            const res = await fetch(`/api/tariffs/${encodeURIComponent(id)}`, {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${idToken}` },
+            });
+
+            if (!res.ok) {
+                const data = await res.json().catch(() => ({}));
+                throw new Error(data.error || "Error al eliminar la tarifa");
+            }
+
+            await fetchTariffs();
+            showToast("Tarifa eliminada", "success");
         } catch (error) {
-            console.error("Error deleting from Firebase:", error);
-            alert("Error al eliminar: " + (error as any).message);
+            console.error("Error deleting tariff:", error);
+            showToast("Error al eliminar: " + (error as Error).message, "error");
         }
     };
 
@@ -160,6 +185,13 @@ export default function TarifasAdminPage() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50 dark:divide-slate-800">
+                            {loadingTariffs && filteredTariffs.length === 0 && (
+                                <tr>
+                                    <td colSpan={5} className="px-8 py-10 text-center text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                                        Cargando tarifas...
+                                    </td>
+                                </tr>
+                            )}
                             {filteredTariffs.map((tariff, i) => (
                                 <tr key={i} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/20 transition-all group">
                                     <td className="px-4 md:px-8 py-6 whitespace-nowrap">
@@ -203,7 +235,7 @@ export default function TarifasAdminPage() {
                         </tbody>
                     </table>
                 </div>
-                {filteredTariffs.length === 0 && (
+                {!loadingTariffs && filteredTariffs.length === 0 && (
                     <div className="p-20 text-center space-y-4 bg-surface">
                         <div className="w-16 h-16 flex items-center justify-center bg-surface-2 rounded-full mx-auto">
                             <SearchX className="w-10 h-10 text-slate-200" />
@@ -445,7 +477,7 @@ export default function TarifasAdminPage() {
                                 <div className="space-y-1">
                                     <p className="text-xs font-bold text-text-primary uppercase">Aviso de Sincronización</p>
                                     <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                                        Este cambio se guarda en la base de datos, pero el comparador público lee sus precios de un archivo estático aparte. No se reflejará en la web hasta que ese archivo se actualice y se vuelva a desplegar el sitio.
+                                        Este cambio se guarda en la base de datos y el comparador público lo mostrará en la próxima carga de página, sin necesidad de desplegar el sitio.
                                     </p>
                                 </div>
                             </div>
