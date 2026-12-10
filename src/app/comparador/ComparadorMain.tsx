@@ -1885,18 +1885,18 @@ export default function ComparadorMain() {
                                         <div className="premium-card p-8 sm:p-10 bg-gradient-to-br from-accent/5 to-primary/5 border-2 border-accent/20 relative overflow-hidden">
                                             <div className="absolute top-0 right-0 w-48 h-48 bg-accent-bg blur-3xl rounded-full -mr-16 -mt-16 pointer-events-none"></div>
                                             <div className="relative z-10 space-y-8">
-                                                <div className="flex items-center justify-between gap-4">
-                                                    <div>
+                                                <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-4">
+                                                    <div className="text-center sm:text-left">
                                                         <p className="text-[10px] font-black text-text-muted uppercase tracking-widest mb-1">Tu gasto actual</p>
-                                                        <div className="flex items-baseline gap-1">
+                                                        <div className="flex items-baseline gap-1 justify-center sm:justify-start">
                                                             <span className="text-2xl sm:text-3xl font-black text-text-muted line-through decoration-2">{heroActual.toFixed(2)}</span>
                                                             <span className="text-sm font-bold text-text-muted">€/{studyMode === 'monthly' ? 'mes' : 'año'}</span>
                                                         </div>
                                                     </div>
-                                                    <ArrowRight className="w-6 h-6 text-accent shrink-0" />
-                                                    <div className="text-right">
+                                                    <ArrowRight className="w-6 h-6 text-accent shrink-0 rotate-90 sm:rotate-0" />
+                                                    <div className="text-center sm:text-right">
                                                         <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">Con {selectedResult.tariff.company}</p>
-                                                        <div className="flex items-baseline gap-1 justify-end">
+                                                        <div className="flex items-baseline gap-1 justify-center sm:justify-end">
                                                             <span className="text-2xl sm:text-3xl font-black text-primary">{heroNew.toFixed(2)}</span>
                                                             <span className="text-sm font-bold text-primary/60">€/{studyMode === 'monthly' ? 'mes' : 'año'}</span>
                                                         </div>
