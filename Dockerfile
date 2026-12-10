@@ -20,6 +20,12 @@ ENV NEXT_PUBLIC_FIREBASE_APP_ID=$NEXT_PUBLIC_FIREBASE_APP_ID
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# better-sqlite3 ships no prebuilt binary (no prebuild-install in its
+# package.json, just node-gyp + binding.gyp) so npm install always compiles
+# it from source here. node:20-alpine has no C/C++ toolchain by default,
+# so without these the compile step fails outright.
+RUN apk add --no-cache python3 make g++
+
 # Install dependencies based on the preferred package manager.
 # npm install (not npm ci): sharp's optional wasm32 fallback
 # (@img/sharp-wasm32 -> @emnapi/core, @emnapi/runtime) isn't fully
@@ -44,6 +50,10 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+
+# better-sqlite3's native addon is compiled with g++ in the builder stage and
+# dynamically links libstdc++ at runtime; node:20-alpine doesn't include it.
+RUN apk add --no-cache libstdc++
 
 # Create a non-privileged user
 RUN addgroup --system --gid 1001 nodejs
