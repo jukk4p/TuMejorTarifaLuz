@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { verifyIdToken } from "@/lib/adminAuth";
 
 const r2Client = new S3Client({
     region: "auto",
@@ -11,11 +12,21 @@ const r2Client = new S3Client({
 });
 
 export async function POST(request: Request) {
+    const caller = await verifyIdToken(request);
+    if (!caller) {
+        return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+    }
+
     try {
         const formData = await request.formData();
         const file = formData.get("file") as File;
-        const userId = (formData.get("userId") as string) || "guest";
         const folder = (formData.get("folder") as string) || "";
+        // El userId nunca se toma de lo que mande el cliente: antes el campo
+        // "userId" del formulario se usaba tal cual, así que cualquiera podía
+        // subir un fichero a la carpeta de otro usuario con solo cambiar ese
+        // campo. Se deriva siempre del token verificado (mismo orden de
+        // preferencia que ya usaba el cliente: email si existe, si no uid).
+        const userId = caller.email || caller.uid;
 
         if (!file) {
             return NextResponse.json({ error: "Falta el archivo" }, { status: 400 });

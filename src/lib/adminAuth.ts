@@ -9,24 +9,34 @@ const JWKS = createRemoteJWKSet(
     new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com")
 );
 
-export async function requireAdmin(request: Request): Promise<{ uid: string; email?: string } | null> {
+// Verifica cualquier ID token de Firebase válido (sin exigir rol admin) — para
+// rutas que solo necesitan "es un usuario autenticado real", como upload/delete
+// de sus propios ficheros. requireAdmin añade la comprobación de rol encima.
+export async function verifyIdToken(request: Request): Promise<{ uid: string; email?: string } | null> {
     const authHeader = request.headers.get("authorization");
     if (!authHeader?.startsWith("Bearer ")) return null;
     const idToken = authHeader.slice("Bearer ".length);
 
-    let uid: string;
-    let email: string | undefined;
     try {
         const { payload } = await jwtVerify(idToken, JWKS, {
             issuer: `https://securetoken.google.com/${PROJECT_ID}`,
             audience: PROJECT_ID,
         });
         if (!payload.sub) return null;
-        uid = payload.sub;
-        email = typeof payload.email === "string" ? payload.email : undefined;
+        return {
+            uid: payload.sub,
+            email: typeof payload.email === "string" ? payload.email : undefined,
+        };
     } catch {
         return null;
     }
+}
+
+export async function requireAdmin(request: Request): Promise<{ uid: string; email?: string } | null> {
+    const user = await verifyIdToken(request);
+    if (!user) return null;
+    const { uid, email } = user;
+    const idToken = request.headers.get("authorization")!.slice("Bearer ".length);
 
     // Confirm the admin role by reading the user's own roles_admin doc through
     // the Firestore REST API using their ID token — firestore.rules already

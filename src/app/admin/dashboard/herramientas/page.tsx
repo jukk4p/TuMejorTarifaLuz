@@ -6,6 +6,7 @@ import { Megaphone, PlusCircle, RefreshCcw, Clock, Download, X, Wrench } from "l
 import { useTariffs } from "@/hooks/useTariffs";
 import { notifySystemUpdate } from "@/lib/notifications";
 import { useToast } from "@/components/providers/ToastProvider";
+import { auth } from "@/lib/firebase";
 
 export default function HerramientasPage() {
     const router = useRouter();
@@ -23,10 +24,13 @@ export default function HerramientasPage() {
         if (!customSocialMessage.trim()) return;
         setIsSendingCustom(true);
         try {
+            const idToken = await auth.currentUser?.getIdToken();
+            if (!idToken) throw new Error("Sesión no válida, vuelve a iniciar sesión.");
+
             const finalMessage = `${customSocialMessage}\n\n¡Compara ya: https://www.tumejortarifaluz.es !`;
             const socialRes = await fetch('/api/admin/social', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
                 body: JSON.stringify({
                     title: "Anuncio Manual",
                     message: finalMessage,

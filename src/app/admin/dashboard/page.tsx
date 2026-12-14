@@ -6,7 +6,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Archive, Building2, Clock, RefreshCcw, Megaphone, AlertCircle, TrendingDown, TrendingUp, CheckCircle2, ShieldAlert, Database } from "lucide-react";
-import { db } from "@/lib/firebase";
+import { db, auth } from "@/lib/firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { Tariff } from "@/lib/tariffs";
 import { notifySystemUpdate } from "@/lib/notifications";
@@ -135,9 +135,11 @@ export default function DashboardPage() {
             if (postToSocial) {
                 setSocialStatus('sending');
                 try {
+                    const idToken = await auth.currentUser?.getIdToken();
+                    if (!idToken) throw new Error("Sesión no válida, vuelve a iniciar sesión.");
                     const socialRes = await fetch('/api/admin/social', {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
                         body: JSON.stringify({
                             title,
                             message: changeMessages,

@@ -204,9 +204,10 @@ export default function ProfilePage() {
             if (filePath && !filePath.startsWith("Facturas_Admin")) {
                 try {
                     console.log("Iniciando borrado físico en R2:", filePath);
+                    const deleteIdToken = await user.getIdToken();
                     const response = await fetch("/api/delete-file", {
                         method: "POST",
-                        headers: { "Content-Type": "application/json" },
+                        headers: { "Content-Type": "application/json", Authorization: `Bearer ${deleteIdToken}` },
                         body: JSON.stringify({ path: filePath }),
                     });
 

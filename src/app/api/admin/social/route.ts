@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export async function POST(request: Request) {
+    const admin = await requireAdmin(request);
+    if (!admin) {
+        return NextResponse.json({ success: false, error: 'No autorizado' }, { status: 401 });
+    }
+
     try {
         const payload = await request.json();
         const webhookUrl = process.env.SOCIAL_WEBHOOK_URL;

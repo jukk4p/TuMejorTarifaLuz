@@ -551,14 +551,14 @@ export default function ComparadorMain() {
 
                 const formData = new FormData();
                 formData.append("file", uploadedFileRaw);
-
-                // Usamos el email si existe como identificador de carpeta, si no el UID
-                const identifier = user.email || user.uid;
-                formData.append("userId", identifier);
                 formData.append("folder", "Facturas_Usuarios"); // Nueva carpeta base para usuarios registrados
+                // El servidor deriva el userId del token verificado, no de este
+                // formulario (ver /api/upload) — ya no hace falta mandarlo aquí.
 
+                const uploadIdToken = await user.getIdToken();
                 const uploadResponse = await fetch("/api/upload", {
                     method: "POST",
+                    headers: { Authorization: `Bearer ${uploadIdToken}` },
                     body: formData,
                 });
 
