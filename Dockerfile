@@ -56,7 +56,10 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # better-sqlite3's native addon is compiled with g++ in the builder stage and
 # dynamically links libstdc++ at runtime; node:20-alpine doesn't include it.
-RUN apk add --no-cache libstdc++
+# curl is for Coolify's HTTP healthcheck, which otherwise falls back to
+# busybox's wget and fails with "Connection refused" against "localhost"
+# (its IPv6 ::1 resolves first, but the server only binds IPv4 0.0.0.0).
+RUN apk add --no-cache libstdc++ curl
 
 # Create a non-privileged user
 RUN addgroup --system --gid 1001 nodejs
