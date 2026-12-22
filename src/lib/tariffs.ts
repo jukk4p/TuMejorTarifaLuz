@@ -108,7 +108,7 @@ export interface CalculationResult {
 export const CONSTANTS = {
     IEE: 0.0511, // 5.11%
     IVA: 0.21, // 21%
-    BONO_SOCIAL_PER_DAY: 0.01912,
+    BONO_SOCIAL_PER_DAY: 0.024688, // Orden TED/634/2026, de 17 de junio (actualizado 2026-12-22)
     METER_RENT_PER_MONTH: 0.81
 };
 
