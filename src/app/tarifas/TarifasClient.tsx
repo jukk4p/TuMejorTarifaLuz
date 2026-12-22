@@ -30,6 +30,7 @@ const COMPANIES = [
     { label: "Esluz", value: "Esluz" },
     { label: "Gana Energía", value: "Gana Energía" },
     { label: "CHC Energía", value: "CHC Energía" },
+    { label: "Plenitude", value: "Plenitude" },
     { label: "COR", value: "Comercializadoras de Referencia" },
 ];
 
@@ -49,6 +50,7 @@ const COMPANY_SLUGS: Record<string, string> = {
     "Esluz": "esluz",
     "Gana Energía": "gana-energia",
     "CHC Energía": "chc-energia",
+    "Plenitude": "plenitude",
     "Comercializadoras de Referencia": "cor"
 };
 

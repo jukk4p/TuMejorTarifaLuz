@@ -51,7 +51,8 @@ export const getLogoPath = (companyName: string, isDark: boolean = false) => {
         "esluz": { light: "/logos/logo_esluz.png" },
         "atulado": { light: "/logos/logo_atulado.png" },
         "cor": { light: "/logos/COR.svg", aliases: ["comercializadoras de referencia", "referencia"] },
-        "gana energia": { light: "/logos/gana-logo.svg", dark: "/logos/gana-logo-dark.svg", aliases: ["gana energía"] }
+        "gana energia": { light: "/logos/gana-logo.svg", dark: "/logos/gana-logo-dark.svg", aliases: ["gana energía"] },
+        "plenitude": { light: "/logos/logo_eniplenitude.svg", aliases: ["eni plenitude"] }
     };
 
     // 1. Direct match or alias match
