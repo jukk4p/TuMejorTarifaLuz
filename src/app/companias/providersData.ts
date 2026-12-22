@@ -333,6 +333,26 @@ const staticProviders: Provider[] = [
         scores: { price: 4.4, support: 4.6, app: 4.3, transparency: 4.0, onboarding: 4.5 }
     },
     {
+        id: "plenitude",
+        name: "Plenitude",
+        logo: "/logos/logo_eniplenitude.svg",
+        rating: 4.8,
+        trustpilotReviewCount: 8610,
+        description: "Marca de comercialización de energía del grupo italiano Eni, nacida en 2022 tras la integración de Aldro Energía (comprada por Eni en 2021). Hereda la base de clientes y la trayectoria de Aldro, y destaca por una valoración muy alta en atención al cliente.",
+        pros: ["Atención al cliente muy valorada", "Respaldo de multinacional energética", "Precio fijo garantizado 36 meses", "Sin permanencia"],
+        prosDetail: ["4,8/5 en Trustpilot con más de 8.600 opiniones", "Parte del grupo italiano Eni, dueño de la marca Plenitude", "Precio de energía y potencia congelado durante todo el contrato", "Libertad total para cambiar de compañía"],
+        cons: ["Esperas telefónicas en picos de demanda", "Quejas puntuales de facturación", "Catálogo de tarifas reducido"],
+        consDetail: ["Algunas reseñas señalan tiempos de espera largos por teléfono", "Casos de desacuerdo con cobros en factura según Trustpilot", "Por ahora solo una tarifa de hogar en catálogo"],
+        slug: "plenitude",
+        color: "#009e62",
+        minPrice: 0.089992,
+        category: 'independent',
+        hasPermanence: false,
+        popularTariffName: "Fácil Plus 36 Meses",
+        trustpilotUrl: "https://es.trustpilot.com/review/eniplenitude.es",
+        scores: { price: 4.3, support: 4.7, app: 3.8, transparency: 4.2, onboarding: 4.3 }
+    },
+    {
         id: "chc-energia",
         name: "CHC Energía",
         logo: "/logos/logo_chcenergia.png",
