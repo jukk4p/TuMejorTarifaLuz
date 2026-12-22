@@ -518,12 +518,13 @@ export default async function Home() {
                 { name: "Energía Nufri", logo: "logo_energianufri_base.png", w: 395, h: 127, darkLogo: "logo_energianufri_dark.png", darkW: 198, darkH: 64, scale: "scale-120", slug: "energia-nufri" },
                 { name: "Energya VM", logo: "logo_energiavm.png", w: 100, h: 17, scale: "scale-130", slug: "energia-vm" },
                 { name: "Atulado", logo: "logo_atulado.png", w: 453, h: 222, scale: "scale-110", slug: "atulado" },
-                { name: "Esluz", logo: "logo_esluz.png", w: 69, h: 69, scale: "scale-85", slug: "esluz", colStart: "lg:col-start-2" },
-                { name: "COR", logo: "COR.svg", w: 400, h: 200, scale: "scale-125", slug: "cor", colStart: "lg:col-start-3" },
-                { name: "Gana Energía", logo: "gana-logo.svg", w: 156, h: 32, darkLogo: "gana-logo-dark.svg", darkW: 156, darkH: 32, scale: "scale-125", slug: "gana-energia", colStart: "lg:col-start-4" },
-                { name: "CHC Energía", logo: "logo_chcenergia.png", w: 150, h: 84, scale: "scale-115", slug: "chc-energia", colStart: "lg:col-start-5" },
+                { name: "Esluz", logo: "logo_esluz.png", w: 69, h: 69, scale: "scale-85", slug: "esluz" },
+                { name: "COR", logo: "COR.svg", w: 400, h: 200, scale: "scale-125", slug: "cor" },
+                { name: "Gana Energía", logo: "gana-logo.svg", w: 156, h: 32, darkLogo: "gana-logo-dark.svg", darkW: 156, darkH: 32, scale: "scale-125", slug: "gana-energia" },
+                { name: "CHC Energía", logo: "logo_chcenergia.png", w: 150, h: 84, scale: "scale-115", slug: "chc-energia" },
+                { name: "Plenitude", logo: "logo_eniplenitude.svg", w: 160, h: 52, scale: "scale-125", slug: "plenitude" },
               ].map((brand, i) => (
-                <Link key={i} href={`/companias/${brand.slug}`} className={`flex flex-col items-center gap-3 group ${brand.colStart || ""}`}>
+                <Link key={i} href={`/companias/${brand.slug}`} className="flex flex-col items-center gap-3 group">
                   <div
                     className="w-full aspect-[2/1] rounded-xl p-4 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300 border group-hover:border-primary/40 group-hover:-translate-y-1"
                     style={{

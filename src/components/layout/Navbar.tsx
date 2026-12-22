@@ -12,7 +12,7 @@ const COMPANIES = [
     "Endesa", "Iberdrola", "Naturgy", "Repsol",
     "TotalEnergies", "Octopus", "Niba", "Imagina",
     "Visalia", "Energía Nufri", "Energya VM", "Atulado", "Esluz",
-    "Gana Energía", "CHC Energía",
+    "Gana Energía", "CHC Energía", "Plenitude",
     "COR"
 ];
 

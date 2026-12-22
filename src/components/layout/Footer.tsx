@@ -11,7 +11,7 @@ import { Tariff, getTariffsLastUpdated, formatTariffsUpdatedLabel } from "@/lib/
 const COMPANIES = [
     "Endesa", "Iberdrola", "Naturgy", "Repsol", "TotalEnergies", "Octopus",
     "Niba", "Imagina", "Visalia", "Energía Nufri", "Energya VM",
-    "Atulado", "Esluz", "Gana Energía", "CHC Energía"
+    "Atulado", "Esluz", "Gana Energía", "CHC Energía", "Plenitude"
 ];
 
 const TOOLS_PRIMARY = [
