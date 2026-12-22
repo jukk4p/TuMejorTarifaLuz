@@ -9,7 +9,7 @@ import JsonLd, { webAppSchema, getBreadcrumbSchema } from "@/components/seo/Json
 import { Footer, DynamicHeroCard, DynamicHeroSavings, PremiumTiltCard } from "@/components/ui/HomeClientComponents";
 
 import { DeferredDonationCard, DeferredUrgencyBar } from "@/components/ui/DeferredHomeSections";
-import { CloudUpload, TrendingDown, FileText, FileSearch, Brain, PiggyBank, ChevronDown, ArrowRight, UserPlus, CheckCircle, Bell, BarChart3, History as HistoryIcon, TrendingUp, Heart, Search, Zap, ArrowDownRight, ArrowUpRight, Calendar, Trophy, Gauge, Building2 } from "lucide-react";
+import { CloudUpload, FileText, FileSearch, Brain, PiggyBank, ChevronDown, ArrowRight, UserPlus, CheckCircle, Bell, History as HistoryIcon, Heart } from "lucide-react";
 import { getElectricityPrices } from "@/lib/energy-prices";
 import { FadeIn, FadeInStagger } from "@/components/layout/FadeIn";
 import tariffsData from "@/lib/data.json";
@@ -284,7 +284,7 @@ export default async function Home() {
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[100px] -ml-48 -mb-48 opacity-30"></div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+            <div className="grid lg:grid-cols-[1fr_1.08fr] gap-10 lg:gap-14 items-center">
               <FadeIn direction="left" className="space-y-6">
                 <div className="space-y-3">
                   <h2 className="font-heading text-3xl md:text-4xl font-900 text-text-primary tracking-tight leading-tight">
@@ -336,110 +336,47 @@ export default async function Home() {
                 </div>
               </FadeIn>
 
-              <FadeIn direction="right" className="hidden lg:block relative">
+              <FadeIn direction="right" className="relative w-full">
                 {/* Visual Backdrop Glows */}
-                <div className="absolute -top-16 -right-16 w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div>
-                <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-accent/20 rounded-full blur-[80px]"></div>
+                <div className="pointer-events-none absolute -top-16 -right-16 w-64 h-64 bg-primary/15 rounded-full blur-[100px]" aria-hidden="true"></div>
+                <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 bg-accent/15 rounded-full blur-[80px]" aria-hidden="true"></div>
 
-                <div className="bg-surface rounded-[1.75rem] border border-border shadow-2xl relative overflow-hidden max-w-[420px] ml-auto">
-                  {/* Top bar, mirrors the results header in /comparador */}
-                  <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-border bg-surface-2/40">
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-black text-primary uppercase tracking-[0.15em] mb-0.5">Ejemplo ilustrativo</p>
-                      <p className="text-[12px] font-black text-text-primary truncate">Ahorro estimado: <span className="text-primary">58,20 €</span>/año</p>
+                <div className="bg-surface rounded-[1.75rem] border border-border shadow-2xl shadow-slate-900/10 dark:shadow-black/40 overflow-hidden relative">
+                  {/* Compact browser window chrome */}
+                  <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-border bg-surface-2/60">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                        <span className="w-2.5 h-2.5 rounded-full bg-border"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-border"></span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-border"></span>
+                      </div>
+                      <span className="text-xs font-medium text-text-muted truncate">tumejortarifaluz.es/comparador</span>
                     </div>
-                    <span className="px-2.5 py-1 bg-primary text-white text-[11px] font-black rounded-full uppercase tracking-wide shrink-0">Guardar</span>
+                    <span className="text-[11px] font-bold text-primary bg-primary/10 border border-primary/20 px-2.5 py-0.5 rounded-full shrink-0">
+                      Ejemplo ilustrativo
+                    </span>
                   </div>
 
-                  {/* Stat cards row */}
-                  <div className="grid grid-cols-3 gap-2 p-4 pb-3">
-                    <div className="bg-surface-2/50 border border-border rounded-xl p-2.5">
-                      <FileText size={13} className="text-primary mb-1.5" />
-                      <p className="text-[13px] font-black text-text-primary tracking-tighter">65,15€</p>
-                      <span className="text-[11px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full inline-block mt-1 whitespace-nowrap">↓4,85€/mes</span>
-                    </div>
-                    <div className="bg-surface-2/50 border border-border rounded-xl p-2.5">
-                      <Calendar size={13} className="text-orange-500 mb-1.5" />
-                      <p className="text-[13px] font-black text-text-primary tracking-tighter">781,80€</p>
-                      <span className="text-[11px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full inline-block mt-1 whitespace-nowrap">58,20€/año</span>
-                    </div>
-                    <div className="bg-surface-2/50 border border-border rounded-xl p-2.5">
-                      <Trophy size={13} className="text-orange-500 mb-1.5" />
-                      <p className="text-[13px] font-black text-text-primary tracking-tighter">0,1043</p>
-                      <span className="text-[11px] font-black text-text-secondary uppercase tracking-widest block mt-1 truncate">Energya VM</span>
-                    </div>
-                  </div>
-
-                  {/* Mini results table, same visual language as /comparador */}
-                  <div className="px-5 pb-4">
-                    <div className="flex items-center justify-between gap-3 py-2 border-b border-border/50">
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-black text-text-muted uppercase tracking-widest">Tu situación actual</p>
-                        <p className="text-[11px] font-black text-text-secondary uppercase tracking-tight">Referencia base</p>
-                      </div>
-                      <p className="text-[13px] font-black text-text-secondary shrink-0">70,00€</p>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-3 border-l-4 border-primary pl-3 py-2 border-b border-border/50">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                          <span className="font-heading font-black text-[12px] text-text-primary uppercase tracking-tight truncate">Fórmula 24h</span>
-                          <span className="bg-primary/10 text-primary border border-primary/20 text-[11px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-tighter shrink-0">Mejor opción</span>
-                        </div>
-                        <span className="text-[11px] font-black text-text-muted uppercase tracking-widest">Energya VM</span>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <p className="font-heading font-black text-sm text-text-primary tracking-tighter">65,15€</p>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-black text-savings-text bg-savings/10 px-1.5 py-0.5 rounded-full">
-                          <ArrowDownRight size={9} /> 4,85€
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-3 py-2">
-                      <div className="min-w-0">
-                        <span className="font-heading font-black text-[12px] text-text-primary uppercase tracking-tight block truncate">Fórmula Fija 3P</span>
-                        <span className="text-[11px] font-black text-text-muted uppercase tracking-widest">Energya VM</span>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <p className="font-heading font-black text-sm text-text-primary tracking-tighter">70,74€</p>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-black text-rose-700 bg-rose-500/10 px-1.5 py-0.5 rounded-full">
-                          <ArrowUpRight size={9} /> 0,74€
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Mini technical breakdown, same style as the black box in /comparador */}
-                  <div className="bg-slate-900 p-5 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-40 h-40 bg-primary/10 rounded-full blur-[60px] -mr-16 -mt-16"></div>
-                    <div className="relative z-10">
-                      <div className="flex items-center justify-between mb-3.5 gap-3">
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-black text-white/50 uppercase tracking-[0.15em] mb-0.5">Análisis técnico</p>
-                          <p className="text-xs font-bold text-white/90 truncate">Energya VM · Fórmula 24h</p>
-                        </div>
-                        <p className="font-heading font-900 text-lg text-savings tracking-tighter shrink-0">65,15<span className="text-xs ml-0.5 opacity-70">€</span></p>
-                      </div>
-                      <div className="grid grid-cols-3 gap-x-3 gap-y-3">
-                        {[
-                          { label: "Energía", val: "37,04€", icon: <Zap size={10} className="text-white" /> },
-                          { label: "Potencia", val: "12,87€", icon: <BarChart3 size={10} className="text-white" /> },
-                          { label: "Bono social", val: "0,57€", icon: <Heart size={10} className="text-white" /> },
-                          { label: "Contador", val: "0,81€", icon: <Gauge size={10} className="text-white" /> },
-                          { label: "Imp. IEE", val: "2,55€", icon: <Building2 size={10} className="text-white" /> },
-                          { label: "IVA", val: "11,31€", icon: <FileText size={10} className="text-white" /> },
-                        ].map((item) => (
-                          <div key={item.label} className="border-l-2 border-white/20 pl-2">
-                            <div className="flex items-center gap-1 mb-1 text-white/70">
-                              {item.icon}
-                              <span className="text-[11px] font-black uppercase tracking-widest truncate">{item.label}</span>
-                            </div>
-                            <p className="text-[12px] font-black text-white">{item.val}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                  {/* Real /comparador results screenshot (light + dark) */}
+                  <div className="relative overflow-hidden bg-section-white">
+                    <Image
+                      src="/images/comparador-preview-light.webp"
+                      alt="Ejemplo real de resultados del comparador de tarifas de luz en TuMejorTarifaLuz mostrando el ahorro estimado y la tabla comparativa de comercializadoras"
+                      width={1200}
+                      height={1030}
+                      sizes="(max-width: 1024px) 100vw, 620px"
+                      loading="lazy"
+                      className="block dark:hidden w-full h-auto"
+                    />
+                    <Image
+                      src="/images/comparador-preview-dark.webp"
+                      alt="Ejemplo real de resultados del comparador de tarifas de luz en TuMejorTarifaLuz mostrando el ahorro estimado y la tabla comparativa de comercializadoras"
+                      width={1200}
+                      height={1030}
+                      sizes="(max-width: 1024px) 100vw, 620px"
+                      loading="lazy"
+                      className="hidden dark:block w-full h-auto"
+                    />
                   </div>
                 </div>
               </FadeIn>
