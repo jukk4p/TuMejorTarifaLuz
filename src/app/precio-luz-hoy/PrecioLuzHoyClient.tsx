@@ -64,6 +64,12 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
         };
     }, [data.pricesArray]);
 
+    const formatKwhPrice = (val: number) =>
+        val.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+    const formatPct = (val: number) =>
+        val.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
     const appliances = useMemo(() => [
         { id: 'wash', name: 'Lavadora', consumption: 1, icon: <WashingMachine size={16} /> },
         { id: 'dish', name: 'Lavavajillas', consumption: 1.2, icon: <Utensils size={16} /> },
@@ -73,20 +79,20 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
         { id: 'water', name: 'Acumulador de agua', consumption: 2, icon: <Thermometer size={16} /> },
     ].map(app => ({
         ...app,
-        estCost: (cheapestWindow.avgPrice * app.consumption).toFixed(2)
+        estCost: (cheapestWindow.avgPrice * app.consumption).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     })), [cheapestWindow]);
 
     const getBadgeStyle = (price: number) => {
         const ratio = price / data.average;
-        if (ratio < 0.8) return { label: "BAJO", classes: "bg-emerald-500/10 text-emerald-600" };
-        if (ratio > 1.2) return { label: "ALTO", classes: "bg-rose-500/10 text-rose-600" };
-        return { label: "MEDIO", classes: "bg-amber-500/10 text-amber-600" };
+        if (ratio < 0.8) return { label: "BAJO", classes: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" };
+        if (ratio > 1.2) return { label: "ALTO", classes: "bg-rose-500/10 text-rose-700 dark:text-rose-400" };
+        return { label: "MEDIO", classes: "bg-amber-500/10 text-amber-700 dark:text-amber-400" };
     };
 
     const currentBadge = getBadgeStyle(data.current);
 
     return (
-        <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-24">
+        <main className="min-h-screen bg-background pt-32 pb-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* 1. Header & Quick Context */}
                 <div className="text-center max-w-4xl mx-auto mb-12 space-y-6">
@@ -96,28 +102,43 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
 
                     {/* Block 0: Quick metrics */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
-                        <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
+                        <div className="bg-surface border border-border/60 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
                             <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Precio ahora</span>
-                            <div className="flex items-center gap-2">
-                                <span className="text-xl font-900 text-slate-900 dark:text-white">{data.current.toFixed(3)}</span>
+                            <div className="flex flex-wrap items-baseline gap-1.5">
+                                <span className="text-xl font-900 text-text-primary tabular-nums">{formatKwhPrice(data.current)}</span>
+                                <span className="text-xs font-bold text-text-muted">€/kWh</span>
                                 <span className={`px-2 py-0.5 rounded-md text-[11px] font-black tracking-tighter ${currentBadge.classes}`}>
                                     {currentBadge.label}
                                 </span>
                             </div>
                         </div>
-                        <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
+                        <div className="bg-surface border border-border/60 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
                             <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Mínimo hoy</span>
-                            <span className="text-xl font-900 text-slate-900 dark:text-white">{data.min.toFixed(3)}</span>
+                            <div className="flex items-baseline">
+                                <span className="text-xl font-900 text-text-primary tabular-nums">{formatKwhPrice(data.min)}</span>
+                                <span className="text-xs font-bold text-text-muted ml-1">€/kWh</span>
+                            </div>
                         </div>
-                        <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
+                        <div className="bg-surface border border-border/60 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
                             <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Máximo hoy</span>
-                            <span className="text-xl font-900 text-slate-900 dark:text-white">{data.max.toFixed(3)}</span>
+                            <div className="flex items-baseline">
+                                <span className="text-xl font-900 text-text-primary tabular-nums">{formatKwhPrice(data.max)}</span>
+                                <span className="text-xs font-bold text-text-muted ml-1">€/kWh</span>
+                            </div>
                         </div>
-                        <div className="bg-white dark:bg-surface border border-border/50 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
+                        <div className="bg-surface border border-border/60 rounded-[1.25rem] p-4 flex flex-col items-start shadow-sm">
                             <span className="text-[11px] text-text-secondary font-bold uppercase tracking-wider mb-1">Media jornada</span>
-                            <span className="text-xl font-900 text-slate-900 dark:text-white">{data.average.toFixed(3)}</span>
+                            <div className="flex items-baseline">
+                                <span className="text-xl font-900 text-text-primary tabular-nums">{formatKwhPrice(data.average)}</span>
+                                <span className="text-xs font-bold text-text-muted ml-1">€/kWh</span>
+                            </div>
                         </div>
                     </div>
+
+                    <p className="text-xs font-medium text-text-muted text-balance max-w-md mx-auto leading-relaxed">
+                        <Info size={14} className="inline-block text-primary mr-1.5 -mt-0.5 align-middle" aria-hidden="true" />
+                        Precios oficiales PVPC (REE/OMIE) · Antes de impuestos (IEE + IVA)
+                    </p>
 
                 {/* SEO Paragraph */}
                 <p className="text-base text-text-secondary leading-relaxed max-w-2xl mx-auto pt-8">
@@ -158,11 +179,11 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                         <table className="w-full text-left border-collapse">
                             <thead>
                                 <tr className="bg-slate-50 dark:bg-surface-2 border-b border-border">
-                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest">Hora</th>
-                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest">Precio €/kWh</th>
-                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest" title="Tramo horario: Valle (barato), Llano (normal) o Punta (caro)">Tramo</th>
-                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest hidden md:table-cell">vs Media</th>
-                                    <th className="px-6 py-5 text-[11px] font-black text-text-secondary uppercase tracking-widest hidden md:table-cell">Acción</th>
+                                    <th className="px-3 sm:px-6 py-4 sm:py-5 text-[11px] font-black text-text-secondary uppercase tracking-wider sm:tracking-widest">Hora</th>
+                                    <th className="px-3 sm:px-6 py-4 sm:py-5 text-[11px] font-black text-text-secondary uppercase tracking-wider sm:tracking-widest">Precio €/kWh</th>
+                                    <th className="px-3 sm:px-6 py-4 sm:py-5 text-[11px] font-black text-text-secondary uppercase tracking-wider sm:tracking-widest" title="Tramo horario: Valle (barato), Llano (normal) o Punta (caro)">Tramo</th>
+                                    <th className="px-3 sm:px-6 py-4 sm:py-5 text-[11px] font-black text-text-secondary uppercase tracking-wider sm:tracking-widest hidden md:table-cell">vs Media</th>
+                                    <th className="px-3 sm:px-6 py-4 sm:py-5 text-[11px] font-black text-text-secondary uppercase tracking-wider sm:tracking-widest hidden md:table-cell">Recomendación</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -173,12 +194,12 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                                     const diff = ((p.price - stats.avg) / stats.avg) * 100;
 
                                     const { tramo: tramoType, action: actionText, isCheap, isExpensive } = getPriceTramo(p.price, stats.avg);
-                                    let priceColor = "text-slate-900 dark:text-white";
-                                    if (isCheap) priceColor = "text-[#059669]";
-                                    else if (isExpensive) priceColor = "text-[#dc2626]";
-                                    else if (diff < 0) priceColor = "text-[#d97706]";
+                                    let priceColor = "text-text-primary";
+                                    if (isCheap) priceColor = "text-emerald-700 dark:text-emerald-400";
+                                    else if (isExpensive) priceColor = "text-rose-700 dark:text-rose-400";
+                                    else if (diff < 0) priceColor = "text-amber-700 dark:text-amber-400";
 
-                                    const tramoBadge = tramoType === "Valle" ? "bg-emerald-500/10 text-emerald-600" : tramoType === "Punta" ? "bg-rose-500/10 text-rose-600" : "bg-warning/10 text-amber-600";
+                                    const tramoBadge = tramoType === "Valle" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : tramoType === "Punta" ? "bg-rose-500/10 text-rose-700 dark:text-rose-400" : "bg-warning/10 text-amber-700 dark:text-amber-400";
 
                                     return (
                                         <tr
@@ -189,22 +210,22 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                                                 ${isSelected && !isCurrent ? 'bg-primary/10' : ''}
                                             `}
                                         >
-                                            <td className="px-6 py-4 font-bold text-sm text-text-primary">
-                                                <span className="inline-flex items-center gap-2">
-                                                    {p.hour}
-                                                    {isCurrent && <span className="px-1.5 py-0.5 rounded text-[11px] font-black uppercase bg-primary/10 text-primary">Ahora</span>}
+                                            <td className="px-3 sm:px-6 py-3.5 sm:py-4 font-bold text-sm text-text-primary tabular-nums">
+                                                <span className="inline-flex flex-col sm:flex-row sm:items-center items-start gap-1 sm:gap-2">
+                                                    <span className="whitespace-nowrap">{p.hour}</span>
+                                                    {isCurrent && <span className="px-1.5 py-0.5 rounded text-[10px] sm:text-[11px] font-black uppercase bg-primary/10 text-primary leading-none">Ahora</span>}
                                                 </span>
                                             </td>
-                                            <td className={`px-6 py-4 font-900 text-sm ${priceColor}`}>{p.price.toFixed(3)}</td>
-                                            <td className="px-6 py-4">
-                                                <span className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-tighter ${tramoBadge}`}>
+                                            <td className={`px-3 sm:px-6 py-3.5 sm:py-4 font-900 text-sm tabular-nums whitespace-nowrap ${priceColor}`}>{formatKwhPrice(p.price)}</td>
+                                            <td className="px-3 sm:px-6 py-3.5 sm:py-4">
+                                                <span className={`px-2.5 sm:px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-tighter whitespace-nowrap ${tramoBadge}`}>
                                                     {tramoType}
                                                 </span>
                                             </td>
-                                            <td className={`px-6 py-4 text-xs font-black hidden md:table-cell ${diff < 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
-                                                {diff > 0 ? '+' : ''}{diff.toFixed(1)}%
+                                            <td className={`px-3 sm:px-6 py-3.5 sm:py-4 text-xs font-black hidden md:table-cell tabular-nums whitespace-nowrap ${diff < 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>
+                                                {diff > 0 ? '+' : ''}{formatPct(diff)}%
                                             </td>
-                                            <td className="px-6 py-4 text-[11px] font-medium text-text-secondary hidden md:table-cell">{actionText}</td>
+                                            <td className="px-3 sm:px-6 py-3.5 sm:py-4 text-[11px] font-medium text-text-secondary hidden md:table-cell">{actionText}</td>
                                         </tr>
                                     );
                                 })}
@@ -219,15 +240,17 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                     <p className="text-sm text-text-secondary mb-8">
                         La ventana más barata de hoy es <strong className="text-emerald-600">{cheapestWindow.hoursList}</strong>. Cada aparato consume distinto, así que el coste estimado varía aunque la hora ideal sea la misma para todos.
                     </p>
-                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
                         {appliances.map((app, i) => (
-                            <div key={i} className="bg-white dark:bg-surface border border-border/50 rounded-2xl p-6 flex items-start gap-4 shadow-sm hover:shadow-md transition-all">
-                                <div className="w-12 h-12 rounded-xl bg-[#eff6ff] text-primary flex items-center justify-center shrink-0">
+                            <div key={i} className="bg-surface border border-border/60 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all min-w-0">
+                                <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
                                     {app.icon}
                                 </div>
-                                <div className="space-y-1">
-                                    <h3 className="font-700 text-text-primary">{app.name}</h3>
-                                    <p className="text-[11px] text-text-secondary">Coste estimado: <span className="font-bold text-slate-900 dark:text-white">{app.estCost}€</span></p>
+                                <div className="space-y-0.5 min-w-0">
+                                    <h3 className="font-700 text-text-primary leading-snug">{app.name}</h3>
+                                    <p className="text-xs text-text-secondary tabular-nums">
+                                        {app.consumption.toLocaleString("es-ES")} kWh · Coste est.: <span className="font-bold text-text-primary">{app.estCost} €</span>
+                                    </p>
                                 </div>
                             </div>
                         ))}
@@ -266,13 +289,13 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
                 </div>
 
                 {/* Final CTA */}
-                <div className="mt-32 p-12 bg-slate-900 rounded-[3rem] text-white relative overflow-hidden border border-white/5 shadow-3xl flex flex-col items-center text-center">
+                <div className="mt-32 p-7 sm:p-12 bg-slate-900 rounded-[2.5rem] sm:rounded-[3rem] text-white relative overflow-hidden border border-white/5 shadow-3xl flex flex-col items-center text-center">
                     <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-[80px] -mr-32 -mt-32"></div>
-                    <h3 className="text-3xl md:text-5xl font-900 mb-6 leading-[1.1] tracking-tight">¿Prefieres pagar siempre <span className="text-primary italic">lo mismo?</span></h3>
-                    <p className="text-lg opacity-60 mb-10 leading-relaxed font-medium max-w-2xl">Analizamos todas las ofertas de precio fijo del mercado para que te olvides de mirar el reloj y pagues lo mínimo garantizado todos los meses.</p>
-                    <Link href="/comparador" className="inline-flex items-center gap-4 px-10 py-5 bg-white text-slate-900 font-900 rounded-[2rem] hover:scale-105 active:scale-95 transition-all shadow-xl shadow-black/40">
-                        ENCUENTRA TU TARIFA FIJA
-                        <TrendingDown className="w-6 h-6 text-primary" />
+                    <h3 className="text-3xl md:text-5xl font-900 mb-5 leading-[1.1] tracking-tight relative z-10">¿Prefieres pagar siempre <span className="text-[#2DD4BF] italic">lo mismo?</span></h3>
+                    <p className="text-base sm:text-lg text-slate-300 mb-8 sm:mb-10 leading-relaxed font-medium max-w-2xl relative z-10">Analizamos todas las ofertas de precio fijo del mercado para que te olvides de mirar el reloj y pagues lo mínimo garantizado todos los meses.</p>
+                    <Link href="/comparador" className="relative z-10 inline-flex items-center justify-center gap-2.5 px-6 sm:px-10 py-4 sm:py-5 bg-white text-slate-900 text-sm sm:text-base font-900 rounded-2xl sm:rounded-[2rem] hover:scale-105 active:scale-95 transition-all shadow-xl shadow-black/40 whitespace-nowrap">
+                        Encuentra tu tarifa fija
+                        <TrendingDown className="w-5 h-5 text-primary shrink-0" />
                     </Link>
                 </div>
             </div>

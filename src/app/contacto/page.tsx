@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Mail, Clock, CheckCircle2 } from "lucide-react";
@@ -48,7 +49,12 @@ export default function ContactoPage() {
                                         </div>
                                         <div>
                                             <p className="text-xs font-black text-text-muted uppercase tracking-widest mb-1">Escríbenos</p>
-                                            <p className="text-lg font-bold text-text-primary">contacto@tumejortarifaluz.es</p>
+                                            <a
+                                                href="mailto:contacto@tumejortarifaluz.es"
+                                                className="text-lg font-bold text-text-primary hover:text-primary transition-colors underline-offset-4 hover:underline break-all"
+                                            >
+                                                contacto@tumejortarifaluz.es
+                                            </a>
                                             <p className="text-sm text-text-secondary mt-1">Respondemos en menos de 24h laborables.</p>
                                         </div>
                                     </div>
@@ -73,16 +79,16 @@ export default function ContactoPage() {
                                         <CheckCircle2 className="w-5 h-5 text-accent" />
                                         <span className="text-xs font-bold uppercase tracking-widest">Servicio Gratuito</span>
                                     </div>
-                                    <h3 className="text-xl font-black mb-2">¿Quieres un análisis gratuito?</h3>
-                                    <p className="text-white/80 text-sm mb-6 leading-relaxed">
-                                        Cuéntanos tu caso en el formulario y uno de nuestros expertos energéticos analizará tu factura actual totalmente gratis y sin compromiso.
+                                    <h3 className="text-xl font-black mb-2">¿Prefieres analizar tu factura al instante?</h3>
+                                    <p className="text-white/85 text-sm mb-6 leading-relaxed">
+                                        Sube tu factura PDF o foto en nuestro comparador automático y descubre en segundos cuánto puedes ahorrar, sin esperas ni registro.
                                     </p>
-                                    <a
-                                        href="#contacto-form"
+                                    <Link
+                                        href="/comparador?mode=upload"
                                         className="w-full flex items-center justify-center bg-white text-primary font-black py-4 rounded-2xl shadow-lg hover:shadow-white/20 hover:-translate-y-1 active:translate-y-0 transition-all duration-300"
                                     >
-                                        Ir al formulario
-                                    </a>
+                                        Subir mi factura ahora
+                                    </Link>
                                 </div>
                             </div>
                         </div>

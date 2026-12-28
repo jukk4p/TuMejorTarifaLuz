@@ -61,36 +61,36 @@ export default function BlogClient() {
                 { name: "Blog", item: "/blog" }
             ])} />
             <JsonLd data={getBlogPostingSchema(blogPosts.slice(0, 3))} />
-            <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-32 pb-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumb */}
                     <nav aria-label="Breadcrumb" className="mb-8">
-                        <ol className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400">
+                        <ol className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-text-muted">
                             <li><Link href="/" className="hover:text-primary transition-colors">Inicio</Link></li>
                             <li className="flex items-center gap-2">
-                                <span className="text-[10px]">›</span>
-                                <span className="text-slate-600 dark:text-slate-200">Blog</span>
+                                <span className="text-[11px]">›</span>
+                                <span className="text-text-secondary">Blog</span>
                             </li>
                         </ol>
                     </nav>
 
                     {/* Header */}
                     <div className="text-center max-w-3xl mx-auto mb-16 px-4">
-                        <h1 className="font-heading text-4xl md:text-6xl font-bold text-text-primary mb-6 uppercase tracking-tight leading-[1.1]">
+                        <h1 className="font-heading text-4xl md:text-6xl font-bold text-text-primary mb-6 tracking-tight leading-[1.1]">
                             Blog de <span className="text-primary italic">Ahorro Energético</span>
                         </h1>
                         <p className="text-lg text-text-secondary font-medium mb-4">
                             Consejos, guías y noticias para que tomes el control de tu factura de luz y descubras cómo optimizar tu consumo.
                         </p>
-                        <div className="text-[13px] text-slate-500 font-medium">
-                            {blogPosts.length} guías publicadas · Actualizado en marzo 2026
+                        <div className="text-[13px] text-text-muted font-medium">
+                            {blogPosts.length} guías publicadas · Actualizado en {new Date(featuredPost.date).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
                         </div>
                     </div>
 
                     {/* Featured Article - Only shown in "Todos" and no search */}
                     {!searchQuery && selectedCategory === "Todos" && (
                         <div className="mb-16">
-                            <article className="relative bg-surface-2 rounded-[2rem] overflow-hidden border border-border shadow-xl group">
+                            <article className="relative bg-surface rounded-[2rem] overflow-hidden border border-border shadow-xl group">
                                 <div className="flex flex-col lg:flex-row">
                                     <div className="lg:w-[60%] relative aspect-video lg:aspect-auto min-h-[300px]">
                                         <Image
@@ -104,14 +104,14 @@ export default function BlogClient() {
                                     </div>
                                     <div className="lg:w-[40%] p-8 lg:p-12 flex flex-col justify-center">
                                         <div className="flex items-center gap-4 mb-6">
-                                            <span className="bg-primary text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter">
+                                            <span className="bg-primary text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                                                 {featuredPost.category}
                                             </span>
-                                            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                                            <span className="text-[11px] font-bold text-text-muted uppercase tracking-widest">
                                                 {new Date(featuredPost.date).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
                                             </span>
                                         </div>
-                                        <h2 className="text-2xl lg:text-3xl font-900 text-slate-900 dark:text-white mb-6 leading-tight group-hover:text-primary transition-colors">
+                                        <h2 className="text-2xl lg:text-3xl font-900 text-text-primary mb-6 leading-tight group-hover:text-primary transition-colors">
                                             <Link href={`/blog/${featuredPost.slug}`}>
                                                 {featuredPost.title}
                                             </Link>
@@ -119,8 +119,8 @@ export default function BlogClient() {
                                         <p className="text-text-muted mb-8 line-clamp-3 leading-relaxed">
                                             {featuredPost.excerpt}
                                         </p>
-                                        <div className="flex items-center justify-between mt-auto pt-8 border-t border-slate-100 dark:border-slate-700">
-                                            <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                                        <div className="flex items-center justify-between mt-auto pt-8 border-t border-border">
+                                            <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
                                                 {featuredPost.readTime}
                                             </span>
                                             <Link href={`/blog/${featuredPost.slug}`} className="inline-flex items-center gap-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg hover:-translate-y-1">
@@ -191,7 +191,7 @@ export default function BlogClient() {
                             {gridPosts.map((post) => (
                                 <article
                                     key={post.id}
-                                    className="premium-card group bg-surface-2 overflow-hidden flex flex-col h-full hover:shadow-2xl transition-all duration-300 border border-slate-100 dark:border-slate-700 rounded-3xl"
+                                    className="premium-card group bg-surface overflow-hidden flex flex-col h-full hover:shadow-2xl transition-all duration-300 border border-border rounded-3xl"
                                 >
                                     <Link href={`/blog/${post.slug}`} className="relative block aspect-video overflow-hidden">
                                         <Image
@@ -202,40 +202,38 @@ export default function BlogClient() {
                                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                         <div className="absolute top-4 left-4">
-                                            <span className="bg-primary text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-tighter">
+                                            <span className="bg-primary text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                                                 {post.category}
                                             </span>
                                         </div>
                                     </Link>
                                     <div className="p-8 flex flex-col flex-grow">
-                                        <div className="flex items-center gap-4 font-bold text-[10px] text-slate-400 uppercase tracking-widest mb-4">
+                                        <div className="flex items-center gap-3 font-bold text-[11px] text-text-muted uppercase tracking-wider mb-3">
                                             <span>{new Date(post.date).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
-                                            <span className="w-1 h-1 bg-slate-300 rounded-full"></span>
+                                            <span className="w-1 h-1 bg-text-subtle rounded-full"></span>
                                             <span>{post.readTime}</span>
                                         </div>
-                                        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-primary transition-colors leading-tight min-h-[5.5rem] flex-none">
+                                        <h2 className="text-xl font-bold text-text-primary mb-3 group-hover:text-primary transition-colors leading-snug line-clamp-2">
                                             <Link href={`/blog/${post.slug}`}>
                                                 {post.title}
                                             </Link>
                                         </h2>
-                                        <div className="flex-grow min-h-[7rem]">
-                                            <p className="text-sm text-text-muted leading-relaxed mb-6">
-                                                {post.excerpt}
-                                            </p>
-                                        </div>
+                                        <p className="text-sm text-text-muted leading-relaxed mb-5 line-clamp-3">
+                                            {post.excerpt}
+                                        </p>
                                         
                                         {/* Tags */}
                                         {post.tags && (
-                                            <div className="flex flex-wrap gap-2 mb-8 min-h-[5.5rem] items-start flex-none">
+                                            <div className="flex flex-wrap gap-2 mb-6 items-start">
                                                 {post.tags.map((tag: string, idx: number) => (
-                                                    <span key={idx} className="bg-surface-2 text-text-secondary dark:bg-slate-700 dark:text-slate-200 text-[11px] font-bold px-3 py-1 rounded-md uppercase tracking-tighter">
+                                                    <span key={idx} className="bg-surface-2 border border-border text-text-secondary text-[11px] font-bold px-2.5 py-1 rounded-md uppercase tracking-tight">
                                                         {tag}
                                                     </span>
                                                 ))}
                                             </div>
                                         )}
 
-                                        <div className="pt-6 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between mt-auto">
+                                        <div className="pt-5 border-t border-border flex items-center justify-between mt-auto">
                                             <Link href={`/blog/${post.slug}`} className="text-[11px] font-black text-primary border-b-2 border-primary/20 hover:border-primary uppercase tracking-widest flex items-center gap-2 group/btn transition-all">
                                                 Leer más
                                                 <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />

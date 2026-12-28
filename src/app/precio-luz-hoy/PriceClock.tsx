@@ -49,6 +49,18 @@ export default function PriceClock({ pricesArray, currentHour, selectedHour, onH
     // que el badge, la descripción y las métricas siempre cuenten la misma historia.
     const activeTramo = useMemo(() => getPriceTramo(activeItem.price, stats.avg), [activeItem.price, stats.avg]);
 
+    const formatPrice = (val: number) =>
+        val.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+    const formatPct = (val: number) =>
+        val.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+    const getDarkCardPriceColor = () => {
+        if (activeTramo.isCheap) return 'text-emerald-400';
+        if (activeTramo.isExpensive) return 'text-rose-400';
+        return 'text-amber-400';
+    };
+
     const getDynamicDescription = () => {
         if (activeTramo.isCheap) {
             return "Hora ideal para encender lavadora, lavavajillas y cargar el vehículo eléctrico.";
@@ -60,7 +72,7 @@ export default function PriceClock({ pricesArray, currentHour, selectedHour, onH
     };
 
     const savingsPercentage = useMemo(() => {
-        return (((stats.max - stats.min) / stats.max) * 100).toFixed(1);
+        return (((stats.max - stats.min) / stats.max) * 100).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     }, [stats.min, stats.max]);
 
     // Generar el path del anillo de calor (Heatmap Ring)
@@ -129,7 +141,7 @@ export default function PriceClock({ pricesArray, currentHour, selectedHour, onH
                             const isCurrent = currentHour === i;
                             const hourData = pricesArray.find(p => p.hourNum === i);
                             const hourTramo = hourData ? getPriceTramo(hourData.price, stats.avg).tramo : null;
-                            const hourLabel = `${String(i).padStart(2, '0')}:00${hourData ? `, ${hourData.price.toFixed(3)} €/kWh` : ''}${hourTramo ? `, ${hourTramo}` : ''}`;
+                            const hourLabel = `${String(i).padStart(2, '0')}:00${hourData ? `, ${formatPrice(hourData.price)} €/kWh` : ''}${hourTramo ? `, ${hourTramo}` : ''}`;
 
                             return (
                                 <button
@@ -169,8 +181,8 @@ export default function PriceClock({ pricesArray, currentHour, selectedHour, onH
                             <span className="text-xl font-black text-primary">:00</span>
                         </div>
                         <div className="mt-4 flex flex-col items-center">
-                            <span className={`text-xl font-900 leading-none ${getPriceTailwindColor(activeItem.price)}`}>
-                                {activeItem.price.toFixed(4)}
+                            <span className={`text-xl font-900 leading-none tabular-nums ${getPriceTailwindColor(activeItem.price)}`}>
+                                {formatPrice(activeItem.price)}
                             </span>
                             <span className="text-[11px] font-black text-text-secondary uppercase mt-1">€/kWh</span>
                         </div>
@@ -200,40 +212,40 @@ export default function PriceClock({ pricesArray, currentHour, selectedHour, onH
 
             {/* Bloque Derecho: Análisis y Gráfico de Tendencia */}
             <div className="flex flex-col gap-6">
-                <div className="premium-card p-8 md:p-10 flex-1 flex flex-col bg-slate-900 text-white relative overflow-hidden border border-white/10 shadow-3xl group">
-                    <div className="absolute top-0 right-0 p-4 md:p-8 opacity-5">
-                        <Zap className="w-20 h-20 md:w-40 md:h-40 rotate-12" />
+                <div className="premium-card p-6 sm:p-8 md:p-10 flex-1 flex flex-col bg-slate-900 text-white relative overflow-hidden border border-white/10 shadow-3xl group">
+                    <div className="absolute bottom-4 right-4 opacity-5 pointer-events-none">
+                        <Zap className="w-24 h-24 md:w-40 md:h-40 rotate-12" />
                     </div>
 
-                    <div className="relative z-10 space-y-8 flex-1">
-                        <div className="flex justify-between items-center">
-                            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 rounded-xl text-primary text-[11px] font-black uppercase tracking-widest border border-white/5">
-                                <Zap className="w-3 h-3" /> Análisis de Energía
+                    <div className="relative z-10 space-y-6 sm:space-y-8 flex-1">
+                        <div className="flex flex-wrap justify-between items-center gap-2">
+                            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 rounded-xl text-[#2DD4BF] text-[11px] font-black uppercase tracking-wider border border-white/10 whitespace-nowrap">
+                                <Zap className="w-3.5 h-3.5 shrink-0" /> Análisis de Energía
                             </div>
                             {activeTramo.isCheap ? (
-                                <div className="text-emerald-400 flex items-center gap-1">
-                                    <ShieldCheck size={20} />
+                                <div className="text-emerald-400 inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <ShieldCheck size={18} className="shrink-0" />
                                     <span className="text-[11px] font-black uppercase">¡Ahorra ahora!</span>
                                 </div>
                             ) : activeTramo.isExpensive ? (
-                                <div className="text-rose-400 flex items-center gap-1">
-                                    <ZapOff size={20} />
+                                <div className="text-rose-400 inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <ZapOff size={18} className="shrink-0" />
                                     <span className="text-[11px] font-black uppercase">Carga Elevada</span>
                                 </div>
                             ) : (
-                                <div className="text-slate-400 flex items-center gap-1">
-                                    <Zap size={20} />
+                                <div className="text-amber-300 inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <Zap size={18} className="shrink-0" />
                                     <span className="text-[11px] font-black uppercase">Precio Normal</span>
                                 </div>
                             )}
                         </div>
 
-                        <div className="space-y-6">
+                        <div className="space-y-5 sm:space-y-6">
                             <div className="flex items-baseline gap-2">
-                                <span className={`text-6xl md:text-8xl font-900 tracking-tighter transition-colors duration-500 ${getPriceTailwindColor(activeItem.price)}`}>
-                                    {activeItem.price.toFixed(4)}
+                                <span className={`text-5xl sm:text-6xl md:text-8xl font-900 tracking-tighter tabular-nums transition-colors duration-500 ${getDarkCardPriceColor()}`}>
+                                    {formatPrice(activeItem.price)}
                                 </span>
-                                <span className="text-xl md:text-2xl font-bold text-slate-400">€/kWh</span>
+                                <span className="text-lg sm:text-xl md:text-2xl font-bold text-slate-300">€/kWh</span>
                             </div>
 
                             <p className="text-sm font-medium text-slate-300 leading-relaxed max-w-sm">
@@ -241,16 +253,16 @@ export default function PriceClock({ pricesArray, currentHour, selectedHour, onH
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4 pt-8 border-t border-white/5">
-                            <div className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-1 group/item hover:border-primary/50 transition-colors">
-                                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Variación vs Media</p>
-                                <p className={`text-2xl font-black ${activeTramo.isCheap ? 'text-emerald-400' : activeTramo.isExpensive ? 'text-rose-400' : 'text-amber-400'}`}>
+                        <div className="grid grid-cols-2 gap-3 sm:gap-4 pt-6 sm:pt-8 border-t border-white/10">
+                            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1 group/item hover:border-[#2DD4BF]/50 transition-colors">
+                                <p className="text-[11px] font-black text-slate-300 uppercase tracking-wider">Variación vs Media</p>
+                                <p className={`text-2xl font-black tabular-nums ${activeTramo.isCheap ? 'text-emerald-400' : activeTramo.isExpensive ? 'text-rose-400' : 'text-amber-400'}`}>
                                     {activeItem.price > stats.avg ? '+' : ''}
-                                    {(((activeItem.price - stats.avg) / stats.avg) * 100).toFixed(1)}%
+                                    {formatPct(((activeItem.price - stats.avg) / stats.avg) * 100)}%
                                 </p>
                             </div>
-                            <div className="p-5 rounded-2xl bg-white/5 border border-white/5 space-y-1 group/item hover:border-primary/50 transition-colors">
-                                <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Impacto Factura</p>
+                            <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 space-y-1 group/item hover:border-[#2DD4BF]/50 transition-colors">
+                                <p className="text-[11px] font-black text-slate-300 uppercase tracking-wider">Impacto Factura</p>
                                 <p className="text-2xl font-black text-white">
                                     {activeTramo.isCheap ? 'Ahorro' : activeTramo.isExpensive ? 'Elevado' : 'Normal'}
                                 </p>

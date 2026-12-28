@@ -42,13 +42,17 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
         const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
 
         return (
-            <div className="flex items-center gap-0.5 text-warning">
+            <div
+                role="img"
+                aria-label={`Valoración: ${rating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sobre 5`}
+                className="flex items-center gap-0.5 text-warning"
+            >
                 {[...Array(fullStars)].map((_, i) => (
-                    <Star key={`f-${i}`} size={14} className="fill-current" />
+                    <Star key={`f-${i}`} size={14} className="fill-current" aria-hidden="true" />
                 ))}
-                {hasHalfStar && <StarHalf size={14} className="fill-current" />}
+                {hasHalfStar && <StarHalf size={14} className="fill-current" aria-hidden="true" />}
                 {[...Array(emptyStars)].map((_, i) => (
-                    <Star key={`e-${i}`} size={14} />
+                    <Star key={`e-${i}`} size={14} aria-hidden="true" />
                 ))}
             </div>
         );
@@ -89,7 +93,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
         <>
             <Navbar />
             <JsonLd data={breadcrumbSchema} />
-            <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-24">
+            <main className="min-h-screen bg-background pt-32 pb-24">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumbs */}
                     <nav className="mb-6" aria-label="Breadcrumb">
@@ -109,7 +113,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                     <div className="mb-8">
                         <Link href="/companias" className="inline-flex items-center gap-2 text-primary text-[11px] font-black uppercase tracking-widest hover:gap-3 transition-all">
                             <ArrowLeft className="w-4 h-4" />
-                            ← Volver al listado
+                            Volver al listado
                         </Link>
                     </div>
 
@@ -142,13 +146,13 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                             <span className="text-slate-300">·</span>
                                         </>
                                     )}
-                                    <span className="text-[12px] font-bold text-primary">
-                                        Desde {provider.minPrice.toFixed(4)} €/kWh
+                                    <span className="text-[12px] font-bold text-primary tabular-nums">
+                                        Desde {provider.minPrice.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/kWh
                                     </span>
                                 </div>
                             </div>
                             <div className="flex flex-col items-center justify-center md:pl-12 md:border-l md:border-border min-w-[160px]">
-                                <div className="text-5xl font-900 text-text-primary mb-3 leading-none">{provider.rating}</div>
+                                <div className="text-5xl font-900 text-text-primary mb-3 leading-none tabular-nums">{provider.rating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</div>
                                 {provider.trustpilotReviewCount ? (
                                     provider.trustpilotUrl ? (
                                         <a
@@ -228,7 +232,10 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                             <div className="space-y-2">
                                 <h2 className="text-3xl md:text-4xl font-900 text-text-primary tracking-tight">Tarifas Disponibles</h2>
-                                <p className="text-text-secondary font-medium italic">Selección recomendada para hoy</p>
+                                <p className="text-xs font-medium text-text-muted flex items-center gap-1.5">
+                                    <Info size={14} className="text-primary shrink-0" aria-hidden="true" />
+                                    <span>Estimación orientativa para 3,45 kW y 250 kWh/mes · Con impuestos (IEE + IVA)</span>
+                                </p>
                             </div>
                             <Link
                                 href={`/tarifas?company=${encodeURIComponent(provider.name)}`}
@@ -259,7 +266,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                         <h3 className="text-xl font-900 text-text-primary tracking-tight">{tariff.name}</h3>
                                                     </div>
                                                     <div className="flex items-center gap-4">
-                                                        <span className="text-[13px] font-700 text-primary">≈ {monthlyEstimation.toFixed(0)}€/mes</span>
+                                                        <span className="text-[13px] font-700 text-primary tabular-nums">≈ {monthlyEstimation.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/mes</span>
                                                         <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-black uppercase tracking-widest">
                                                             {tariff.type}
                                                         </span>
@@ -283,13 +290,13 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                                     ].map((item, idx) => (
                                                                         <div key={idx} className="space-y-1">
                                                                             <span className="block text-[11px] font-black text-text-secondary uppercase">{item.l}</span>
-                                                                            <span className={`text-xl font-900 ${item.c}`}>{item.v.toFixed(4)}</span>
+                                                                            <span className={`text-xl font-900 tabular-nums ${item.c}`}>{item.v.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>
                                                                         </div>
                                                                     ))}
                                                                 </div>
                                                             ) : (
                                                                 <div className="flex items-baseline gap-2">
-                                                                    <span className="text-4xl font-900 text-text-primary">{(tariff.e1_kwh ?? 0).toFixed(4)}</span>
+                                                                    <span className="text-4xl font-900 text-text-primary tabular-nums">{(tariff.e1_kwh ?? 0).toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>
                                                                 </div>
                                                             )}
                                                         </div>
@@ -297,16 +304,16 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                         <div className="space-y-6 lg:border-l lg:border-border lg:pl-16">
                                                             <div className="flex items-center gap-2.5">
                                                                 <span className="text-xl">🔌</span>
-                                                                <span className="text-[11px] font-black text-text-secondary uppercase tracking-widest">Potencia (€/kW/día)</span>
+                                                                <span className="text-[11px] font-black text-text-secondary uppercase tracking-widest">Potencia (€/kW·día)</span>
                                                             </div>
                                                             <div className="grid grid-cols-2 gap-4">
                                                                 <div className="space-y-1">
                                                                     <span className="block text-[11px] font-black text-text-secondary uppercase">Punta</span>
-                                                                    <span className="text-xl font-900 text-text-primary">{tariff.p1_kw_day.toFixed(4)}</span>
+                                                                    <span className="text-xl font-900 text-text-primary tabular-nums">{tariff.p1_kw_day.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>
                                                                 </div>
                                                                 <div className="space-y-1">
                                                                     <span className="block text-[11px] font-black text-text-secondary uppercase">Valle</span>
-                                                                    <span className="text-xl font-900 text-text-primary">{tariff.p2_kw_day.toFixed(4)}</span>
+                                                                    <span className="text-xl font-900 text-text-primary tabular-nums">{tariff.p2_kw_day.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -319,7 +326,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                                         >
                                                             Optimizar mi ahorro
                                                         </Link>
-                                                        <p className="text-[11px] text-center text-text-secondary font-bold uppercase">Sin permanencia · Actualizado</p>
+                                                        <p className="text-[11px] text-center text-text-secondary font-bold uppercase">{tariff.permanence ? "Con permanencia" : "Sin permanencia"} · Actualizado</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -357,7 +364,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                             <span className="text-primary/60">{row.icon}</span>
                                             {row.label}
                                         </div>
-                                        <span className="text-sm font-black text-slate-900 dark:text-white">{row.score.toFixed(1)}/5.0</span>
+                                        <span className="text-sm font-black text-slate-900 dark:text-white tabular-nums">{row.score.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}/5,0</span>
                                     </div>
                                     <div className="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                                         <div
@@ -392,10 +399,10 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                                     <h4 className="text-lg font-800 text-text-primary mb-2">{sim.name}</h4>
                                     <div className="flex items-center gap-2 mb-4">
                                         {renderStars(sim.rating)}
-                                        <span className="text-xs font-bold text-text-secondary">{sim.rating}</span>
+                                        <span className="text-xs font-bold text-text-secondary tabular-nums">{sim.rating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
                                     </div>
                                     <div className="flex items-center justify-between pt-4 border-t border-slate-50 dark:border-slate-800">
-                                        <span className="text-[11px] font-bold text-primary">Desde {sim.minPrice.toFixed(3)} €</span>
+                                        <span className="text-[11px] font-bold text-primary tabular-nums">Desde {sim.minPrice.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/kWh</span>
                                         <span className="text-[11px] font-black uppercase tracking-widest text-text-secondary inline-flex items-center gap-1 group-hover:text-primary transition-colors">
                                             Análisis
                                             <ChevronRight size={12} />

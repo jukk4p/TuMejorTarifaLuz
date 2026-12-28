@@ -48,13 +48,17 @@ export default function CompaniasClient() {
         const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
 
         return (
-            <div className="flex items-center gap-0.5 text-warning">
+            <div
+                role="img"
+                aria-label={`Valoración: ${rating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} sobre 5`}
+                className="flex items-center gap-0.5 text-warning"
+            >
                 {[...Array(fullStars)].map((_, i) => (
-                    <Star key={`f-${i}`} size={14} className="fill-current" />
+                    <Star key={`f-${i}`} size={14} className="fill-current" aria-hidden="true" />
                 ))}
-                {hasHalfStar && <StarHalf size={14} className="fill-current" />}
+                {hasHalfStar && <StarHalf size={14} className="fill-current" aria-hidden="true" />}
                 {[...Array(emptyStars)].map((_, i) => (
-                    <Star key={`e-${i}`} size={14} />
+                    <Star key={`e-${i}`} size={14} aria-hidden="true" />
                 ))}
             </div>
         );
@@ -69,7 +73,7 @@ export default function CompaniasClient() {
         <>
             <Navbar />
             <JsonLd data={breadcrumbSchema} />
-            <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-24">
+            <main className="min-h-screen bg-background pt-32 pb-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumbs View */}
                     <nav className="mb-8 flex" aria-label="Breadcrumb">
@@ -180,7 +184,7 @@ export default function CompaniasClient() {
                                     <div className="flex flex-col items-end">
                                         <div className="flex items-center gap-1.5 mb-1">
                                             {renderStars(provider.rating)}
-                                            <span className="font-700 text-lg text-text-primary ml-1">{provider.rating}</span>
+                                            <span className="font-700 text-lg text-text-primary ml-1 tabular-nums">{provider.rating.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
                                         </div>
                                         <span className="text-[11px] uppercase font-bold text-text-secondary tracking-widest">Puntuación</span>
                                     </div>
@@ -221,8 +225,8 @@ export default function CompaniasClient() {
                                 </div>
 
                                 <div className="mb-8">
-                                    <span className="text-[12px] font-600 text-primary bg-primary/5 px-3 py-1 rounded-full">
-                                        Desde {provider.minPrice.toFixed(3)} €/kWh
+                                    <span className="text-[12px] font-600 text-primary bg-primary/5 px-3 py-1 rounded-full tabular-nums">
+                                        Desde {provider.minPrice.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} €/kWh
                                     </span>
                                 </div>
 
