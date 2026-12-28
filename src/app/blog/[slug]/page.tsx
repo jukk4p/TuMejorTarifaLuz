@@ -92,10 +92,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     }))
                 }} />
             )}
-            <main className="min-h-screen bg-white dark:bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-32 pb-20">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumbs */}
-                    <nav className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-8">
+                    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[11px] font-bold text-text-muted uppercase tracking-wider mb-8">
                         <Link href="/" className="hover:text-primary transition-colors">Inicio</Link>
                         <ChevronRight size={10} />
                         <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
@@ -108,15 +108,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         <div className="flex flex-wrap items-center gap-4 mb-6">
                             <Link 
                                 href="/blog" 
-                                className="bg-primary text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-[0.15em] hover:bg-primary-hover transition-colors shadow-lg shadow-primary/10"
+                                className="bg-primary text-white text-[11px] font-bold px-4 py-1.5 rounded-full uppercase tracking-wider hover:bg-primary-hover transition-colors shadow-lg shadow-primary/10"
                             >
                                 {post.category}
                             </Link>
-                            <span className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-text-muted uppercase tracking-wider">
                                 <Clock size={12} />
                                 {post.readTime}
                             </span>
-                            <span className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                            <span className="flex items-center gap-1.5 text-[11px] font-bold text-text-muted uppercase tracking-wider">
                                 <Calendar size={12} />
                                 Última actualización: {new Date(post.dateUpdated || post.date).toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' })}
                             </span>
@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             </div>
                             <div>
                                 <p className="text-sm font-900 text-text-primary">{post.author.name}</p>
-                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider">
                                     Especialista en Ahorro Energético
                                 </p>
                             </div>
@@ -169,7 +169,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     />
 
                     {/* Author Bio Section */}
-                    <div className="mt-20 p-10 bg-surface/50 rounded-[2.5rem] border border-border flex flex-col md:flex-row items-center gap-8 text-center md:text-left shadow-sm">
+                    <div className="mt-20 p-6 sm:p-10 bg-surface rounded-[2.5rem] border border-border flex flex-col md:flex-row items-center gap-8 text-center md:text-left shadow-sm">
                         <div className="w-24 h-24 rounded-3xl bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden shadow-2xl shrink-0">
                             {post.author.avatar ? (
                                 <Image src={post.author.avatar} alt={post.author.name} width={96} height={96} className="object-cover" />
@@ -183,19 +183,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 {post.author.description}
                             </p>
                             <div className="flex items-center justify-center md:justify-start gap-4 pt-2">
-                                <Link href="/sobre-nosotros" className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline">Saber más sobre nosotros</Link>
+                                <Link href="/sobre-nosotros" className="text-[11px] font-bold uppercase tracking-wider text-primary hover:underline">Saber más sobre nosotros</Link>
                             </div>
                         </div>
                     </div>
 
                     {/* Share Section */}
                     <div className="mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-6">
-                        <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">¿Te ha resultado útil? Compártelo:</p>
+                        <p className="text-xs font-bold uppercase tracking-wider text-text-muted">¿Te ha resultado útil? Compártelo:</p>
                         <div className="flex items-center gap-3">
                             <a
                                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://www.tumejortarifaluz.es/blog/${post.slug}`)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Compartir en Facebook"
                                 className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group"
                                 title="Compartir en Facebook"
                             >
@@ -207,6 +208,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://www.tumejortarifaluz.es/blog/${post.slug}`)}&text=${encodeURIComponent(post.title)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Compartir en X"
                                 className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-black hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group"
                                 title="Compartir en X (Twitter)"
                             >
@@ -218,6 +220,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://www.tumejortarifaluz.es/blog/${post.slug}`)}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Compartir en LinkedIn"
                                 className="w-12 h-12 rounded-2xl bg-surface-2 flex items-center justify-center hover:bg-[#0A66C2] hover:text-white transition-all text-slate-500 dark:text-slate-300 shadow-sm border border-border group"
                                 title="Compartir en LinkedIn"
                             >
@@ -234,7 +237,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <div className="mt-32">
                         <div className="flex items-end justify-between mb-10">
                             <div>
-                                <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-4">Sigue aprendiendo</p>
+                                <p className="text-[11px] font-bold text-primary uppercase tracking-[0.2em] mb-4">Sigue aprendiendo</p>
                                 <h2 className="text-3xl md:text-4xl font-900 text-text-primary tracking-tighter">Artículos relacionados</h2>
                             </div>
                             <Link href="/blog" className="hidden sm:flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary group">
@@ -254,14 +257,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                             className="object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
                                         <div className="absolute top-4 left-4">
-                                            <span className="bg-white/90 backdrop-blur-sm text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-widest text-slate-900">
+                                            <span className="bg-white/95 backdrop-blur-sm text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider text-slate-900">
                                                 {rPost.category}
                                             </span>
                                         </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <div className="flex items-center gap-2 text-[9px] font-bold text-slate-400 uppercase tracking-widest">
-                                            <Clock size={10} />
+                                        <div className="flex items-center gap-2 text-[11px] font-bold text-text-muted uppercase tracking-wider">
+                                            <Clock size={12} />
                                             {rPost.readTime}
                                         </div>
                                         <h3 className="text-lg font-900 text-text-primary group-hover:text-primary transition-colors leading-tight">

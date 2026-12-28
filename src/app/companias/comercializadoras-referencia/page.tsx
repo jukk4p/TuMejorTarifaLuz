@@ -59,7 +59,7 @@ const COR_COMPANIES = [
 
 export default function ComercializadorasReferenciaPage() {
     return (
-        <div className="bg-slate-50 dark:bg-[#0B1219]">
+        <div className="bg-background">
             <Navbar />
             <main className="pt-32 pb-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -140,9 +140,11 @@ export default function ComercializadorasReferenciaPage() {
                                     <div className="flex items-center gap-4">
                                         <h4 className="text-xl font-900 text-text-primary tracking-tight">PVPC - Mercado Regulado</h4>
                                     </div>
-                                    <div className="flex items-center gap-4">
-                                        <span className="text-[13px] font-700 text-primary">Media marzo 2026</span>
-                                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest">
+                                    <div className="flex flex-wrap items-center gap-4">
+                                        <Link href="/precio-luz-hoy" className="text-xs font-bold text-primary hover:underline">
+                                            Ver precio PVPC hoy →
+                                        </Link>
+                                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider">
                                             3 Periodos
                                         </span>
                                     </div>
@@ -153,18 +155,18 @@ export default function ComercializadorasReferenciaPage() {
                                         <div className="space-y-6">
                                             <div className="flex items-center gap-2.5">
                                                 <span className="text-xl">⚡</span>
-                                                <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Energía (€/kWh)</span>
+                                                <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Energía (€/kWh)</span>
                                             </div>
                                             
                                             <div className="grid grid-cols-3 gap-6">
                                                 {[
-                                                    { l: "Punta", v: 0.1709, c: "text-rose-500" },
-                                                    { l: "Llano", v: 0.1019, c: "text-warning" },
-                                                    { l: "Valle", v: 0.0839, c: "text-emerald-500" }
+                                                    { l: "Punta", v: 0.171, c: "text-rose-700 dark:text-rose-400" },
+                                                    { l: "Llano", v: 0.102, c: "text-amber-700 dark:text-amber-400" },
+                                                    { l: "Valle", v: 0.084, c: "text-emerald-700 dark:text-emerald-400" }
                                                 ].map((item, idx) => (
                                                     <div key={idx} className="space-y-1">
-                                                        <span className="block text-[9px] font-black text-slate-400 uppercase">{item.l}</span>
-                                                        <span className={`text-xl font-900 ${item.c}`}>{item.v.toFixed(4)}</span>
+                                                        <span className="block text-[11px] font-bold text-text-muted uppercase">{item.l}</span>
+                                                        <span className={`text-xl font-900 tabular-nums ${item.c}`}>{item.v.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}</span>
                                                     </div>
                                                 ))}
                                             </div>
@@ -173,16 +175,16 @@ export default function ComercializadorasReferenciaPage() {
                                         <div className="space-y-6 lg:border-l lg:border-border lg:pl-16">
                                             <div className="flex items-center gap-2.5">
                                                 <span className="text-xl">🔌</span>
-                                                <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Potencia (€/kW/día)</span>
+                                                <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Potencia (€/kW·día)</span>
                                             </div>
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="space-y-1">
-                                                    <span className="block text-[9px] font-black text-slate-400 uppercase">Punta</span>
-                                                    <span className="text-xl font-900 text-text-primary">0.0844</span>
+                                                    <span className="block text-[11px] font-bold text-text-muted uppercase">Punta</span>
+                                                    <span className="text-xl font-900 text-text-primary tabular-nums">0,084</span>
                                                 </div>
                                                 <div className="space-y-1">
-                                                    <span className="block text-[9px] font-black text-slate-400 uppercase">Valle</span>
-                                                    <span className="text-xl font-900 text-text-primary">0.0020</span>
+                                                    <span className="block text-[11px] font-bold text-text-muted uppercase">Valle</span>
+                                                    <span className="text-xl font-900 text-text-primary tabular-nums">0,002</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -195,7 +197,7 @@ export default function ComercializadorasReferenciaPage() {
                                         >
                                             Optimizar mi ahorro
                                         </Link>
-                                        <p className="text-[10px] text-center text-slate-400 font-bold uppercase">Sin permanencia · Variable</p>
+                                        <p className="text-[11px] text-center text-text-muted font-bold uppercase">Sin permanencia · Variable · Sin impuestos</p>
                                     </div>
                                 </div>
                             </div>
@@ -219,7 +221,13 @@ export default function ComercializadorasReferenciaPage() {
                                                 className="max-h-full max-w-full object-contain"
                                             />
                                         </div>
-                                        <a href={company.website} target="_blank" rel="noopener noreferrer" className="p-2 text-slate-400 hover:text-primary transition-colors">
+                                        <a
+                                            href={company.website}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Visitar web oficial de ${company.name}`}
+                                            className="p-2 text-text-muted hover:text-primary transition-colors"
+                                        >
                                             <ExternalLink className="w-5 h-5" />
                                         </a>
                                     </div>
@@ -231,7 +239,7 @@ export default function ComercializadorasReferenciaPage() {
                                         {company.description}
                                     </p>
                                     <div className="mt-8 pt-6 border-t border-border flex justify-between items-center">
-                                        <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Mercado Regulado</span>
+                                        <span className="text-xs font-bold text-text-muted uppercase tracking-wider">Mercado Regulado</span>
                                         <a 
                                             href={company.website} 
                                             target="_blank" 

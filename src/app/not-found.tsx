@@ -22,9 +22,9 @@ export default function NotFound() {
     return (
         <>
             <Navbar />
-            <main className="min-h-screen bg-white dark:bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-32 pb-20">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <p className="text-[10px] font-black text-primary uppercase tracking-[0.3em] mb-4">Error 404</p>
+                    <p className="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-4">Error 404</p>
                     <h1 className="text-3xl md:text-5xl font-900 text-text-primary mb-6 leading-[1.15] tracking-tight">
                         Esta página no existe
                     </h1>
@@ -38,7 +38,7 @@ export default function NotFound() {
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className="group p-6 bg-surface/50 rounded-3xl border border-border hover:border-primary transition-colors"
+                                className="group p-6 bg-surface shadow-sm rounded-3xl border border-border hover:border-primary transition-colors"
                             >
                                 <div className="flex items-center justify-between gap-4 mb-2">
                                     <h2 className="text-lg font-900 text-text-primary group-hover:text-primary transition-colors">

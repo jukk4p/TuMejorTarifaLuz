@@ -14,12 +14,12 @@ export default function Privacidad() {
     return (
         <>
             <Navbar />
-            <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-32 pb-20">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="premium-card p-12 md:p-16 bg-surface shadow-xl border border-border space-y-12">
+                    <div className="premium-card p-6 sm:p-10 md:p-16 bg-surface shadow-xl border border-border space-y-12">
                         <div className="text-center space-y-4">
-                            <h1 className="text-4xl font-800 text-text-primary uppercase tracking-tight">Política de Privacidad</h1>
-                            <p className="text-slate-500 uppercase tracking-widest text-[10px] font-bold">Última actualización: Marzo 2026</p>
+                            <h1 className="text-3xl sm:text-4xl font-800 text-text-primary tracking-tight">Política de Privacidad</h1>
+                            <p className="text-text-muted uppercase tracking-wider text-xs font-bold">Última actualización: Marzo 2026</p>
                         </div>
 
                         <nav aria-label="Índice de secciones" className="max-w-[70ch] mx-auto p-6 bg-surface-2/50 border border-border rounded-2xl">
@@ -60,7 +60,7 @@ export default function Privacidad() {
 
                             <h2 id="derechos" className="text-xl font-bold mb-4 leading-snug scroll-mt-32">4. Derechos de los Usuarios</h2>
                             <p className="mb-8">
-                                De acuerdo con el RGPD, tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. Puedes ejercer estos derechos enviando un correo a contacto@tumejortarifaluz.es adjuntando una copia de tu documento de identidad.
+                                De acuerdo con el RGPD, tienes derecho de acceso, rectificación, supresión, limitación del tratamiento, portabilidad y oposición. Puedes ejercer estos derechos enviando un correo a <a href="mailto:contacto@tumejortarifaluz.es" className="text-primary font-semibold hover:underline">contacto@tumejortarifaluz.es</a> adjuntando una copia de tu documento de identidad.
                             </p>
 
                             <h2 id="seguridad" className="text-xl font-bold mb-4 leading-snug scroll-mt-32">5. Seguridad de la Información</h2>
