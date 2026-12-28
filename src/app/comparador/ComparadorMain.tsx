@@ -2216,20 +2216,21 @@ export default function ComparadorMain() {
                                         </div>
                                         <div className="flex flex-col justify-center min-w-0 items-center md:items-start">
                                             <p className="text-[11px] font-bold text-text-muted uppercase tracking-[0.14em] mb-1">Análisis de resultados</p>
-                                            <h2 className="text-lg sm:text-2xl font-black text-text-primary tracking-tight leading-none truncate md:whitespace-nowrap">
-                                                Ahorro Estimado: <span className="text-savings-text tracking-tighter tabular-nums">{results[0] ? Math.max(0, ((input.current_bill_total || 0) - (results[0].total)) * 12).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "0,00"}<span className="text-xs ml-1.5 opacity-90 font-bold">€ / año</span></span>
+                                            <h2 className="text-lg sm:text-2xl font-black text-text-primary tracking-tight leading-snug flex flex-wrap items-baseline justify-center md:justify-start gap-x-2 gap-y-0.5">
+                                                <span>Ahorro Estimado:</span>
+                                                <span className="text-savings-text tracking-tighter tabular-nums whitespace-nowrap">{results[0] ? Math.max(0, ((input.current_bill_total || 0) - (results[0].total)) * 12).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "0,00"}<span className="text-xs ml-1 opacity-90 font-bold tracking-normal">€/año</span></span>
                                             </h2>
                                         </div>
                                     </div>
 
                                     {/* Actions row */}
-                                    <div className="flex items-center justify-center gap-3">
+                                    <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full">
                                         <button
                                             onClick={() => {
                                                 try { sessionStorage.removeItem(COMPARADOR_SESSION_KEY); } catch { /* noop */ }
                                                 setStep("input");
                                             }}
-                                            className="flex items-center justify-center gap-2 text-text-secondary px-5 py-2.5 rounded-full border border-border/70 hover:border-text-secondary/30 hover:bg-slate-50 dark:hover:bg-surface-2 transition-all duration-300 active:scale-95"
+                                            className="w-full sm:w-auto flex items-center justify-center gap-2 text-text-secondary px-5 py-2.5 rounded-full border border-border/70 hover:border-text-secondary/30 hover:bg-slate-50 dark:hover:bg-surface-2 transition-all duration-300 active:scale-95"
                                         >
                                             <History className="w-4 h-4 opacity-70" />
                                             <span className="text-sm font-semibold whitespace-nowrap">Nueva Comparativa</span>
@@ -2237,7 +2238,7 @@ export default function ComparadorMain() {
                                         <button
                                             onClick={saveBill}
                                             disabled={isProcessing || results.length === 0}
-                                            className="flex items-center justify-center gap-2 bg-primary text-white px-6 py-2.5 rounded-full shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary/90 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
+                                            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-primary text-white px-6 py-2.5 rounded-full shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 hover:bg-primary/90 transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
                                         >
                                             <Save className="w-4 h-4" />
                                             <span className="text-sm font-semibold whitespace-nowrap">{isProcessing ? "Guardando..." : "Guardar Análisis"}</span>
@@ -2258,10 +2259,10 @@ export default function ComparadorMain() {
                                                 <FileText className="w-5 h-5 text-primary" />
                                             </div>
                                             <p className="text-xs font-bold uppercase tracking-wider text-text-muted mb-1">Nuevo coste mensual</p>
-                                            <p className="text-4xl font-900 text-text-primary tracking-tighter tabular-nums mb-3">
+                                            <p className="text-4xl font-900 text-text-primary tracking-tighter tabular-nums leading-none mb-3">
                                                 {results[0] ? `${results[0].total.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : "---"}
                                             </p>
-                                            <div className="flex items-center justify-center gap-1.5 text-savings-text bg-savings-bg px-3.5 py-1.5 rounded-full border border-savings-border whitespace-nowrap">
+                                            <div className="min-h-[30px] flex items-center justify-center gap-1.5 text-savings-text bg-savings-bg px-3.5 py-1.5 rounded-full border border-savings-border whitespace-nowrap">
                                                 <TrendingDown className="w-3.5 h-3.5 shrink-0" />
                                                 <span className="text-[11px] font-bold tracking-normal leading-none">
                                                     {results[0] ? `Ahorras ${Math.abs((input.current_bill_total || 0) - results[0].total).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/mes` : "Sin datos"}
@@ -2290,10 +2291,10 @@ export default function ComparadorMain() {
                                                 <Calendar className="w-5 h-5 text-accent" />
                                             </div>
                                             <p className="text-xs font-bold uppercase tracking-wider text-text-muted mb-1">Nuevo coste anual</p>
-                                            <p className="text-4xl font-900 text-text-primary tracking-tighter tabular-nums mb-3">
+                                            <p className="text-4xl font-900 text-text-primary tracking-tighter tabular-nums leading-none mb-3">
                                                 {results[0] ? `${(results[0].total * 12).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : "---"}
                                             </p>
-                                            <div className="flex items-center justify-center gap-1.5 text-savings-text bg-savings-bg px-3.5 py-1.5 rounded-full border border-savings-border whitespace-nowrap">
+                                            <div className="min-h-[30px] flex items-center justify-center gap-1.5 text-savings-text bg-savings-bg px-3.5 py-1.5 rounded-full border border-savings-border whitespace-nowrap">
                                                 <TrendingDown className="w-3.5 h-3.5 shrink-0" />
                                                 <span className="text-[11px] font-bold tracking-normal leading-none">
                                                     {results[0] ? `Ahorras ${Math.abs(((input.current_bill_total || 0) - results[0].total) * 12).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/año` : "Sin datos"}
@@ -2318,8 +2319,7 @@ export default function ComparadorMain() {
                                     >
                                         <div className={`absolute -top-10 -right-10 w-40 h-40 bg-[radial-gradient(circle,var(--tw-gradient-stops))] rounded-full blur-2xl opacity-70 transition-opacity duration-500 group-hover:opacity-100 ${results[0]?.tariff.type === '3 Periodos' ? 'from-primary/10 via-primary/0 to-transparent' : 'from-orange-500/10 via-orange-500/0 to-transparent'}`}></div>
                                         <div className="relative z-10 flex flex-col items-center justify-center text-center h-full transition-all duration-300">
-                                            <span className={`text-[11px] font-bold uppercase tracking-wider mb-2 ${results[0]?.tariff.type === '3 Periodos' ? 'text-primary' : 'text-orange-700 dark:text-orange-400'}`}>Mejor tarifa</span>
-                                            <div className={`w-20 h-20 rounded-2xl shadow-sm ring-1 flex items-center justify-center mb-4 p-2 transition-transform group-hover:scale-110 ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/10 ring-primary/15' : 'bg-orange-500/10 ring-orange-500/15'}`}>
+                                            <div className={`h-12 min-w-[76px] max-w-[120px] px-3 py-1.5 rounded-2xl shadow-sm ring-1 flex items-center justify-center mb-3 transition-transform group-hover:scale-110 ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/10 ring-primary/15' : 'bg-orange-500/10 ring-orange-500/15'}`}>
                                                 {results[0] ? (
                                                     <img
                                                         src={getLogoPath(results[0].tariff.company, mounted && resolvedTheme === 'dark') || '/logos/COR.svg'}
@@ -2327,20 +2327,24 @@ export default function ComparadorMain() {
                                                         className="max-w-full max-h-full object-contain"
                                                     />
                                                 ) : (
-                                                    <Trophy className="w-6 h-6 text-orange-500" />
+                                                    <Trophy className="w-5 h-5 text-orange-500" />
                                                 )}
                                             </div>
-                                            <p className={`text-3xl font-900 mb-3 tracking-tight tabular-nums ${results[0]?.tariff.type === "3 Periodos" ? "text-primary" : "text-orange-700 dark:text-orange-400"}`}>
+                                            <p className={`text-xs font-bold uppercase tracking-wider mb-1 ${results[0]?.tariff.type === '3 Periodos' ? 'text-primary' : 'text-orange-700 dark:text-orange-400'}`}>Mejor tarifa</p>
+                                            <p className={`text-4xl font-900 tracking-tighter tabular-nums leading-none mb-3 flex items-baseline justify-center ${results[0]?.tariff.type === "3 Periodos" ? "text-primary" : "text-orange-700 dark:text-orange-400"}`}>
                                                 {results[0] ? (
                                                     <>
                                                         {results[0].tariff.e1_kwh.toLocaleString('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
-                                                        <span className="text-sm font-bold ml-1 text-text-muted">€/kWh</span>
+                                                        <span className="text-sm font-bold ml-1 text-text-muted tracking-normal">€/kWh</span>
                                                     </>
                                                 ) : "---"}
                                             </p>
-                                            <div className={`flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full border whitespace-nowrap overflow-hidden max-w-full ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/5 border-primary/10 text-primary' : 'bg-orange-500/5 border-orange-500/10 text-orange-700 dark:text-orange-400'}`}>
+                                            <div
+                                                title={results[0] ? `${results[0].tariff.company} · ${results[0].tariff.name}` : undefined}
+                                                className={`min-h-[30px] flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full border whitespace-nowrap overflow-hidden max-w-full ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/5 border-primary/10 text-primary' : 'bg-orange-500/5 border-orange-500/10 text-orange-700 dark:text-orange-400'}`}
+                                            >
                                                 <span className="text-[11px] font-bold uppercase tracking-wider leading-none truncate">
-                                                    {results[0] ? `${results[0].tariff.company} · ${results[0].tariff.name}` : "Sin datos"}
+                                                    {results[0] ? results[0].tariff.name : "Sin datos"}
                                                 </span>
                                             </div>
                                         </div>
