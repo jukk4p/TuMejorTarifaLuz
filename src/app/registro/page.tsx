@@ -49,8 +49,8 @@ export default function RegistroPage() {
             router.push("/mi-cuenta");
         } catch (err: any) {
              const errorMessage = err.code === 'auth/unauthorized-domain' 
-                ? "Dominio no autorizado. Añade 'tumejortarifaluz.es' en Firebase Console."
-                : `Error (${err.code}): Inténtalo de nuevo.`;
+                ? "No se pudo registrar con Google desde este dominio. Inténtalo con tu email o vuelve a probar más tarde."
+                : "No se pudo completar el registro con Google. Inténtalo de nuevo en unos momentos.";
             setError(errorMessage);
             console.error("Firebase Auth Error:", err.code, err.message);
         } finally {
@@ -176,15 +176,17 @@ export default function RegistroPage() {
                                             <div className="w-full border-t border-border"></div>
                                         </div>
                                         <div className="relative flex justify-center text-[11px] uppercase font-bold tracking-[0.2em]">
-                                            <span className="px-4 bg-surface text-text-subtle">O rellena tus datos</span>
+                                            <span className="px-4 bg-surface text-text-muted">O rellena tus datos</span>
                                         </div>
                                     </div>
 
                                     <form onSubmit={handleEmailRegister} className="space-y-5">
                                         <div className="space-y-2">
-                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Nombre Completo</label>
+                                            <label htmlFor="register-name" className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Nombre Completo</label>
                                             <input
+                                                id="register-name"
                                                 type="text"
+                                                autoComplete="name"
                                                 required
                                                 value={name}
                                                 onChange={(e) => setName(e.target.value)}
@@ -194,9 +196,11 @@ export default function RegistroPage() {
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
+                                            <label htmlFor="register-email" className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
                                             <input
+                                                id="register-email"
                                                 type="email"
+                                                autoComplete="email"
                                                 required
                                                 value={email}
                                                 onChange={(e) => setEmail(e.target.value)}
@@ -206,17 +210,19 @@ export default function RegistroPage() {
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Contraseña</label>
+                                            <label htmlFor="register-password" className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Contraseña</label>
                                             <div className="relative group">
                                                 <input
+                                                    id="register-password"
                                                     type={showPassword ? "text" : "password"}
                                                     required
                                                     minLength={6}
                                                     autoComplete="new-password"
+                                                    aria-describedby="register-password-help"
                                                     value={password}
                                                     onChange={(e) => setPassword(e.target.value)}
                                                     className="w-full h-14 bg-surface-2 border border-border rounded-2xl px-6 pr-12 text-sm font-bold focus:ring-4 focus:ring-primary/10 outline-none transition-all dark:text-white"
-                                                    placeholder="Mínimo 6 caracteres"
+                                                    placeholder="Crea una contraseña segura"
                                                 />
                                                 <button
                                                     type="button"
@@ -227,6 +233,7 @@ export default function RegistroPage() {
                                                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                                 </button>
                                             </div>
+                                            <p id="register-password-help" className="text-xs text-text-muted pl-1">Mínimo 6 caracteres.</p>
                                         </div>
 
                                         {error && (
@@ -248,7 +255,7 @@ export default function RegistroPage() {
                                             )}
                                         </button>
 
-                                        <p className="text-[11px] text-text-subtle text-center leading-relaxed">
+                                        <p className="text-[11px] text-text-muted text-center leading-relaxed">
                                             Al registrarte, aceptas nuestro{" "}
                                             <Link href="/legal/aviso-legal" className="text-primary font-bold hover:underline">Aviso Legal</Link>
                                             {" "}y nuestra{" "}
@@ -265,8 +272,8 @@ export default function RegistroPage() {
                                         </p>
                                     </div>
 
-                                    <div className="flex items-center justify-center gap-2 text-[11px] text-text-subtle font-bold uppercase tracking-widest">
-                                        <ShieldCheck className="w-3 h-3" />
+                                    <div className="flex items-center justify-center gap-2 text-[11px] text-text-muted font-bold uppercase tracking-wider">
+                                        <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                                         Nunca compartimos tus datos con terceros
                                     </div>
                                 </div>

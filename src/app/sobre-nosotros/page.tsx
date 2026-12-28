@@ -68,7 +68,7 @@ export default function SobreNosotros() {
         <>
             <JsonLd data={aboutSchema} />
             <Navbar />
-            <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-32 pb-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Hero Section */}
                     <div className="text-center max-w-3xl mx-auto mb-20 space-y-6">
@@ -123,16 +123,16 @@ export default function SobreNosotros() {
 
                     {/* Stats or Call to action */}
                     <div className="text-center space-y-10">
-                        <div className="flex flex-wrap items-center justify-center divide-x divide-border max-w-4xl mx-auto">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 md:divide-x md:divide-border max-w-4xl mx-auto">
                             {[
                                 { number: "25+", label: "Tarifas Activas" },
-                                { number: "14+", label: "Compañías" },
-                                { number: "180€", label: "Ahorro Mín. Anual" },
+                                { number: "17", label: "Comercializadoras" },
+                                { number: "180 €", label: "Ahorro Medio Anual" },
                                 { number: "100%", label: "Gratis" }
                             ].map((stat, i) => (
                                 <div key={i} className="space-y-1 px-6 py-2">
-                                    <p className="text-4xl font-900 text-primary">{stat.number}</p>
-                                    <p className="text-[11px] font-black text-slate-600 dark:text-slate-400 uppercase tracking-widest">{stat.label}</p>
+                                    <p className="text-4xl font-900 text-primary tabular-nums">{stat.number}</p>
+                                    <p className="text-[11px] font-black text-text-muted uppercase tracking-wider">{stat.label}</p>
                                 </div>
                             ))}
                         </div>

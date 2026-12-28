@@ -271,7 +271,7 @@ export default function ProfilePage() {
 
     if (authLoading || !user) {
         return (
-            <div className="min-h-screen bg-slate-50 dark:bg-background flex flex-col">
+            <div className="min-h-screen bg-background flex flex-col">
                 <Navbar />
                 <div className="flex-1 flex flex-col items-center justify-center gap-4">
                     <div className="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
@@ -282,7 +282,7 @@ export default function ProfilePage() {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-background transition-colors duration-300">
+        <div className="min-h-screen bg-background transition-colors duration-300">
             <Navbar />
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
@@ -312,12 +312,12 @@ export default function ProfilePage() {
                         <div className="grow text-center lg:text-left space-y-3 relative z-10">
                             <div className="space-y-0.5">
                                 <div className="flex flex-wrap justify-center lg:justify-start gap-1.5 mb-2">
-                                    <span className="px-2.5 py-0.5 bg-surface-2 text-text-secondary text-[8px] font-black uppercase tracking-widest rounded-full border border-border">
+                                    <span className="px-3 py-1 bg-surface-2 text-text-secondary text-[11px] font-bold uppercase tracking-wider rounded-full border border-border">
                                         Miembro desde {user.metadata?.creationTime ? new Date(user.metadata.creationTime).getFullYear() : new Date().getFullYear()}
                                     </span>
                                 </div>
                                 <h1 className="text-2xl sm:text-4xl font-900 tracking-tight dark:text-white leading-tight">
-                                    Hola, <span className="text-primary">{user.displayName || user.email?.split('@')[0]}</span>!
+                                    ¡Hola, <span className="text-primary">{user.displayName || user.email?.split('@')[0]}</span>!
                                 </h1>
                                 <p className="text-xs sm:text-sm text-text-secondary font-medium">{user.email}</p>
                             </div>
@@ -328,8 +328,8 @@ export default function ProfilePage() {
                                         <FileText size={14} />
                                     </div>
                                     <div className="text-left">
-                                        <p className="text-[12px] font-black text-text-primary leading-none">{savedBills.filter(b => b.isAiGenerated).length}</p>
-                                        <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Facturas</p>
+                                        <p className="text-xs font-black text-text-primary leading-none tabular-nums">{savedBills.filter(b => b.isAiGenerated).length}</p>
+                                        <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Facturas</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2.5 px-3 py-1.5 bg-white/50 dark:bg-slate-800/50 rounded-xl border border-border">
@@ -337,8 +337,8 @@ export default function ProfilePage() {
                                         <Layout size={14} />
                                     </div>
                                     <div className="text-left">
-                                        <p className="text-[12px] font-black text-text-primary leading-none">{savedBills.length}</p>
-                                        <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Estudios</p>
+                                        <p className="text-xs font-black text-text-primary leading-none tabular-nums">{savedBills.length}</p>
+                                        <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Estudios</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2.5 px-3 py-1.5 bg-white/50 dark:bg-slate-800/50 rounded-xl border border-border">
@@ -346,8 +346,8 @@ export default function ProfilePage() {
                                         <Star size={14} />
                                     </div>
                                     <div className="text-left">
-                                        <p className="text-[12px] font-black text-text-primary leading-none">{favoriteTariffs.length}</p>
-                                        <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Favoritos</p>
+                                        <p className="text-xs font-black text-text-primary leading-none tabular-nums">{favoriteTariffs.length}</p>
+                                        <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Favoritos</p>
                                     </div>
                                 </div>
                             </div>
@@ -358,7 +358,7 @@ export default function ProfilePage() {
                             {isAdmin && (
                                 <button
                                     onClick={() => router.push("/admin/dashboard")}
-                                    className="w-full lg:w-auto overflow-hidden relative group/admin h-12 px-7 rounded-[1.25rem] bg-primary text-white text-[10px] font-900 uppercase tracking-[0.2em] transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/20"
+                                    className="w-full lg:w-auto overflow-hidden relative group/admin h-12 px-7 rounded-[1.25rem] bg-primary text-white text-[11px] font-900 uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/20"
                                 >
                                     <span className="relative z-10 flex items-center justify-center gap-2.5">
                                         <ShieldAlert size={16} />
@@ -369,7 +369,7 @@ export default function ProfilePage() {
                             )}
                             <button
                                 onClick={() => setIsEditModalOpen(true)}
-                                className="w-full lg:w-auto h-12 px-7 rounded-[1.25rem] bg-white/60 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/60 dark:border-white/5 text-slate-900 dark:text-white text-[10px] font-900 uppercase tracking-[0.2em] transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:border-primary/30 active:scale-95 group/btn"
+                                className="w-full lg:w-auto h-12 px-7 rounded-[1.25rem] bg-white/60 dark:bg-slate-900/40 backdrop-blur-md border border-slate-200/60 dark:border-white/5 text-slate-900 dark:text-white text-[11px] font-900 uppercase tracking-wider transition-all hover:bg-white dark:hover:bg-slate-800 hover:shadow-xl hover:shadow-primary/5 hover:border-primary/30 active:scale-95 group/btn"
                             >
                                 <span className="flex items-center justify-center gap-2.5">
                                     <Settings size={16} className="text-primary group-hover/btn:rotate-90 transition-transform duration-500" />
@@ -385,17 +385,23 @@ export default function ProfilePage() {
                     {/* Vista Desktop: Tabs Horizontales - Subtle Pro Edition */}
                     <div className="hidden lg:block relative">
                         <div className="absolute inset-0 bg-primary/5 blur-3xl rounded-full opacity-50 pointer-events-none"></div>
-                        <div className="relative flex bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-1.5 rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 dark:border-white/5 w-fit mx-auto lg:mx-0">
+                        <div
+                            role="tablist"
+                            aria-label="Secciones de mi cuenta"
+                            className="relative flex bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl p-1.5 rounded-[2rem] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/60 dark:border-white/5 w-fit mx-auto lg:mx-0"
+                        >
                             {(["facturas", "comparativas", "favoritos"] as Tab[]).map((tab) => {
                                 const Icon = tab === "facturas" ? FileText : tab === "comparativas" ? Layout : Star;
                                 const isActive = activeTab === tab;
                                 return (
                                     <button
                                         key={tab}
+                                        role="tab"
+                                        aria-selected={isActive}
                                         onClick={() => setActiveTab(tab)}
-                                        className={`group relative flex items-center gap-2.5 px-8 py-3 rounded-[1.5rem] text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500 overflow-hidden ${isActive
+                                        className={`group relative flex items-center gap-2.5 px-8 py-3 rounded-[1.5rem] text-[11px] font-black uppercase tracking-wider transition-all duration-500 overflow-hidden ${isActive
                                             ? "text-white scale-[1.02]"
-                                            : "text-slate-400 hover:text-primary"
+                                            : "text-text-muted hover:text-primary"
                                             }`}
                                     >
                                         {/* Background hover/active logic */}
@@ -424,8 +430,8 @@ export default function ProfilePage() {
                                     {activeTab === "facturas" ? <FileText size={18} /> : activeTab === "comparativas" ? <Layout size={18} /> : <Star size={18} />}
                                 </div>
                                 <div className="text-left">
-                                    <p className="text-[9px] font-black text-slate-400 uppercase tracking-[0.15em] mb-0.5">Sección Actual</p>
-                                    <h4 className="text-xs font-900 dark:text-white uppercase tracking-widest">{activeTab}</h4>
+                                    <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-0.5">Sección Actual</p>
+                                    <h4 className="text-xs font-900 dark:text-white uppercase tracking-wider">{activeTab}</h4>
                                 </div>
                             </div>
                             <div className={`w-7 h-7 rounded-full bg-surface-2 flex items-center justify-center transition-transform duration-500 ${isMobileMenuOpen ? 'rotate-180' : ''}`}>
@@ -453,7 +459,7 @@ export default function ProfilePage() {
                                             >
                                                 <div className="flex items-center gap-3">
                                                     <Icon size={16} className={isActive ? "opacity-100" : "opacity-40"} />
-                                                    <span className="text-[10px] font-900 uppercase tracking-widest">{tab}</span>
+                                                    <span className="text-[11px] font-900 uppercase tracking-wider">{tab}</span>
                                                 </div>
                                                 {isActive && <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(var(--primary),0.5)]"></div>}
                                             </button>
@@ -500,41 +506,49 @@ export default function ProfilePage() {
                                                         <FileText size={24} />
                                                     </div>
                                                     <div className="text-right">
-                                                        <p className="text-[22px] font-black text-text-primary leading-none mb-1">
-                                                            {bill.current_bill_total?.toFixed(2)}<span className="text-sm ml-1">€</span>
+                                                        <p className="text-[22px] font-black text-text-primary leading-none mb-1 tabular-nums">
+                                                            {(bill.current_bill_total ?? 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}<span className="text-sm ml-1">€</span>
                                                         </p>
-                                                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Total Factura</span>
+                                                        <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">Total Factura</span>
                                                     </div>
                                                 </div>
 
-                                                <div className="space-y-4 mb-8">
+                                                <div className="space-y-4 mb-6">
                                                     <div>
                                                         <h3 className="text-sm font-900 dark:text-white mb-1 group-hover:text-primary transition-colors line-clamp-1">{bill.name}</h3>
                                                         <div className="flex items-center gap-2">
-                                                            <Calendar size={12} className="text-slate-400" />
-                                                            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                                                                {bill.createdAt ? new Date(bill.createdAt.seconds * 1000).toLocaleDateString() : 'Recién añadida'}
+                                                            <Calendar size={12} className="text-text-muted" />
+                                                            <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider">
+                                                                {bill.createdAt ? new Date(bill.createdAt.seconds * 1000).toLocaleDateString("es-ES") : 'Recién añadida'}
                                                             </p>
                                                         </div>
                                                     </div>
-                                                    <div className="flex items-center gap-3">
-                                                        <div className="w-8 h-8 rounded-xl bg-surface flex items-center justify-center shadow-sm text-primary">
-                                                            <Zap size={14} />
+                                                    <div className="flex items-center justify-between p-3.5 rounded-2xl bg-savings-bg/70 border border-savings-border">
+                                                        <div className="flex items-center gap-2.5">
+                                                            <div className="w-7 h-7 rounded-lg bg-surface flex items-center justify-center shadow-sm text-savings-icon">
+                                                                <Zap size={14} />
+                                                            </div>
+                                                            <span className="text-[11px] font-bold text-savings-text uppercase tracking-wider">
+                                                                {(bill.potentialSavings ?? 0) > 0 ? "Ahorro Estimado" : "Mejor Tarifa"}
+                                                            </span>
                                                         </div>
-                                                        <span className="text-[10px] font-black text-text-secondary uppercase tracking-widest">Total Detectado</span>
+                                                        <span className="text-sm font-mono font-black text-savings-text tabular-nums">
+                                                            {(bill.potentialSavings ?? 0) > 0
+                                                                ? `+${bill.potentialSavings.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/mes`
+                                                                : (bill.bestCompany || "Calculada")}
+                                                        </span>
                                                     </div>
-                                                    <span className="text-lg font-mono font-black text-primary drop-shadow-sm">{bill.current_bill_total?.toFixed(2)} €</span>
                                                 </div>
                                                 
                                                 <div className="grid grid-cols-2 gap-3 px-1">
                                                     <div className="flex flex-col gap-1">
-                                                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.15em]">Suministro</span>
-                                                        <span className="text-[11px] font-extrabold text-text-body truncate">Vivienda</span>
+                                                        <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Suministro</span>
+                                                        <span className="text-xs font-extrabold text-text-body truncate">Vivienda</span>
                                                     </div>
                                                     <div className="flex flex-col gap-1 items-end text-right">
-                                                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-[0.15em]">Consumo</span>
-                                                        <span className="text-[11px] font-extrabold text-text-body">
-                                                            {((bill.energy_p1 || 0) + (bill.energy_p2 || 0) + (bill.energy_p3 || 0)).toFixed(0)} kWh
+                                                        <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Consumo</span>
+                                                        <span className="text-xs font-extrabold text-text-body tabular-nums">
+                                                            {Math.round((bill.energy_p1 || 0) + (bill.energy_p2 || 0) + (bill.energy_p3 || 0))} kWh
                                                         </span>
                                                     </div>
                                                 </div>
@@ -546,7 +560,7 @@ export default function ProfilePage() {
                                                         setSelectedBill(bill);
                                                         setIsDetailsModalOpen(true);
                                                     }}
-                                                    className="w-full h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[1.25rem] text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-slate-200 dark:shadow-none hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-white"
+                                                    className="w-full h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[1.25rem] text-[11px] font-black uppercase tracking-wider shadow-lg shadow-slate-200 dark:shadow-none hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 group-hover:bg-primary group-hover:text-white"
                                                 >
                                                     Explorar Análisis
                                                     <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -597,42 +611,43 @@ export default function ProfilePage() {
                                                     </div>
                                                     <div>
                                                         <h4 className="font-800 text-sm group-hover:text-primary transition-colors">{bill.name}</h4>
-                                                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                                                            {bill.createdAt?.toDate().toLocaleDateString() || '--'}
+                                                        <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider">
+                                                            {bill.createdAt?.toDate().toLocaleDateString("es-ES") || '--'}
                                                         </p>
                                                     </div>
                                                 </div>
 
                                                 <div className="space-y-4 mb-8">
                                                     <div className="flex justify-between items-center text-xs">
-                                                        <span className="text-slate-500">Gasto Original:</span>
-                                                        <span className="font-mono font-bold dark:text-white">{bill.current_bill_total?.toFixed(2)} €</span>
+                                                        <span className="text-text-secondary">Gasto Original:</span>
+                                                        <span className="font-mono font-bold dark:text-white tabular-nums">{(bill.current_bill_total ?? 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €</span>
                                                     </div>
                                                     <div className="flex justify-between items-center text-xs">
-                                                        <span className="text-slate-500">Ahorro Mensual:</span>
-                                                        <span className="text-accent font-bold">{bill.potentialSavings?.toFixed(2)} €</span>
+                                                        <span className="text-text-secondary">Ahorro Mensual:</span>
+                                                        <span className="text-savings-text font-bold tabular-nums">{(bill.potentialSavings ?? 0).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €</span>
                                                     </div>
                                                 </div>
 
                                                 <div className="bg-surface-2 rounded-2xl p-4 mb-8 border border-border">
-                                                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">Ganador Sugerido</p>
+                                                    <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1">Ganador Sugerido</p>
                                                     <p className="text-xs font-800 text-primary truncate">{bill.bestTariff}</p>
-                                                    <p className="text-[10px] text-slate-500 truncate">{bill.bestCompany}</p>
+                                                    <p className="text-[11px] text-text-secondary truncate">{bill.bestCompany}</p>
                                                 </div>
 
                                                 <div className="mt-auto pt-6 flex gap-2" onClick={(e) => e.stopPropagation()}>
                                                     <button
                                                         onClick={() => router.push(`/comparador?historyId=${bill.id}`)}
-                                                        className="flex-1 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[1.25rem] text-[10px] font-black uppercase tracking-widest hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg active:scale-95"
+                                                        className="flex-1 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-[1.25rem] text-[11px] font-black uppercase tracking-wider hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg active:scale-95"
                                                     >
                                                         Ver Comparativa
                                                     </button>
                                                     <button
+                                                        aria-label={`Eliminar comparativa ${bill.name}`}
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             setBillPendingDelete(bill);
                                                         }}
-                                                        className="w-12 h-12 bg-red-500/10 text-red-500 rounded-[1.25rem] flex items-center justify-center hover:bg-red-500 hover:text-white transition-all border border-red-500/10 active:scale-95"
+                                                        className="w-12 h-12 bg-red-500/10 text-red-600 dark:text-red-400 rounded-[1.25rem] flex items-center justify-center hover:bg-red-500 hover:text-white transition-all border border-red-500/15 active:scale-95"
                                                     >
                                                         <Trash2 size={18} />
                                                     </button>
@@ -680,6 +695,7 @@ export default function ProfilePage() {
                                                         />
                                                     </div>
                                                     <button
+                                                        aria-label={`Quitar ${tariff.name} de favoritos`}
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             if (tariff.id) toggleFavorite(tariff.id);
@@ -692,39 +708,39 @@ export default function ProfilePage() {
  
                                                 <div className="mb-6">
                                                     <div className="flex items-center gap-2 mb-2.5">
-                                                        <span className="px-2.5 py-0.5 bg-slate-100/50 dark:bg-slate-800/60 text-slate-400 text-[8px] font-black uppercase tracking-[0.15em] rounded-full border border-slate-200/40 dark:border-white/5">{tariff.type}</span>
+                                                        <span className="px-2.5 py-0.5 bg-surface-2 text-text-secondary text-[11px] font-bold uppercase tracking-wider rounded-full border border-border">{tariff.type}</span>
                                                         {tariff.id?.includes('recomendado') && (
-                                                            <span className="px-2.5 py-0.5 bg-emerald-50 text-emerald-600 text-[8px] font-black uppercase tracking-[0.15em] rounded-full border border-emerald-100 flex items-center gap-1">
-                                                                <Zap size={8} className="fill-current" /> Recomendado
+                                                            <span className="px-2.5 py-0.5 bg-savings-bg text-savings-text text-[11px] font-bold uppercase tracking-wider rounded-full border border-savings-border flex items-center gap-1">
+                                                                <Zap size={10} className="fill-current" /> Recomendado
                                                             </span>
                                                         )}
                                                     </div>
                                                     <h4 className="text-lg font-900 dark:text-white leading-tight group-hover:text-primary transition-colors mb-0.5 line-clamp-1">{tariff.name}</h4>
-                                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">{tariff.company}</p>
+                                                    <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider leading-none">{tariff.company}</p>
                                                 </div>
  
                                                 {/* Precios Express - Refinado */}
                                                 <div className="grid grid-cols-1 gap-2 mb-8">
                                                     <div className="flex items-center justify-between p-4 bg-white/40 dark:bg-slate-800/20 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center"><Zap size={14} /></div>
-                                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Energía P1</span>
+                                                            <div className="w-8 h-8 rounded-lg bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center"><Zap size={14} /></div>
+                                                            <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Energía P1</span>
                                                         </div>
-                                                        <span className="text-sm font-mono font-black dark:text-white">{(tariff.e1_kwh || 0).toFixed(4)} <span className="text-[9px] text-slate-400 font-bold italic ml-0.5">€/kWh</span></span>
+                                                        <span className="text-sm font-mono font-black dark:text-white tabular-nums">{(tariff.e1_kwh || 0).toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} <span className="text-[11px] text-text-muted font-bold ml-0.5">€/kWh</span></span>
                                                     </div>
                                                     <div className="flex items-center justify-between p-4 bg-white/40 dark:bg-slate-800/20 rounded-2xl border border-slate-100 dark:border-white/5 shadow-sm">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-500 flex items-center justify-center"><Plug size={14} /></div>
-                                                            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Potencia P1</span>
+                                                            <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center"><Plug size={14} /></div>
+                                                            <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">Potencia P1</span>
                                                         </div>
-                                                        <span className="text-sm font-mono font-black dark:text-white">{(tariff.p1_kw_day || 0).toFixed(4)} <span className="text-[9px] text-slate-400 font-bold italic ml-0.5">€/kW</span></span>
+                                                        <span className="text-sm font-mono font-black dark:text-white tabular-nums">{(tariff.p1_kw_day || 0).toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 })} <span className="text-[11px] text-text-muted font-bold ml-0.5">€/kW·día</span></span>
                                                     </div>
                                                 </div>
  
                                                 <div className="mt-auto pt-4">
                                                     <button
                                                         onClick={() => router.push(`/comparador?tariff=${tariff.id}`)}
-                                                        className="w-full h-12 bg-primary hover:bg-primary-hover text-white rounded-xl text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 group/btn"
+                                                        className="w-full h-12 bg-primary hover:bg-primary-hover text-white rounded-xl text-[11px] font-black uppercase tracking-wider shadow-lg shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2 group/btn"
                                                     >
                                                         Ver Detalles
                                                         <ChevronRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />

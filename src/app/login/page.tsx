@@ -11,7 +11,7 @@ import { auth, db } from "@/lib/firebase";
 import { doc, setDoc } from "firebase/firestore";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight, ShieldCheck, Zap, Heart, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { CheckCircle2, ArrowRight, ShieldCheck, Zap, Heart, Mail, Lock, Eye, EyeOff, FileText, Star } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
@@ -63,8 +63,8 @@ export default function LoginPage() {
             router.push(getRedirectTarget());
         } catch (err: any) {
             const errorMessage = err.code === 'auth/unauthorized-domain' 
-                ? "Dominio no autorizado. Añade 'tumejortarifaluz.es' en Firebase Console."
-                : `Error (${err.code}): Inténtalo de nuevo.`;
+                ? "No se pudo iniciar sesión con Google desde este dominio. Inténtalo con tu email o vuelve a probar más tarde."
+                : "No se pudo iniciar sesión con Google. Inténtalo de nuevo en unos momentos.";
             setError(errorMessage);
             console.error("Firebase Auth Error:", err.code, err.message);
         } finally {
@@ -195,17 +195,19 @@ export default function LoginPage() {
                                             <div className="w-full border-t border-border"></div>
                                         </div>
                                         <div className="relative flex justify-center text-[11px] uppercase font-bold tracking-[0.2em]">
-                                            <span className="px-4 bg-surface text-text-subtle">O con tu email</span>
+                                            <span className="px-4 bg-surface text-text-muted">O con tu email</span>
                                         </div>
                                     </div>
 
                                     <form onSubmit={handleEmailLogin} className="space-y-5">
                                         <div className="space-y-2">
-                                            <label className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
+                                            <label htmlFor="login-email" className="text-[11px] font-black text-text-muted uppercase tracking-widest ml-1">Email</label>
                                             <div className="relative group">
                                                 <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors" />
                                                 <input
+                                                    id="login-email"
                                                     type="email"
+                                                    autoComplete="email"
                                                     required
                                                     value={email}
                                                     onChange={(e) => setEmail(e.target.value)}
@@ -217,7 +219,7 @@ export default function LoginPage() {
 
                                         <div className="space-y-2">
                                             <div className="flex justify-between items-center px-1">
-                                                <label className="text-[11px] font-black text-text-muted uppercase tracking-widest">Contraseña</label>
+                                                <label htmlFor="login-password" className="text-[11px] font-black text-text-muted uppercase tracking-widest">Contraseña</label>
                                                 <button
                                                     type="button"
                                                     onClick={handleResetPassword}
@@ -229,6 +231,7 @@ export default function LoginPage() {
                                             <div className="relative group">
                                                 <Lock className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted group-focus-within:text-primary transition-colors" />
                                                 <input
+                                                    id="login-password"
                                                     type={showPassword ? "text" : "password"}
                                                     required
                                                     autoComplete="current-password"
@@ -277,8 +280,8 @@ export default function LoginPage() {
                                         </p>
                                     </div>
                                     
-                                    <div className="flex items-center justify-center gap-2 text-[11px] text-text-subtle font-bold uppercase tracking-widest">
-                                        <ShieldCheck className="w-3 h-3" />
+                                    <div className="flex items-center justify-center gap-2 text-[11px] text-text-muted font-bold uppercase tracking-wider">
+                                        <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                                         Nunca compartimos tus datos con terceros
                                     </div>
                                 </div>
@@ -292,5 +295,3 @@ export default function LoginPage() {
         </div>
     );
 }
-
-import { FileText, Star } from "lucide-react";
