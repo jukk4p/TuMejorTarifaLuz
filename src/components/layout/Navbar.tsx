@@ -55,7 +55,7 @@ export default function Navbar() {
 
     return (
         <nav 
-            className="sticky top-0 z-50 backdrop-blur-md border-b border-border/50 transition-all duration-300"
+            className="sticky top-0 z-50 backdrop-blur-md shadow-[0_1px_12px_-4px_rgba(15,23,42,0.08)] dark:shadow-[0_1px_16px_-4px_rgba(0,0,0,0.45)] transition-all duration-300"
             style={{ background: 'var(--color-section-white)' }}
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -228,7 +228,7 @@ export default function Navbar() {
                             <button
                                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                                 className="w-9 h-9 rounded-lg flex items-center justify-center text-text-muted hover:text-primary hover:bg-surface transition-all"
-                                aria-label="Toggle theme"
+                                aria-label="Cambiar tema"
                             >
                                 {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
                             </button>

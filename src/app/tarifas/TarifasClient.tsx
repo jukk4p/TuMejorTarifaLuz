@@ -73,7 +73,7 @@ export default function TarifasClient() {
     };
 
     const formatPrice = (price: number) => {
-        return price.toFixed(3);
+        return price.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
     };
 
     useEffect(() => {
@@ -158,16 +158,22 @@ export default function TarifasClient() {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     {/* Header Section */}
                     <div className="text-center max-w-4xl mx-auto mb-16 space-y-6">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.2em] shadow-sm">
-                            <Archive className="w-3.5 h-3.5" />
-                            Catálogo Completo 2026
+                        <div className="flex flex-wrap items-center justify-center gap-3">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-[0.14em] shadow-sm">
+                                <Archive className="w-3.5 h-3.5" />
+                                Catálogo Completo 2026
+                            </div>
+                            <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-savings-bg border border-savings-border text-savings-text text-[11px] font-bold uppercase tracking-wider">
+                                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                                Catálogo Oficial
+                            </div>
                         </div>
                         <h1 className="text-4xl md:text-7xl font-900 text-text-primary leading-[1.05] tracking-tight">
                             Todas las <span className="text-primary italic">Tarifas</span> de Luz
                         </h1>
                         <p className="text-base text-text-secondary leading-relaxed max-w-2xl mx-auto">
                             Compara las <strong>mejores tarifas eléctricas en España</strong> para 2026. Nuestro catálogo incluye precios actualizados de 
-                            Iberdrola, Endesa, Octopus y 11 compañías más, permitiéndote <strong>comparar precios de luz</strong> de forma transparente. 
+                            Iberdrola, Endesa, Octopus y {COMPANIES.length - 4} compañías más, permitiéndote <strong>comparar precios de luz</strong> de forma transparente. 
                             Ya busques una tarifa fija o con discriminación horaria, aquí encontrarás la opción más económica para tu hogar.
                         </p>
                     </div>
@@ -207,49 +213,55 @@ export default function TarifasClient() {
                             </div>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-border/50">
-                            <div className="flex gap-2 p-1 bg-surface-2 rounded-2xl border border-border w-full sm:w-auto">
-                                <button
-                                    onClick={() => setFilterType("all")}
-                                    className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${filterType === 'all' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
-                                >
-                                    Todas
-                                </button>
-                                <button
-                                    onClick={() => setFilterType("fixed")}
-                                    className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${filterType === 'fixed' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
-                                >
-                                    Precio Fijo
-                                </button>
-                                <button
-                                    onClick={() => setFilterType("three")}
-                                    className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${filterType === 'three' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
-                                >
-                                    3 Periodos
-                                </button>
+                        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pt-4 border-t border-border/50">
+                            <div className="space-y-2 w-full lg:w-auto">
+                                <span className="block text-[11px] font-bold text-text-muted uppercase tracking-wider pl-1">Tipo de tarifa</span>
+                                <div className="flex gap-2 p-1 bg-surface-2 rounded-2xl border border-border w-full sm:w-auto">
+                                    <button
+                                        onClick={() => setFilterType("all")}
+                                        className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${filterType === 'all' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
+                                    >
+                                        Todas
+                                    </button>
+                                    <button
+                                        onClick={() => setFilterType("fixed")}
+                                        className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${filterType === 'fixed' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
+                                    >
+                                        Precio Fijo
+                                    </button>
+                                    <button
+                                        onClick={() => setFilterType("three")}
+                                        className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${filterType === 'three' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
+                                    >
+                                        3 Periodos
+                                    </button>
+                                </div>
                             </div>
 
-                            <div className="flex gap-2 p-1 bg-surface-2 rounded-2xl border border-border w-full sm:w-auto">
-                                <button
-                                    onClick={() => setSurplusFilter("all")}
-                                    className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${surplusFilter === 'all' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
-                                >
-                                    Todas
-                                </button>
-                                <button
-                                    onClick={() => setSurplusFilter("with")}
-                                    className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all flex items-center justify-center gap-1.5 ${surplusFilter === 'with' ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/25' : 'text-emerald-600 hover:text-emerald-700'}`}
-                                >
-                                    <Sun size={12} />
-                                    Con
-                                </button>
-                                <button
-                                    onClick={() => setSurplusFilter("without")}
-                                    className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all flex items-center justify-center gap-1.5 ${surplusFilter === 'without' ? 'bg-slate-500 text-white shadow-lg shadow-slate-500/25' : 'text-text-secondary hover:text-slate-700'}`}
-                                >
-                                    <SunDim size={12} />
-                                    Sin
-                                </button>
+                            <div className="space-y-2 w-full lg:w-auto">
+                                <span className="block text-[11px] font-bold text-text-muted uppercase tracking-wider pl-1">Excedentes solares</span>
+                                <div className="flex gap-2 p-1 bg-surface-2 rounded-2xl border border-border w-full sm:w-auto">
+                                    <button
+                                        onClick={() => setSurplusFilter("all")}
+                                        className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all ${surplusFilter === 'all' ? 'bg-primary text-white shadow-lg' : 'text-text-secondary hover:bg-surface'}`}
+                                    >
+                                        Todas
+                                    </button>
+                                    <button
+                                        onClick={() => setSurplusFilter("with")}
+                                        className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all flex items-center justify-center gap-1.5 ${surplusFilter === 'with' ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/25' : 'text-emerald-600 hover:text-emerald-700'}`}
+                                    >
+                                        <Sun size={12} />
+                                        Con
+                                    </button>
+                                    <button
+                                        onClick={() => setSurplusFilter("without")}
+                                        className={`px-6 py-2.5 rounded-xl text-[11px] uppercase font-black tracking-widest transition-all flex items-center justify-center gap-1.5 ${surplusFilter === 'without' ? 'bg-slate-500 text-white shadow-lg shadow-slate-500/25' : 'text-text-secondary hover:text-slate-700'}`}
+                                    >
+                                        <SunDim size={12} />
+                                        Sin
+                                    </button>
+                                </div>
                             </div>
 
                             <div className="flex items-center gap-4 bg-surface-2 border border-border rounded-2xl py-2 px-5">
@@ -275,6 +287,21 @@ export default function TarifasClient() {
                             </div>
                         </div>
                     </div>
+
+                    {/* Reference profile note */}
+                    {sortedAndFilteredTariffs.length > 0 && (
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6 px-2 text-xs text-text-muted">
+                            <p className="flex items-center gap-2 font-medium">
+                                <Info size={14} className="text-primary shrink-0" aria-hidden="true" />
+                                <span>
+                                    Estimación orientativa para 3,45 kW y 250 kWh/mes · {showWithTaxes ? "Con impuestos (IEE + IVA)" : "Sin impuestos"}
+                                </span>
+                            </p>
+                            <p className="font-bold text-text-secondary tabular-nums">
+                                {sortedAndFilteredTariffs.length} {sortedAndFilteredTariffs.length === 1 ? "tarifa" : "tarifas"}
+                            </p>
+                        </div>
+                    )}
 
                     {/* Tariffs Grid */}
                     {sortedAndFilteredTariffs.length === 0 ? (
@@ -310,14 +337,16 @@ export default function TarifasClient() {
 
                                     <button 
                                         onClick={() => toggleCompare(tariff.id || '')}
-                                        className={`hidden md:flex absolute top-4 right-4 z-10 p-2 rounded-xl transition-all border ${
+                                        aria-label={selectedCompareIds.includes(tariff.id || '') ? `Quitar ${tariff.company} ${tariff.name} de la comparativa` : `Comparar ${tariff.company} ${tariff.name}`}
+                                        className={`hidden md:inline-flex items-center gap-1.5 absolute top-4 right-4 z-10 px-3 py-2 rounded-xl text-[11px] font-bold transition-all border ${
                                             selectedCompareIds.includes(tariff.id || '') 
                                             ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20' 
-                                            : 'bg-surface/80 backdrop-blur-sm text-slate-400 border-border hover:border-primary/40 hover:text-primary'
+                                            : 'bg-surface/90 backdrop-blur-sm text-text-secondary border-border hover:border-primary/40 hover:text-primary'
                                         }`}
                                         title={selectedCompareIds.includes(tariff.id || '') ? "Quitar de la comparativa" : "Añadir a la comparativa"}
                                     >
-                                        <GitCompareArrows size={18} className={selectedCompareIds.includes(tariff.id || '') ? "animate-pulse" : ""} />
+                                        <GitCompareArrows size={15} />
+                                        <span>{selectedCompareIds.includes(tariff.id || '') ? "Comparando" : "Comparar"}</span>
                                     </button>
 
                                     <div className="flex flex-col grow pt-4">
@@ -336,10 +365,6 @@ export default function TarifasClient() {
                                         </div>
 
                                         <div className="space-y-1 mb-6 min-h-[52px] flex flex-col justify-center">
-                                            <div className="flex items-center gap-1.5 mb-1 animate-in fade-in slide-in-from-left-2 duration-700">
-                                                <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
-                                                <span className="text-[11px] font-black uppercase tracking-widest text-primary">Catálogo Oficial</span>
-                                            </div>
                                             <h3 className="text-xl font-900 text-text-primary leading-tight group-hover:text-primary transition-colors line-clamp-2">{tariff.name}</h3>
                                             <Link 
                                                 href={`/companias/${COMPANY_SLUGS[tariff.company] || tariff.company.toLowerCase().replace(/\s+/g, '-')}`} 
@@ -370,9 +395,9 @@ export default function TarifasClient() {
                                         <div className="space-y-6">
                                             {/* Energía */}
                                             <div className="space-y-3">
-                                                <p className="flex items-center gap-2 text-[11px] font-black text-text-secondary uppercase tracking-widest pl-1">
+                                                <p className="flex items-center gap-2 text-[11px] font-bold text-text-secondary uppercase tracking-wider pl-1">
                                                     <span className="w-1 h-1 bg-primary rounded-full"></span>
-                                                    ⚡ Energía
+                                                    ⚡ Energía (€/kWh)
                                                 </p>
                                                 <div className="grid grid-cols-1 gap-2 min-h-[86px]">
                                                     {tariff.type.includes('1 Periodo') ? (
@@ -407,9 +432,9 @@ export default function TarifasClient() {
 
                                             {/* Potencia */}
                                             <div className="space-y-3">
-                                                <p className="flex items-center gap-2 text-[11px] font-black text-text-secondary uppercase tracking-widest pl-1">
+                                                <p className="flex items-center gap-2 text-[11px] font-bold text-text-secondary uppercase tracking-wider pl-1">
                                                     <span className="w-1 h-1 bg-primary rounded-full"></span>
-                                                    🔌 Potencia
+                                                    🔌 Potencia (€/kW·día)
                                                 </p>
                                                 <div className="grid grid-cols-2 gap-2 min-h-[66px]">
                                                     <div className="bg-surface-2 p-3 rounded-xl border border-border text-center flex flex-col justify-center transition-all hover:border-primary/20">
@@ -439,7 +464,7 @@ export default function TarifasClient() {
                                                                 </span>
                                                             </div>
                                                             <div className="text-right">
-                                                                <span className="font-900 text-savings-text text-xl leading-none">{tariff.surplus_type === 'variable' ? '~' : ''}{tariff.surplus_kwh.toFixed(2)}</span>
+                                                                <span className="font-900 text-savings-text text-xl leading-none tabular-nums">{tariff.surplus_type === 'variable' ? '~' : ''}{tariff.surplus_kwh.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                                                                 <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 ml-1 uppercase">€/kWh</span>
                                                             </div>
                                                         </div>
@@ -467,12 +492,12 @@ export default function TarifasClient() {
                                         </div>
 
                                         {!tariff.permanence ? (
-                                            <span className="inline-flex w-fit items-center gap-1 text-[11px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest border border-indigo-500/20 px-2 py-0.5 rounded-full bg-indigo-500/5">
-                                                Sin Permanencia
+                                            <span className="text-xs font-medium text-text-muted">
+                                                Sin permanencia
                                             </span>
                                         ) : (
-                                            <span className="inline-flex w-fit items-center gap-1 text-[11px] font-black text-text-secondary uppercase tracking-widest border border-border px-2 py-0.5 rounded-full">
-                                                Con Permanencia
+                                            <span className="inline-flex w-fit items-center gap-1 text-[11px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                                                Con permanencia
                                             </span>
                                         )}
 
@@ -500,7 +525,7 @@ export default function TarifasClient() {
                                     <span className="text-primary italic">Deja que nuestra IA decida.</span>
                                 </h2>
                                 <p className="text-lg text-text-secondary font-medium leading-relaxed">
-                                    Sube tu factura y nuestro algoritmo cruza tu consumo real con las 24 tarifas del catálogo 
+                                    Sube tu factura y nuestro algoritmo cruza tu consumo real con las {tariffs.length > 0 ? tariffs.length : 24} tarifas del catálogo 
                                     para encontrar tu ahorro garantizado.
                                 </p>
                             </div>

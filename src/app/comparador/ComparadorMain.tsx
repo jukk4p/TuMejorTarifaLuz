@@ -145,7 +145,7 @@ export default function ComparadorMain() {
     const [filterSearch, setFilterSearch] = useState("");
     const [filterPriceType, setFilterPriceType] = useState<"all" | "fixed" | "periods">("all");
     const [filterSurplus, setFilterSurplus] = useState<"all" | "with" | "without">("all");
-    const [sortBy, setSortBy] = useState<"savings-desc" | "savings-asc">("savings-desc");
+    const [sortBy, setSortBy] = useState<"savings-desc" | "fixed-first">("savings-desc");
     const [limitResults, setLimitResults] = useState<number>(Infinity);
 
     const [analysisProgress, setAnalysisProgress] = useState(0);
@@ -486,7 +486,12 @@ export default function ComparadorMain() {
         // Apply Sorting
         filtered.sort((a, b) => {
             if (sortBy === "savings-desc") return a.total - b.total; // Total low to high = savings high to low
-            if (sortBy === "savings-asc") return b.total - a.total;
+            if (sortBy === "fixed-first") {
+                const aFixed = (a.tariff?.type || "").includes("1 Periodo");
+                const bFixed = (b.tariff?.type || "").includes("1 Periodo");
+                if (aFixed !== bFixed) return aFixed ? -1 : 1;
+                return a.total - b.total;
+            }
             return 0;
         });
 
@@ -825,11 +830,11 @@ export default function ComparadorMain() {
                     <div className="max-w-7xl mx-auto px-2 sm:px-4 flex items-center justify-center gap-1 sm:gap-4 w-full">
                         
                         {/* Step 1: Carga */}
-                        <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 rounded-full transition-all duration-500 ease-out ${step === "input" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : "bg-transparent text-text-muted hover:bg-surface-2 scale-95 opacity-80"}`}>
-                            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "input" ? "bg-white text-primary shadow-sm" : "bg-surface-2 border border-border"}`}>
-                                1
+                        <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 rounded-full transition-all duration-500 ease-out ${step === "input" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : "bg-primary/10 text-primary opacity-100"}`}>
+                            <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "input" ? "bg-white text-primary shadow-sm" : "bg-primary text-white"}`}>
+                                {step === "input" ? "1" : <Check className="w-3.5 h-3.5" strokeWidth={3} />}
                             </div>
-                            <span className={`text-[10px] sm:text-[11px] font-black uppercase tracking-widest ${step === "input" ? "inline" : "hidden sm:inline"}`}>Carga</span>
+                            <span className={`text-[11px] font-bold uppercase tracking-wider ${step === "input" ? "inline" : "hidden sm:inline"}`}>Carga</span>
                         </div>
 
                         {/* Separator 1 */}
@@ -841,11 +846,11 @@ export default function ComparadorMain() {
 
                         {/* Middle Step: Only for Upload Method */}
                         {inputMethod !== "manual" && (
-                            <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 rounded-full transition-all duration-500 ease-out ${step === "validation" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : "bg-transparent text-text-muted hover:bg-surface-2 scale-95 opacity-80"}`}>
-                                <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "validation" ? "bg-white text-primary shadow-sm" : "bg-surface-2 border border-border"}`}>
-                                    2
+                            <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 rounded-full transition-all duration-500 ease-out ${step === "validation" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : step === "results" ? "bg-primary/10 text-primary opacity-100" : "bg-transparent text-text-muted hover:bg-surface-2 scale-95 opacity-80"}`}>
+                                <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "validation" ? "bg-white text-primary shadow-sm" : step === "results" ? "bg-primary text-white" : "bg-surface-2 border border-border"}`}>
+                                    {step === "results" ? <Check className="w-3.5 h-3.5" strokeWidth={3} /> : "2"}
                                 </div>
-                                <span className={`text-[10px] sm:text-[11px] font-black uppercase tracking-widest ${step === "validation" ? "inline" : "hidden sm:inline"}`}>Validación</span>
+                                <span className={`text-[11px] font-bold uppercase tracking-wider ${step === "validation" ? "inline" : "hidden sm:inline"}`}>Validación</span>
                             </div>
                         )}
 
@@ -859,7 +864,7 @@ export default function ComparadorMain() {
                             <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "results" ? "bg-white text-primary shadow-sm" : "bg-surface-2 border border-border"}`}>
                                 {inputMethod === "manual" ? "2" : "3"}
                             </div>
-                            <span className={`text-[10px] sm:text-[11px] font-black uppercase tracking-widest ${step === "results" ? "inline" : "hidden sm:inline"}`}>Comparación</span>
+                            <span className={`text-[11px] font-bold uppercase tracking-wider ${step === "results" ? "inline" : "hidden sm:inline"}`}>Comparación</span>
                         </div>
 
                     </div>
@@ -900,7 +905,11 @@ export default function ComparadorMain() {
                                         Subir mi factura
                                         <ArrowRight size={18} />
                                     </span>
-                                    <p className="text-[11px] font-bold text-primary tracking-widest bg-primary/5 py-2 px-4 rounded-full inline-block">Recomendado • Máxima precisión</p>
+                                    <p className="text-[11px] font-bold text-primary tracking-wider bg-primary/5 py-2 px-4 rounded-full inline-block">Recomendado • Máxima precisión</p>
+                                    <p className="text-xs font-medium text-text-muted flex items-center justify-center gap-1.5">
+                                        <ShieldCheck size={14} className="text-primary shrink-0" aria-hidden="true" />
+                                        <span>PDF o foto · Datos anonimizados · Sin registro</span>
+                                    </p>
                                 </div>
                             </button>
 
@@ -1988,7 +1997,7 @@ export default function ComparadorMain() {
                                             
                                             <div className="flex justify-between items-center relative z-10 mb-4">
                                                 <div className="space-y-1">
-                                                    <h4 className="text-[10px] font-black text-text-muted uppercase tracking-[0.2em] leading-none">TU SUMINISTRO</h4>
+                                                    <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-wider leading-none">TU SUMINISTRO</h4>
                                                     <p className="text-xs font-black text-text-primary uppercase tracking-tight">Perfil de Carga</p>
                                                 </div>
                                                 <button 
@@ -2003,7 +2012,7 @@ export default function ComparadorMain() {
                                                 <div className="flex flex-col bg-surface-2/40 p-4 rounded-3xl border border-border">
                                                     <div className="flex items-center justify-center gap-2 mb-4">
                                                         <div className="w-1.5 h-3 bg-warning rounded-full"></div>
-                                                        <p className="text-[9px] font-black text-text-muted uppercase tracking-widest text-center">Potencia Contratada</p>
+                                                        <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider text-center">Potencia Contratada</p>
                                                     </div>
                                                     {input.power_p2 > 0 && input.power_p1 !== input.power_p2 ? (
                                                         <div className="space-y-2">
@@ -2027,7 +2036,7 @@ export default function ComparadorMain() {
                                                 <div className="flex flex-col bg-surface-2/40 p-5 rounded-3xl border border-border">
                                                     <div className="flex items-center justify-center gap-2 mb-3">
                                                         <div className="w-1.5 h-3 bg-primary rounded-full"></div>
-                                                        <p className="text-[9px] font-black text-text-muted uppercase tracking-widest text-center">ENERGÍA CONSUMIDA</p>
+                                                        <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider text-center">ENERGÍA CONSUMIDA</p>
                                                     </div>
                                                     <div className="space-y-2">
                                                         {[
@@ -2044,14 +2053,14 @@ export default function ComparadorMain() {
                                                 </div>
 
                                                 <div className="relative pt-4 mt-1 border-t border-border z-10">
-                                                    <p className="text-[10px] font-black text-text-muted uppercase tracking-[0.2em] text-center mb-3">Impuestos Aplicados</p>
+                                                    <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider text-center mb-3">Impuestos Aplicados</p>
                                                     <div className="grid grid-cols-2 gap-3">
                                                         <div className="group/tax relative bg-surface-2/40 p-4 rounded-2xl text-center border border-border shadow-sm transition-all">
-                                                            <p className="text-[8px] font-black text-text-muted uppercase tracking-widest mb-1.5 opacity-70">IEE</p>
-                                                            <p className="text-sm font-black text-primary">{CONSTANTS.IEE * 100}%</p>
+                                                            <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1">IEE</p>
+                                                            <p className="text-sm font-black text-primary">{(CONSTANTS.IEE * 100).toLocaleString('es-ES', { maximumFractionDigits: 2 })}%</p>
                                                         </div>
                                                         <div className="group/tax relative bg-surface-2/40 p-4 rounded-2xl text-center border border-border shadow-sm transition-all">
-                                                            <p className="text-[8px] font-black text-text-muted uppercase tracking-widest mb-1.5 opacity-70">IVA</p>
+                                                            <p className="text-[11px] font-bold text-text-muted uppercase tracking-wider mb-1">IVA</p>
                                                             <p className="text-sm font-black text-primary">{CONSTANTS.IVA * 100}%</p>
                                                         </div>
                                                     </div>
@@ -2083,7 +2092,7 @@ export default function ComparadorMain() {
                                             <div className="space-y-4 relative z-10 animate-in slide-in-from-top-2 duration-300">
                                                 {/* Filter: Search Company */}
                                                 <div className="space-y-2">
-                                                    <label className="block text-[10px] font-black text-text-muted uppercase tracking-widest text-center">Buscar Compañía / Tarifa</label>
+                                                    <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider text-center">Buscar Compañía / Tarifa</label>
                                                     <div className="relative group/input">
                                                         <div className="absolute inset-0 bg-primary/5 rounded-2xl blur-md opacity-0 group-focus-within/input:opacity-100 transition-opacity"></div>
                                                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted w-3.5 h-3.5 transition-colors group-focus-within/input:text-primary" />
@@ -2098,13 +2107,13 @@ export default function ComparadorMain() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <label className="block text-[10px] font-black text-primary/50 uppercase tracking-widest text-center">Tipo de Precio</label>
+                                                    <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider text-center">Tipo de Precio</label>
                                                     <div className="flex bg-primary/5 rounded-full p-1 border border-primary/10">
                                                         {['all', 'fixed', 'periods'].map((t) => (
                                                             <button 
                                                                 key={t}
                                                                 onClick={() => setFilterPriceType(t as any)} 
-                                                                className={`flex-1 text-[10px] font-black py-1.5 rounded-full uppercase tracking-widest transition-all duration-300 ${
+                                                                className={`flex-1 text-[11px] font-bold py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 ${
                                                                     filterPriceType === t 
                                                                     ? (t === 'fixed' 
                                                                         ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25' 
@@ -2112,7 +2121,7 @@ export default function ComparadorMain() {
                                                                             ? 'bg-primary text-white shadow-lg shadow-primary/25' 
                                                                             : 'bg-white dark:bg-slate-700 text-primary shadow-sm'
                                                                       )
-                                                                    : 'text-primary/40 hover:text-primary/70'
+                                                                    : 'text-text-muted hover:text-text-primary'
                                                                 }`}
                                                             >
                                                                 {t === 'all' ? 'Todas' : t === 'fixed' ? 'Fijo' : 'Tramos'}
@@ -2122,24 +2131,24 @@ export default function ComparadorMain() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <label className="block text-[10px] font-black text-primary/50 uppercase tracking-widest text-center">Excedentes</label>
+                                                    <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider text-center">Excedentes</label>
                                                     <div className="flex bg-primary/5 rounded-full p-1 border border-primary/10">
                                                         <button 
                                                             onClick={() => setFilterSurplus("all")} 
-                                                            className={`flex-1 text-[10px] font-black py-1.5 rounded-full uppercase tracking-widest transition-all duration-300 ${filterSurplus === 'all' ? 'bg-white dark:bg-slate-700 text-primary shadow-sm' : 'text-primary/40 hover:text-primary/70'}`}
+                                                            className={`flex-1 text-[11px] font-bold py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 ${filterSurplus === 'all' ? 'bg-white dark:bg-slate-700 text-primary shadow-sm' : 'text-text-muted hover:text-text-primary'}`}
                                                         >
                                                             Todas
                                                         </button>
                                                         <button 
                                                             onClick={() => setFilterSurplus("with")} 
-                                                            className={`flex-1 text-[10px] font-black py-1.5 rounded-full uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-1.5 ${filterSurplus === 'with' ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/25' : 'text-emerald-500/50 hover:text-emerald-600'}`}
+                                                            className={`flex-1 text-[11px] font-bold py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-1.5 ${filterSurplus === 'with' ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/25' : 'text-emerald-700 dark:text-emerald-400 hover:text-emerald-800'}`}
                                                         >
                                                             <Sun size={12} />
                                                             Con
                                                         </button>
                                                         <button 
                                                             onClick={() => setFilterSurplus("without")} 
-                                                            className={`flex-1 text-[10px] font-black py-1.5 rounded-full uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-1.5 ${filterSurplus === 'without' ? 'bg-slate-500 text-white shadow-lg shadow-slate-500/25' : 'text-slate-500/50 hover:text-slate-600'}`}
+                                                            className={`flex-1 text-[11px] font-bold py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-1.5 ${filterSurplus === 'without' ? 'bg-slate-500 text-white shadow-lg shadow-slate-500/25' : 'text-text-muted hover:text-text-primary'}`}
                                                         >
                                                             <SunDim size={12} />
                                                             Sin
@@ -2148,42 +2157,42 @@ export default function ComparadorMain() {
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest text-center">Ordenar por</label>
+                                                    <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider text-center">Ordenar por</label>
                                                     <div className="flex bg-slate-100/50 dark:bg-slate-800/40 rounded-full p-1 border border-border">
                                                         <button 
                                                             onClick={() => setSortBy("savings-desc")} 
-                                                            className={`flex-1 text-[10px] font-black py-1.5 rounded-full uppercase tracking-widest transition-all duration-300 ${
+                                                            className={`flex-1 text-[11px] font-bold py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 ${
                                                                 sortBy === "savings-desc" 
                                                                 ? "bg-white dark:bg-slate-700 text-primary shadow-md" 
-                                                                : "text-slate-400 hover:text-slate-600"
+                                                                : "text-text-muted hover:text-text-primary"
                                                             }`}
                                                         >
-                                                            Mayor Ahorro
+                                                            Mayor ahorro
                                                         </button>
                                                         <button 
-                                                            onClick={() => setSortBy("savings-asc")} 
-                                                            className={`flex-1 text-[10px] font-black py-1.5 rounded-full uppercase tracking-widest transition-all duration-300 ${
-                                                                sortBy === "savings-asc" 
+                                                            onClick={() => setSortBy("fixed-first")} 
+                                                            className={`flex-1 text-[11px] font-bold py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 ${
+                                                                sortBy === "fixed-first" 
                                                                 ? "bg-white dark:bg-slate-700 text-primary shadow-md" 
-                                                                : "text-slate-400 hover:text-slate-600"
+                                                                : "text-text-muted hover:text-text-primary"
                                                             }`}
                                                         >
-                                                            Menor Ahorro
+                                                            Precio fijo
                                                         </button>
                                                     </div>
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <label className="block text-[10px] font-black text-slate-500 uppercase tracking-widest text-center">Mostrar resultados</label>
+                                                    <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider text-center">Mostrar resultados</label>
                                                     <div className="flex bg-slate-100/50 dark:bg-slate-800/40 rounded-full p-1 border border-border">
                                                         {[Infinity, 3, 5].map((val) => (
                                                             <button 
                                                                 key={val.toString()}
                                                                 onClick={() => setLimitResults(val)} 
-                                                                className={`flex-1 text-[10px] font-black py-1.5 rounded-full uppercase tracking-widest transition-all duration-300 ${
+                                                                className={`flex-1 text-[11px] font-bold py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 ${
                                                                     limitResults === val 
                                                                     ? "bg-white dark:bg-slate-700 text-primary shadow-md" 
-                                                                    : "text-slate-400 hover:text-slate-600"
+                                                                    : "text-text-muted hover:text-text-primary"
                                                                 }`}
                                                             >
                                                                 {val === Infinity ? 'Todas' : `Top ${val}`}
@@ -2202,13 +2211,13 @@ export default function ComparadorMain() {
                                 <div className="bg-surface border border-border rounded-[2.5rem] shadow-sm p-5 md:p-8 space-y-6 md:space-y-8">
                                     {/* Header row */}
                                     <div className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-3 md:gap-6 text-center md:text-left">
-                                        <div className="w-10 h-10 md:w-12 md:h-12 bg-accent-bg text-accent rounded-2xl flex items-center justify-center shrink-0 shadow-md shadow-accent/20 ring-1 ring-accent/10">
+                                        <div className="w-10 h-10 md:w-12 md:h-12 bg-savings-bg text-savings-icon rounded-2xl flex items-center justify-center shrink-0 shadow-sm ring-1 ring-savings-border">
                                             <TrendingDown className="w-5 h-5 md:w-6 md:h-6" />
                                         </div>
                                         <div className="flex flex-col justify-center min-w-0 items-center md:items-start">
-                                            <p className="text-[9px] font-bold text-text-muted uppercase tracking-[0.25em] mb-1">Análisis de resultados</p>
+                                            <p className="text-[11px] font-bold text-text-muted uppercase tracking-[0.14em] mb-1">Análisis de resultados</p>
                                             <h2 className="text-lg sm:text-2xl font-black text-text-primary tracking-tight leading-none truncate md:whitespace-nowrap">
-                                                Ahorro Estimado: <span className="text-accent tracking-tighter tabular-nums">{results[0] ? Math.max(0, ((input.current_bill_total || 0) - (results[0].total)) * 12).toFixed(2) : "0.00"}<span className="text-[10px] md:text-xs ml-2 opacity-80 uppercase tracking-widest font-black">€ / año</span></span>
+                                                Ahorro Estimado: <span className="text-savings-text tracking-tighter tabular-nums">{results[0] ? Math.max(0, ((input.current_bill_total || 0) - (results[0].total)) * 12).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "0,00"}<span className="text-xs ml-1.5 opacity-90 font-bold">€ / año</span></span>
                                             </h2>
                                         </div>
                                     </div>
@@ -2241,22 +2250,23 @@ export default function ComparadorMain() {
                                         onClick={() => {
                                             if (results[0]) { setSelectedTariffId(results[0].tariff.id!); setStudyMode("monthly"); setStep("study"); }
                                         }}
-                                        className={`bg-surface-2 border border-border/60 p-8 rounded-[2rem] relative overflow-hidden transition-all duration-300 group h-[260px] ${results[0] ? 'hover:shadow-xl hover:-translate-y-1 hover:border-border cursor-pointer' : 'opacity-50'}`}
+                                        className={`bg-surface-2 border border-border/60 p-7 rounded-[2rem] relative overflow-hidden transition-all duration-300 group min-h-[260px] ${results[0] ? 'hover:shadow-xl hover:-translate-y-1 hover:border-border cursor-pointer' : 'opacity-50'}`}
                                     >
                                         <div className="absolute -top-10 -right-10 w-40 h-40 bg-[radial-gradient(circle,var(--tw-gradient-stops))] from-primary/10 via-primary/0 to-transparent rounded-full blur-2xl opacity-70 transition-opacity duration-500 group-hover:opacity-100"></div>
                                         <div className="relative z-10 flex flex-col items-center justify-center text-center h-full transition-all duration-300">
-                                            <div className="w-14 h-14 rounded-2xl bg-primary/10 ring-1 ring-primary/15 shadow-sm flex items-center justify-center mb-4 transition-transform group-hover:scale-110">
-                                                <FileText className="w-6 h-6 text-primary" />
+                                            <div className="w-12 h-12 rounded-2xl bg-primary/10 ring-1 ring-primary/15 shadow-sm flex items-center justify-center mb-3 transition-transform group-hover:scale-110">
+                                                <FileText className="w-5 h-5 text-primary" />
                                             </div>
-                                            <div className="flex items-center justify-center gap-2 text-accent bg-accent/5 px-4 py-2 rounded-full border border-accent/10 whitespace-nowrap mb-3">
-                                                <TrendingDown className="w-4 h-4 shrink-0" />
-                                                <span className="text-[10px] font-black uppercase tracking-widest leading-none">
-                                                    {results[0] ? `${Math.abs((input.current_bill_total || 0) - results[0].total).toFixed(2)} € ahorro mensual` : "Sin datos"}
+                                            <p className="text-xs font-bold uppercase tracking-wider text-text-muted mb-1">Nuevo coste mensual</p>
+                                            <p className="text-4xl font-900 text-text-primary tracking-tighter tabular-nums mb-3">
+                                                {results[0] ? `${results[0].total.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : "---"}
+                                            </p>
+                                            <div className="flex items-center justify-center gap-1.5 text-savings-text bg-savings-bg px-3.5 py-1.5 rounded-full border border-savings-border whitespace-nowrap">
+                                                <TrendingDown className="w-3.5 h-3.5 shrink-0" />
+                                                <span className="text-[11px] font-bold tracking-normal leading-none">
+                                                    {results[0] ? `Ahorras ${Math.abs((input.current_bill_total || 0) - results[0].total).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/mes` : "Sin datos"}
                                                 </span>
                                             </div>
-                                            <p className="text-4xl font-900 text-text-primary tracking-tighter">
-                                                {results[0] ? `${results[0].total.toFixed(2)} €` : "---"}
-                                            </p>
                                         </div>
                                         {results[0] && (
                                             <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0 z-20">
@@ -2272,20 +2282,23 @@ export default function ComparadorMain() {
                                         onClick={() => {
                                             if (results[0]) { setSelectedTariffId(results[0].tariff.id!); setStudyMode("annual"); setStep("study"); }
                                         }}
-                                        className={`bg-surface-2 border border-border/60 p-8 rounded-[2rem] relative overflow-hidden transition-all duration-300 group h-[260px] ${results[0] ? 'hover:shadow-xl hover:-translate-y-1 hover:border-border cursor-pointer' : 'opacity-50'}`}
+                                        className={`bg-surface-2 border border-border/60 p-7 rounded-[2rem] relative overflow-hidden transition-all duration-300 group min-h-[260px] ${results[0] ? 'hover:shadow-xl hover:-translate-y-1 hover:border-border cursor-pointer' : 'opacity-50'}`}
                                     >
                                         <div className="absolute -top-10 -right-10 w-40 h-40 bg-[radial-gradient(circle,var(--tw-gradient-stops))] from-accent/10 via-accent/0 to-transparent rounded-full blur-2xl opacity-70 transition-opacity duration-500 group-hover:opacity-100"></div>
                                         <div className="relative z-10 flex flex-col items-center justify-center text-center h-full transition-all duration-300">
-                                            <div className="w-14 h-14 rounded-2xl bg-accent/10 ring-1 ring-accent/15 shadow-sm flex items-center justify-center mb-4 transition-transform group-hover:scale-110">
-                                                <Calendar className="w-6 h-6 text-accent" />
+                                            <div className="w-12 h-12 rounded-2xl bg-accent/10 ring-1 ring-accent/15 shadow-sm flex items-center justify-center mb-3 transition-transform group-hover:scale-110">
+                                                <Calendar className="w-5 h-5 text-accent" />
                                             </div>
-                                            <div className="flex items-center justify-center gap-2 text-accent bg-accent/5 px-4 py-2 rounded-full border border-accent/10 whitespace-nowrap mb-3">
-                                                <TrendingDown className="w-4 h-4 shrink-0" />
-                                                <span className="text-[10px] font-black uppercase tracking-widest leading-none">
-                                                    {results[0] ? `${Math.abs(((input.current_bill_total || 0) - results[0].total) * 12).toFixed(2)} € ahorro anual` : "Sin datos"}
+                                            <p className="text-xs font-bold uppercase tracking-wider text-text-muted mb-1">Nuevo coste anual</p>
+                                            <p className="text-4xl font-900 text-text-primary tracking-tighter tabular-nums mb-3">
+                                                {results[0] ? `${(results[0].total * 12).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €` : "---"}
+                                            </p>
+                                            <div className="flex items-center justify-center gap-1.5 text-savings-text bg-savings-bg px-3.5 py-1.5 rounded-full border border-savings-border whitespace-nowrap">
+                                                <TrendingDown className="w-3.5 h-3.5 shrink-0" />
+                                                <span className="text-[11px] font-bold tracking-normal leading-none">
+                                                    {results[0] ? `Ahorras ${Math.abs(((input.current_bill_total || 0) - results[0].total) * 12).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/año` : "Sin datos"}
                                                 </span>
                                             </div>
-                                            <p className="text-4xl font-900 text-text-primary tracking-tighter">{results[0] ? `${(results[0].total * 12).toFixed(2)} €` : "---"}</p>
                                         </div>
                                         {results[0] && (
                                             <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0 z-20">
@@ -2301,12 +2314,12 @@ export default function ComparadorMain() {
                                         onClick={() => {
                                             if (results[0]) { setSelectedTariffId(results[0].tariff.id!); setStep("detail"); }
                                         }}
-                                        className={`bg-surface-2 border p-8 rounded-[2rem] relative overflow-hidden transition-all duration-300 group h-[260px] ${results[0] ? `hover:shadow-xl hover:-translate-y-1 cursor-pointer ${results[0].tariff.type === '3 Periodos' ? 'border-primary/30 ring-1 ring-primary/10' : 'border-orange-500/30 ring-1 ring-orange-500/10'}` : 'border-border/60 opacity-50'}`}
+                                        className={`bg-surface-2 border p-7 rounded-[2rem] relative overflow-hidden transition-all duration-300 group min-h-[260px] ${results[0] ? `hover:shadow-xl hover:-translate-y-1 cursor-pointer ${results[0].tariff.type === '3 Periodos' ? 'border-primary/30 ring-1 ring-primary/10' : 'border-orange-500/30 ring-1 ring-orange-500/10'}` : 'border-border/60 opacity-50'}`}
                                     >
                                         <div className={`absolute -top-10 -right-10 w-40 h-40 bg-[radial-gradient(circle,var(--tw-gradient-stops))] rounded-full blur-2xl opacity-70 transition-opacity duration-500 group-hover:opacity-100 ${results[0]?.tariff.type === '3 Periodos' ? 'from-primary/10 via-primary/0 to-transparent' : 'from-orange-500/10 via-orange-500/0 to-transparent'}`}></div>
                                         <div className="relative z-10 flex flex-col items-center justify-center text-center h-full transition-all duration-300">
-                                            <span className={`text-[9px] font-black uppercase tracking-widest mb-2 ${results[0]?.tariff.type === '3 Periodos' ? 'text-primary/70' : 'text-orange-500/70'}`}>Mejor tarifa</span>
-                                            <div className={`w-20 h-20 rounded-2xl shadow-sm ring-1 flex items-center justify-center mb-6 p-2 transition-transform group-hover:scale-110 ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/10 ring-primary/15' : 'bg-orange-500/10 ring-orange-500/15'}`}>
+                                            <span className={`text-[11px] font-bold uppercase tracking-wider mb-2 ${results[0]?.tariff.type === '3 Periodos' ? 'text-primary' : 'text-orange-700 dark:text-orange-400'}`}>Mejor tarifa</span>
+                                            <div className={`w-20 h-20 rounded-2xl shadow-sm ring-1 flex items-center justify-center mb-4 p-2 transition-transform group-hover:scale-110 ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/10 ring-primary/15' : 'bg-orange-500/10 ring-orange-500/15'}`}>
                                                 {results[0] ? (
                                                     <img
                                                         src={getLogoPath(results[0].tariff.company, mounted && resolvedTheme === 'dark') || '/logos/COR.svg'}
@@ -2317,16 +2330,23 @@ export default function ComparadorMain() {
                                                     <Trophy className="w-6 h-6 text-orange-500" />
                                                 )}
                                             </div>
-                                            <p className={`text-4xl font-900 mb-3 tracking-tighter ${results[0]?.tariff.type === "3 Periodos" ? "text-primary" : "text-orange-500"}`}>{results[0] ? `${results[0].tariff.e1_kwh.toFixed(6)}` : "---"}</p>
-                                            <div className={`flex items-center justify-center gap-2 px-4 py-2 rounded-full border whitespace-nowrap overflow-hidden ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/5 border-primary/10 text-primary' : 'bg-orange-500/5 border-orange-500/10 text-orange-500'}`}>
-                                                <span className="text-[10px] font-black uppercase tracking-widest leading-none">
+                                            <p className={`text-3xl font-900 mb-3 tracking-tight tabular-nums ${results[0]?.tariff.type === "3 Periodos" ? "text-primary" : "text-orange-700 dark:text-orange-400"}`}>
+                                                {results[0] ? (
+                                                    <>
+                                                        {results[0].tariff.e1_kwh.toLocaleString('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 })}
+                                                        <span className="text-sm font-bold ml-1 text-text-muted">€/kWh</span>
+                                                    </>
+                                                ) : "---"}
+                                            </p>
+                                            <div className={`flex items-center justify-center gap-2 px-3.5 py-1.5 rounded-full border whitespace-nowrap overflow-hidden max-w-full ${results[0]?.tariff.type === '3 Periodos' ? 'bg-primary/5 border-primary/10 text-primary' : 'bg-orange-500/5 border-orange-500/10 text-orange-700 dark:text-orange-400'}`}>
+                                                <span className="text-[11px] font-bold uppercase tracking-wider leading-none truncate">
                                                     {results[0] ? `${results[0].tariff.company} · ${results[0].tariff.name}` : "Sin datos"}
                                                 </span>
                                             </div>
                                         </div>
                                         {results[0] && (
                                             <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-1 group-hover:translate-x-0 z-20">
-                                                <div className={`${results[0]?.tariff.type === "3 Periodos" ? "bg-primary/10 text-primary border-primary/20" : "bg-orange-500/10 text-orange-500 border-orange-500/20"} p-2 rounded-xl backdrop-blur-md border shadow-sm`} title="Ver detalles de esta tarifa">
+                                                <div className={`${results[0]?.tariff.type === "3 Periodos" ? "bg-primary/10 text-primary border-primary/20" : "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20"} p-2 rounded-xl backdrop-blur-md border shadow-sm`} title="Ver detalles de esta tarifa">
                                                     <Eye className="w-4 h-4" />
                                                 </div>
                                             </div>
