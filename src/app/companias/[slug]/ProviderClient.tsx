@@ -8,7 +8,7 @@ import { Provider, providers } from "../providersData";
 import { useTariffs } from "@/hooks/useTariffs";
 import { useTheme } from "next-themes";
 import {
-    ArrowLeft, Star, StarHalf, ThumbsUp, ThumbsDown, Info,
+    Star, StarHalf, ThumbsUp, ThumbsDown, Info,
     CheckCircle2, AlertCircle, ChevronRight, BarChart3,
     ShieldCheck, Zap, AppWindow, Users, ShieldAlert,
     Newspaper, ArrowRight
@@ -93,7 +93,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
         <>
             <Navbar />
             <JsonLd data={breadcrumbSchema} />
-            <main className="min-h-screen bg-background pt-32 pb-24">
+            <main className="min-h-screen bg-background pt-6 sm:pt-8 pb-14 sm:pb-16">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumbs */}
                     <nav className="mb-6" aria-label="Breadcrumb">
@@ -109,13 +109,6 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                             </li>
                         </ol>
                     </nav>
-
-                    <div className="mb-8">
-                        <Link href="/companias" className="inline-flex items-center gap-2 text-primary text-[11px] font-black uppercase tracking-widest hover:gap-3 transition-all">
-                            <ArrowLeft className="w-4 h-4" />
-                            Volver al listado
-                        </Link>
-                    </div>
 
                     {/* Brand Profile Section */}
                     <div className="premium-card p-12 mb-12 relative overflow-hidden bg-white dark:bg-slate-900 border border-border shadow-2xl">
@@ -456,7 +449,7 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                     </div>
 
                     {/* FAQ Section — mismo contenido que el FAQPage schema en page.tsx */}
-                    <div className="mb-24 -mx-4 sm:-mx-6 lg:-mx-8">
+                    <div className="mb-10 md:mb-12 -mx-4 sm:-mx-6 lg:-mx-8">
                         <FaqSection
                             faqs={getProviderFaqs(provider)}
                             title={`Preguntas frecuentes sobre ${provider.name}`}
@@ -464,34 +457,45 @@ export default function ProviderClient({ provider }: { provider: Provider }) {
                     </div>
 
                     {/* Final CTA Section */}
-                    <div className="p-12 rounded-[3.5rem] bg-surface-3 dark:bg-slate-800/20 text-center space-y-10 border border-primary/10 dark:border-slate-800 shadow-sm relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] -mr-32 -mt-32 rounded-full"></div>
-                        <h3 className="text-3xl md:text-5xl font-900 text-text-primary tracking-tight leading-tight">¿Es {provider.name} la mejor <br/>opción para ahorrar hoy?</h3>
-                        <p className="text-text-secondary text-lg font-medium max-w-2xl mx-auto">Nuestro algoritmo analiza tu consumo real para confirmarte si esta es tu tarifa ganadora o si existe una opción más barata.</p>
+                    <div className="p-6 md:p-8 lg:px-10 lg:py-8 rounded-3xl bg-primary/5 dark:bg-slate-800/30 border border-primary/15 dark:border-slate-800 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-56 h-56 bg-primary/5 blur-[80px] -mr-24 -mt-24 rounded-full pointer-events-none"></div>
+                        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
+                            <div className="space-y-2.5 text-center lg:text-left max-w-2xl">
+                                <h3 className="font-heading text-2xl md:text-3xl font-900 text-text-primary tracking-tight leading-tight">
+                                    ¿Es {provider.name} la mejor opción para ahorrar hoy?
+                                </h3>
+                                <p className="text-sm md:text-base text-text-secondary font-medium leading-relaxed">
+                                    Nuestro algoritmo analiza tu consumo real para confirmarte si esta es tu tarifa ganadora o si existe una opción más barata.
+                                </p>
+                                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 pt-1">
+                                    {[
+                                        "Sin registro obligatorio",
+                                        "Resultado en menos de 30 segundos",
+                                        `Comparamos entre ${tariffs.length > 0 ? tariffs.length : 24} tarifas del mercado`,
+                                    ].map((b) => (
+                                        <div key={b} className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                                            <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                                            <span>{b}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
 
-                        <div className="flex flex-col md:flex-row flex-wrap items-center justify-center gap-x-10 gap-y-4 max-w-4xl mx-auto py-4">
-                             {[
-                                "Sin registro obligatorio",
-                                "Resultado en menos de 30 segundos",
-                                "Comparamos entre 24 tarifas del mercado"
-                             ].map((b, i) => (
-                                 <div key={i} className="flex items-center gap-3 text-sm font-700 text-text-secondary">
-                                     <div className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
-                                         <CheckCircle2 size={12} />
-                                     </div>
-                                     <span className="text-left leading-snug whitespace-nowrap">{b}</span>
-                                 </div>
-                             ))}
-                        </div>
-
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4 relative z-10">
-                            <Link href="/comparador" className="px-12 py-5 bg-primary text-white rounded-[2.5rem] font-900 text-lg hover:shadow-2xl shadow-primary/20 hover:-translate-y-1 transition-all">
-                                Calcular Ahorro Ahora
-                            </Link>
-                            <Link href="/blog/como-leer-entender-factura-luz-2026" className="px-12 py-5 bg-surface-2 border border-primary text-primary rounded-[2.5rem] font-900 text-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
-                                <Info className="w-5 h-5" />
-                                Guía de conceptos
-                            </Link>
+                            <div className="flex flex-col sm:flex-row lg:flex-col items-center lg:items-stretch justify-center gap-2.5 shrink-0">
+                                <Link
+                                    href="/comparador"
+                                    className="inline-flex items-center justify-center px-7 py-3.5 bg-primary hover:bg-primary-hover text-white rounded-xl font-body font-bold text-sm shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:scale-[0.98] transition-all whitespace-nowrap"
+                                >
+                                    Calcular ahorro ahora
+                                </Link>
+                                <Link
+                                    href="/blog/como-leer-entender-factura-luz-2026"
+                                    className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface border border-border hover:border-primary/40 text-text-primary hover:text-primary rounded-xl font-body font-bold text-sm transition-all whitespace-nowrap"
+                                >
+                                    <Info className="w-4 h-4" />
+                                    Guía de conceptos
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>

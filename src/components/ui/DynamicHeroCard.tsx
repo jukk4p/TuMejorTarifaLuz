@@ -46,23 +46,15 @@ function AnimatedNumber({ value, precision = 2, suffix = "" }: { value: number, 
   return <span ref={ref}>0</span>;
 }
 
-const getLogoScale = (companyName: string) => {
-  const name = companyName.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  if (name.includes("iberdrola")) return "scale-[1.5]";
-  if (name.includes("endesa")) return "scale-[0.75]";
-  if (name.includes("naturgy")) return "scale-[1.4]";
-  if (name.includes("repsol")) return "scale-[1.4]";
-  if (name.includes("octopus")) return "scale-[1.35]";
-  if (name.includes("totalenerg")) return "scale-[1.25]";
-  if (name.includes("imagina")) return "scale-[1.4]";
-  if (name.includes("nufri")) return "scale-[1.2]";
-  if (name.includes("vm") || name.includes("energya")) return "scale-[1.3]";
-  if (name.includes("chc")) return "scale-[1.3]";
-  if (name.includes("referencia") || name.includes("cor")) return "scale-[1.2]";
-  if (name.includes("visalia")) return "scale-[0.95]";
-  if (name.includes("atulado")) return "scale-[1.1]";
-  return "scale-100";
-};
+function formatRelativeTime(ts: number): string {
+  const diffMins = Math.floor((Date.now() - ts) / 60000);
+  if (diffMins < 1) return "Personalizado hace un momento";
+  if (diffMins < 60) return `Personalizado hace ${diffMins} min`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `Personalizado hace ${diffHours} h`;
+  const diffDays = Math.floor(diffHours / 24);
+  return `Personalizado hace ${diffDays} ${diffDays === 1 ? "día" : "días"}`;
+}
 
 export default function DynamicHeroCard() {
   const [data, setData] = useState<ComparisonData | null>(null);
@@ -125,7 +117,7 @@ export default function DynamicHeroCard() {
                     <div className="flex-1 space-y-3 md:space-y-5 text-center">
                        <p className="text-[11px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Tarifa actual</p>
                        <div className="mx-auto h-14 md:h-20 w-32 md:w-40 bg-surface border border-border/50 rounded-2xl flex items-center justify-center p-3 md:p-4">
-                          <Image src="/logos/logo_iberdrola.png" alt="Iberdrola" width={217} height={163} className="object-contain h-auto w-auto max-h-full scale-[1.6]" priority sizes="(max-width: 768px) 100px, 120px" />
+                          <Image src="/logos/logo_iberdrola.png" alt="Iberdrola" width={201} height={49} className="object-contain max-h-8 md:max-h-10 max-w-full w-auto h-auto" priority sizes="(max-width: 768px) 100px, 120px" />
                        </div>
                        <div className="flex items-baseline gap-1 md:gap-1.5 justify-center">
                           <span className="text-xl sm:text-3xl md:text-4xl font-900 tracking-tight" style={{ color: 'var(--color-text-heading)' }}>0,135</span>
@@ -146,7 +138,7 @@ export default function DynamicHeroCard() {
                     <div className="flex-1 space-y-3 md:space-y-5 text-center">
                        <p className="text-[11px] md:text-xs font-semibold tracking-wide text-savings-text">Recomendada</p>
                        <div className="mx-auto h-14 md:h-20 w-32 md:w-40 bg-surface border border-primary/20 rounded-2xl flex items-center justify-center p-3 md:p-4">
-                          <Image src="/logos/logo_imaginaenergia.png" alt="Imagina" width={260} height={240} className="object-contain h-auto w-auto max-h-full scale-140" priority sizes="(max-width: 768px) 100px, 120px" />
+                          <Image src="/logos/logo_imaginaenergia.png" alt="Imagina" width={235} height={224} className="object-contain max-h-8 md:max-h-10 max-w-full w-auto h-auto" priority sizes="(max-width: 768px) 100px, 120px" />
                        </div>
                        <div className="flex items-baseline gap-1 md:gap-1.5 justify-center">
                           <span className="text-xl sm:text-3xl md:text-4xl font-900 tracking-tight text-savings-text">0,108</span>
@@ -194,7 +186,6 @@ export default function DynamicHeroCard() {
                     <p className="text-[11px] md:text-xs font-semibold tracking-wide" style={{ color: 'var(--color-text-muted)' }}>Análisis personalizado</p>
                      <div className="text-sm sm:text-base md:text-lg font-black tracking-tight flex items-center gap-2 text-primary">
                       Comparativa completada
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary opacity-80" />
                     </div>
                  </div>
                  <div className="px-3 md:px-4 py-1.5 md:py-2 border border-border rounded-full flex items-center gap-1.5 md:gap-2.5 bg-surface-2/60">
@@ -222,7 +213,7 @@ export default function DynamicHeroCard() {
                                alt={data.current.company} 
                                width={100} 
                                height={28} 
-                               className={`object-contain h-auto w-auto max-h-full transition-transform duration-500 ${getLogoScale(data.current.company)}`}
+                               className="object-contain max-h-8 md:max-h-10 max-w-full w-auto h-auto"
                                priority
                                sizes="(max-width: 768px) 80px, 100px"
                              />
@@ -230,9 +221,15 @@ export default function DynamicHeroCard() {
                             <span className="text-[11px] font-black uppercase">{data.current.company}</span>
                           )}
                        </div>
-                       <div className="flex items-baseline gap-1 md:gap-1.5 justify-center">
-                          <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight"><AnimatedNumber value={data.current.price} precision={3} /></span>
-                          <span className="text-[11px] md:text-xs font-bold" style={{ color: 'var(--color-text-muted)' }}>€/kWh</span>
+                       <div className="flex items-baseline gap-1 md:gap-1.5 justify-center min-h-[28px] md:min-h-[36px]">
+                          {data.current.price > 0 ? (
+                            <>
+                              <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight"><AnimatedNumber value={data.current.price} precision={3} /></span>
+                              <span className="text-[11px] md:text-xs font-bold" style={{ color: 'var(--color-text-muted)' }}>€/kWh</span>
+                            </>
+                          ) : (
+                            <span className="text-xs md:text-sm font-semibold text-text-muted">Según tu factura</span>
+                          )}
                        </div>
                     </motion.div>
 
@@ -265,7 +262,7 @@ export default function DynamicHeroCard() {
                                alt={data.recommended.company} 
                                width={90} 
                                height={28} 
-                               className={`object-contain h-auto w-auto max-h-full transition-transform duration-500 ${getLogoScale(data.recommended.company)}`}
+                               className="object-contain max-h-8 md:max-h-10 max-w-full w-auto h-auto"
                                priority
                                sizes="(max-width: 768px) 70px, 90px"
                              />
@@ -312,7 +309,7 @@ export default function DynamicHeroCard() {
                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
                         <History size={14} className="text-primary" />
                      </div>
-                     <p className="text-[11px] md:text-xs font-medium text-text-muted">Personalizado hace {Math.round((Date.now() - data.timestamp) / 1000 / 60)} min</p>
+                     <p className="text-[11px] md:text-xs font-medium text-text-muted">{formatRelativeTime(data.timestamp)}</p>
                   </div>
                   <motion.button
                     whileHover={{ x: 3 }}

@@ -87,7 +87,7 @@ export default function RegistroPage() {
         <div className="min-h-screen bg-mesh selection:bg-primary/20">
             <Navbar />
             
-            <main className="relative pt-32 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <main className="relative pt-10 sm:pt-14 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
                 {/* Background Decorations */}
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                     <div className="absolute top-[20%] right-[-5%] w-[40rem] h-[40rem] bg-primary/5 rounded-full blur-[120px] animate-pulse"></div>

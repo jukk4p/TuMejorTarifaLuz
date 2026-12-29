@@ -61,10 +61,10 @@ export default function BlogClient() {
                 { name: "Blog", item: "/blog" }
             ])} />
             <JsonLd data={getBlogPostingSchema(blogPosts.slice(0, 3))} />
-            <main className="min-h-screen bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-6 sm:pt-8 pb-14 sm:pb-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumb */}
-                    <nav aria-label="Breadcrumb" className="mb-8">
+                    <nav aria-label="Breadcrumb" className="mb-5">
                         <ol className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-text-muted">
                             <li><Link href="/" className="hover:text-primary transition-colors">Inicio</Link></li>
                             <li className="flex items-center gap-2">
@@ -75,11 +75,11 @@ export default function BlogClient() {
                     </nav>
 
                     {/* Header */}
-                    <div className="text-center max-w-3xl mx-auto mb-16 px-4">
-                        <h1 className="font-heading text-4xl md:text-6xl font-bold text-text-primary mb-6 tracking-tight leading-[1.1]">
+                    <div className="text-center max-w-3xl mx-auto mb-8 px-4">
+                        <h1 className="font-heading text-3xl md:text-5xl font-bold text-text-primary mb-3 tracking-tight leading-[1.1]">
                             Blog de <span className="text-primary italic">Ahorro Energético</span>
                         </h1>
-                        <p className="text-lg text-text-secondary font-medium mb-4">
+                        <p className="text-base text-text-secondary font-medium mb-2.5">
                             Consejos, guías y noticias para que tomes el control de tu factura de luz y descubras cómo optimizar tu consumo.
                         </p>
                         <div className="text-[13px] text-text-muted font-medium">
@@ -87,73 +87,26 @@ export default function BlogClient() {
                         </div>
                     </div>
 
-                    {/* Featured Article - Only shown in "Todos" and no search */}
-                    {!searchQuery && selectedCategory === "Todos" && (
-                        <div className="mb-16">
-                            <article className="relative bg-surface rounded-[2rem] overflow-hidden border border-border shadow-xl group">
-                                <div className="flex flex-col lg:flex-row">
-                                    <div className="lg:w-[60%] relative aspect-video lg:aspect-auto min-h-[300px]">
-                                        <Image
-                                            src={featuredPost.image}
-                                            alt={featuredPost.imageAlt}
-                                            fill
-                                            sizes="(max-width: 1024px) 100vw, 60vw"
-                                            className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                                    </div>
-                                    <div className="lg:w-[40%] p-8 lg:p-12 flex flex-col justify-center">
-                                        <div className="flex items-center gap-4 mb-6">
-                                            <span className="bg-primary text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                                                {featuredPost.category}
-                                            </span>
-                                            <span className="text-[11px] font-bold text-text-muted uppercase tracking-widest">
-                                                {new Date(featuredPost.date).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
-                                            </span>
-                                        </div>
-                                        <h2 className="text-2xl lg:text-3xl font-900 text-text-primary mb-6 leading-tight group-hover:text-primary transition-colors">
-                                            <Link href={`/blog/${featuredPost.slug}`}>
-                                                {featuredPost.title}
-                                            </Link>
-                                        </h2>
-                                        <p className="text-text-muted mb-8 line-clamp-3 leading-relaxed">
-                                            {featuredPost.excerpt}
-                                        </p>
-                                        <div className="flex items-center justify-between mt-auto pt-8 border-t border-border">
-                                            <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
-                                                {featuredPost.readTime}
-                                            </span>
-                                            <Link href={`/blog/${featuredPost.slug}`} className="inline-flex items-center gap-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg hover:-translate-y-1">
-                                                Leer guía completa
-                                                <ArrowRight size={16} />
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    )}
-
-                    {/* Search and Category Navigation */}
-                    <div className="max-w-4xl mx-auto mb-16 space-y-8 relative">
+                    {/* Search and Category Navigation (always above content so filtering never jumps) */}
+                    <div className="max-w-4xl mx-auto mb-10 space-y-4 relative">
                         <div className="absolute inset-0 pointer-events-none">
-                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl"></div>
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[360px] bg-primary/5 rounded-full blur-3xl"></div>
                             <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] dark:opacity-[0.05]" style={{ backgroundImage: `radial-gradient(circle at 2px 2px, var(--primary) 1px, transparent 0)`, backgroundSize: '40px 40px' }}></div>
                         </div>
                         {/* Search Bar */}
                         <div className="relative group z-10">
-                            <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" size={20} />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" size={18} />
                             <input
                                 type="text"
                                 placeholder="Busca guías de ahorro, tarifas, autoconsumo..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full bg-surface-2 border-2 border-border rounded-[2rem] py-5 pl-16 pr-8 outline-none focus:border-primary/50 focus:shadow-2xl focus:shadow-primary/5 transition-all text-sm font-medium dark:text-white"
+                                className="w-full bg-surface-2 border-2 border-border rounded-2xl py-3.5 pl-12 pr-10 outline-none focus:border-primary/50 focus:shadow-lg focus:shadow-primary/5 transition-all text-sm font-medium dark:text-white"
                             />
                             {searchQuery && (
                                 <button 
                                     onClick={() => setSearchQuery("")}
-                                    className="absolute right-6 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
                                 >
                                     <X size={18} />
                                 </button>
@@ -161,14 +114,14 @@ export default function BlogClient() {
                         </div>
 
                         {/* Category Navigation */}
-                        <div className="flex flex-wrap items-center justify-center gap-3 relative z-10">
+                        <div className="flex flex-wrap items-center justify-center gap-2 relative z-10">
                             {categories.map((cat, i) => (
                                     <button
                                         key={i}
                                         onClick={() => setSelectedCategory(cat.name)}
-                                        className={`flex items-center gap-2 px-6 py-3 rounded-2xl text-[11px] font-bold uppercase tracking-widest transition-all duration-300 border
+                                        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-widest transition-all duration-200 border
                                             ${selectedCategory === cat.name
-                                                ? "bg-primary text-white border-primary shadow-xl shadow-primary/20 scale-105"
+                                                ? "bg-primary text-white border-primary shadow-md shadow-primary/20"
                                                 : "bg-surface-2 text-text-secondary border-transparent hover:bg-surface-3"
                                             }`}
                                     >
@@ -178,6 +131,53 @@ export default function BlogClient() {
                             ))}
                         </div>
                     </div>
+
+                    {/* Featured Article - Only shown in "Todos" and no search */}
+                    {!searchQuery && selectedCategory === "Todos" && (
+                        <div className="mb-10">
+                            <article className="relative bg-surface rounded-3xl overflow-hidden border border-border shadow-xl group">
+                                <div className="flex flex-col lg:flex-row">
+                                    <div className="lg:w-[54%] relative aspect-video lg:aspect-auto min-h-[240px]">
+                                        <Image
+                                            src={featuredPost.image}
+                                            alt={featuredPost.imageAlt}
+                                            fill
+                                            sizes="(max-width: 1024px) 100vw, 54vw"
+                                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                                    </div>
+                                    <div className="lg:w-[46%] p-6 lg:p-8 flex flex-col justify-center">
+                                        <div className="flex items-center gap-3 mb-3.5">
+                                            <span className="bg-primary text-white text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                                                {featuredPost.category}
+                                            </span>
+                                            <span className="text-[11px] font-bold text-text-muted uppercase tracking-widest">
+                                                {new Date(featuredPost.date).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
+                                            </span>
+                                        </div>
+                                        <h2 className="text-2xl lg:text-[26px] font-900 text-text-primary mb-3 leading-tight group-hover:text-primary transition-colors">
+                                            <Link href={`/blog/${featuredPost.slug}`}>
+                                                {featuredPost.title}
+                                            </Link>
+                                        </h2>
+                                        <p className="text-sm md:text-base text-text-muted mb-5 line-clamp-3 leading-relaxed">
+                                            {featuredPost.excerpt}
+                                        </p>
+                                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-border">
+                                            <span className="text-xs font-bold text-text-muted uppercase tracking-widest">
+                                                {featuredPost.readTime}
+                                            </span>
+                                            <Link href={`/blog/${featuredPost.slug}`} className="inline-flex items-center gap-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-primary dark:hover:bg-primary dark:hover:text-white transition-all shadow-lg hover:-translate-y-0.5">
+                                                Leer guía completa
+                                                <ArrowRight size={16} />
+                                            </Link>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    )}
 
                     {/* Blog Grid */}
                     {gridPosts.length > 0 ? (
@@ -259,41 +259,44 @@ export default function BlogClient() {
                         </div>
                     )}
 
-                    {/* Newsletter / CTA */}
-                    <div className="mt-32 bg-surface-3 dark:bg-slate-800/50 rounded-[2.5rem] p-12 md:p-20 text-center relative overflow-hidden border border-primary/10 dark:border-slate-700">
-                        <div className="absolute top-0 right-0 w-80 h-80 bg-primary/5 rounded-full -mr-40 -mt-40 blur-3xl"></div>
-                        <div className="relative z-10 max-w-4xl mx-auto">
-                            <h2 className="text-3xl md:text-4xl font-900 text-slate-900 dark:text-white mb-6 uppercase tracking-tight">¿Quieres más consejos de ahorro?</h2>
-                            <p className="text-lg text-text-muted mb-12 font-medium">Únete a nuestra newsletter y recibe una selección quincenal de las mejores tarifas y trucos energéticos.</p>
-                            
-                            <ul className="grid sm:grid-cols-3 gap-12 mb-12 text-left">
-                                {[
-                                    "Las mejores tarifas de la semana",
-                                    "Alertas de bajada del Pool",
-                                    "Guías exclusivas anticipadas"
-                                ].map((bullet, idx) => (
-                                    <li key={idx} className="flex items-center gap-3">
-                                        <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                                            <Check size={12} className="text-primary" />
-                                        </div>
-                                        <span className="text-xs font-bold text-slate-700 dark:text-slate-300 leading-tight uppercase tracking-tighter md:whitespace-nowrap">{bullet}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                    {/* Bottom CTA */}
+                    <div className="mt-12 md:mt-16 p-6 md:p-8 lg:px-10 lg:py-8 rounded-3xl bg-primary/5 dark:bg-slate-800/30 border border-primary/15 dark:border-slate-700 relative overflow-hidden">
+                        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
+                            <div className="space-y-2.5 text-center lg:text-left max-w-2xl">
+                                <h2 className="font-heading text-2xl md:text-3xl font-900 text-text-primary leading-tight tracking-tight">
+                                    ¿Listo para comprobar cuánto{' '}
+                                    <span className="text-primary italic">puedes ahorrar</span>?
+                                </h2>
+                                <p className="text-sm md:text-base text-text-secondary font-medium leading-relaxed">
+                                    Sube tu factura en 30 segundos o crea una cuenta gratuita para recibir alertas reales cuando baje tu tarifa.
+                                </p>
+                                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 pt-1">
+                                    {['100% gratis', 'Sin llamadas comerciales', 'Alertas reales de bajada'].map((label) => (
+                                        <span key={label} className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                                            <span className="w-4 h-4 rounded-full bg-accent/15 text-accent inline-flex items-center justify-center shrink-0">
+                                                <Check size={11} strokeWidth={3} />
+                                            </span>
+                                            {label}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
 
-                            <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto mb-6" onSubmit={(e) => e.preventDefault()}>
-                                <input
-                                    type="email"
-                                    placeholder="Tu correo electrónico"
-                                    className="flex-grow bg-surface-2 border-2 border-slate-100 dark:border-slate-700 rounded-2xl px-8 py-5 outline-none focus:border-primary/30 transition-all text-sm font-bold"
-                                />
-                                <button className="bg-primary hover:bg-primary-hover text-white font-black px-10 py-5 rounded-2xl transition-all shadow-xl shadow-primary/20 hover:scale-105 flex items-center justify-center gap-3">
-                                    Suscribirme
-                                </button>
-                            </form>
-                            <p className="text-[12px] text-slate-400 font-bold uppercase tracking-widest">
-                                Sin spam. Baja cuando quieras.
-                            </p>
+                            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center justify-center lg:items-end gap-3 shrink-0">
+                                <Link
+                                    href="/comparador?mode=upload"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-body font-bold text-sm rounded-xl shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:scale-[0.98] transition-all whitespace-nowrap"
+                                >
+                                    Comparar mi factura
+                                    <ArrowRight size={16} />
+                                </Link>
+                                <Link
+                                    href="/registro"
+                                    className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 bg-surface border border-border hover:border-primary/40 text-text-primary hover:text-primary font-body font-bold text-sm rounded-xl transition-all whitespace-nowrap"
+                                >
+                                    Activar alertas gratis
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>

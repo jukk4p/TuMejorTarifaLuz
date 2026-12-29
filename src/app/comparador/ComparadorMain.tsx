@@ -826,11 +826,11 @@ export default function ComparadorMain() {
 
             {/* HEADER BREADCRUMBS (Steps 1, 2, 3) */}
             {(step === "input" || step === "validation" || step === "results") && (
-                <div className="bg-surface/90 border-b border-border/50 py-4 sm:py-5 w-full">
+                <div className="bg-surface/90 border-b border-border/50 py-2.5 sm:py-3 w-full">
                     <div className="max-w-7xl mx-auto px-2 sm:px-4 flex items-center justify-center gap-1 sm:gap-4 w-full">
                         
                         {/* Step 1: Carga */}
-                        <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 rounded-full transition-all duration-500 ease-out ${step === "input" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : "bg-primary/10 text-primary opacity-100"}`}>
+                        <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 rounded-full transition-all duration-500 ease-out ${step === "input" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : "bg-primary/10 text-primary opacity-100"}`}>
                             <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "input" ? "bg-white text-primary shadow-sm" : "bg-primary text-white"}`}>
                                 {step === "input" ? "1" : <Check className="w-3.5 h-3.5" strokeWidth={3} />}
                             </div>
@@ -846,7 +846,7 @@ export default function ComparadorMain() {
 
                         {/* Middle Step: Only for Upload Method */}
                         {inputMethod !== "manual" && (
-                            <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 rounded-full transition-all duration-500 ease-out ${step === "validation" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : step === "results" ? "bg-primary/10 text-primary opacity-100" : "bg-transparent text-text-muted hover:bg-surface-2 scale-95 opacity-80"}`}>
+                            <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 rounded-full transition-all duration-500 ease-out ${step === "validation" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : step === "results" ? "bg-primary/10 text-primary opacity-100" : "bg-transparent text-text-muted hover:bg-surface-2 scale-95 opacity-80"}`}>
                                 <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "validation" ? "bg-white text-primary shadow-sm" : step === "results" ? "bg-primary text-white" : "bg-surface-2 border border-border"}`}>
                                     {step === "results" ? <Check className="w-3.5 h-3.5" strokeWidth={3} /> : "2"}
                                 </div>
@@ -860,7 +860,7 @@ export default function ComparadorMain() {
                         </div>
 
                         {/* Final Step: Resultados */}
-                        <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 rounded-full transition-all duration-500 ease-out ${step === "results" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : "bg-transparent text-text-muted hover:bg-surface-2 scale-95 opacity-80"}`}>
+                        <div className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 rounded-full transition-all duration-500 ease-out ${step === "results" ? "bg-primary text-white shadow-md shadow-primary/20 scale-100" : "bg-transparent text-text-muted hover:bg-surface-2 scale-95 opacity-80"}`}>
                             <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black transition-colors duration-500 ${step === "results" ? "bg-white text-primary shadow-sm" : "bg-surface-2 border border-border"}`}>
                                 {inputMethod === "manual" ? "2" : "3"}
                             </div>
@@ -871,14 +871,14 @@ export default function ComparadorMain() {
                 </div>
             )}
 
-            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6">
 
                 {/* STEP 1: INPUT/DATA ENTRY */}
                 {/* STEP 1: INPUT/DATA ENTRY */}
                 {step === "input" && !inputMethod && (
-                    <div className="max-w-5xl mx-auto py-12 px-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                        <div className="text-center mb-16">
-                            <h1 className="text-4xl md:text-5xl font-900 text-text-primary mb-6 tracking-tight">
+                    <div className="max-w-5xl mx-auto py-5 md:py-6 px-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                        <div className="text-center mb-8">
+                            <h1 className="text-4xl md:text-5xl font-900 text-text-primary mb-3 tracking-tight">
                                 ¿Cómo quieres <span className="text-primary italic">empezar</span>?
                             </h1>
                             <p className="text-lg text-text-secondary font-medium max-w-2xl mx-auto leading-relaxed">
@@ -886,26 +886,26 @@ export default function ComparadorMain() {
                             </p>
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-8">
+                        <div className="grid md:grid-cols-2 gap-6">
                             {/* Option 1: AI Analysis */}
                             <button 
                                 onClick={() => setInputMethod("upload")}
-                                className="premium-card premium-glow bg-dot-pattern group p-10 md:p-14 text-center hover:border-primary/50 transition-all duration-500 relative overflow-hidden flex flex-col h-full active:scale-[0.98]"
+                                className="premium-card premium-glow bg-dot-pattern group p-6 md:p-8 text-center hover:border-primary/50 transition-all duration-500 relative overflow-hidden flex flex-col h-full active:scale-[0.98]"
                             >
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-primary/10 transition-colors"></div>
-                                <div className="w-24 h-24 bg-primary/10 rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 shadow-2xl shadow-primary/10 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
-                                    <FileUp className="w-12 h-12 text-primary" />
+                                <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-2xl shadow-primary/10 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                                    <FileUp className="w-8 h-8 text-primary" />
                                 </div>
-                                <h3 className="text-2xl font-800 text-text-primary mb-4">Análisis por Factura</h3>
-                                <p className="text-text-secondary text-base mb-10 leading-relaxed flex-grow">
+                                <h3 className="text-2xl font-800 text-text-primary mb-2.5">Análisis por Factura</h3>
+                                <p className="text-text-secondary text-base mb-6 leading-relaxed flex-grow">
                                     Sube tu factura en PDF o foto. Nuestra <span className="text-primary font-bold">tecnología experta</span> extraerá automáticamente tu potencia y consumos reales de cada tramo en segundos.
                                 </p>
-                                <div className="space-y-4 flex flex-col items-center">
-                                    <span className="w-fit px-10 bg-primary text-white font-bold py-4 rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center gap-2 group-hover:bg-primary-hover transition-all mx-auto">
+                                <div className="space-y-3 flex flex-col items-center">
+                                    <span className="w-fit px-10 bg-primary text-white font-bold py-3 rounded-2xl shadow-xl shadow-primary/20 flex items-center justify-center gap-2 group-hover:bg-primary-hover transition-all mx-auto">
                                         Subir mi factura
                                         <ArrowRight size={18} />
                                     </span>
-                                    <p className="text-[11px] font-bold text-primary tracking-wider bg-primary/5 py-2 px-4 rounded-full inline-block">Recomendado • Máxima precisión</p>
+                                    <p className="text-[11px] font-bold text-primary tracking-wider bg-primary/5 py-1.5 px-4 rounded-full inline-block">Recomendado • Máxima precisión</p>
                                     <p className="text-xs font-medium text-text-muted flex items-center justify-center gap-1.5">
                                         <ShieldCheck size={14} className="text-primary shrink-0" aria-hidden="true" />
                                         <span>PDF o foto · Datos anonimizados · Sin registro</span>
@@ -916,21 +916,21 @@ export default function ComparadorMain() {
                             {/* Option 2: Manual Input */}
                             <button 
                                 onClick={() => setInputMethod("manual")}
-                                className="premium-card group p-10 md:p-14 text-center hover:border-primary/30 hover:-translate-y-1 hover:shadow-2xl transition-all duration-500 relative overflow-hidden flex flex-col h-full active:scale-[0.98]"
+                                className="premium-card group p-6 md:p-8 text-center hover:border-primary/30 hover:-translate-y-1 hover:shadow-2xl transition-all duration-500 relative overflow-hidden flex flex-col h-full active:scale-[0.98]"
                             >
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-slate-100 dark:bg-slate-800/20 rounded-full -mr-16 -mt-16 blur-3xl group-hover:bg-primary/5 transition-colors"></div>
-                                <div className="w-24 h-24 bg-slate-50 dark:bg-slate-800/50 rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 group-hover:scale-105 group-hover:-rotate-2 transition-transform duration-500">
-                                    <Sliders className="w-12 h-12 text-text-muted transition-colors group-hover:text-primary" />
+                                <div className="w-16 h-16 bg-slate-50 dark:bg-slate-800/50 rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:scale-105 group-hover:-rotate-2 transition-transform duration-500">
+                                    <Sliders className="w-8 h-8 text-text-muted transition-colors group-hover:text-primary" />
                                 </div>
-                                <h3 className="text-2xl font-800 text-text-primary mb-4 text-center">Entrada Manual</h3>
-                                <p className="text-text-secondary text-base mb-10 leading-relaxed flex-grow">
+                                <h3 className="text-2xl font-800 text-text-primary mb-2.5 text-center">Entrada Manual</h3>
+                                <p className="text-text-secondary text-base mb-6 leading-relaxed flex-grow">
                                     Si ya tienes tus datos a mano o quieres simular un consumo específico, utiliza nuestro formulario técnico simplificado.
                                 </p>
-                                <div className="space-y-4 flex flex-col items-center">
-                                    <span className="w-fit px-10 bg-white dark:bg-surface-2 text-text-primary font-bold py-4 rounded-2xl shadow-lg border border-slate-200 dark:border-border/50 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/80 transition-all flex items-center justify-center mx-auto">
+                                <div className="space-y-3 flex flex-col items-center">
+                                    <span className="w-fit px-10 bg-white dark:bg-surface-2 text-text-primary font-bold py-3 rounded-2xl shadow-lg border border-slate-200 dark:border-border/50 group-hover:bg-slate-50 dark:group-hover:bg-slate-800/80 transition-all flex items-center justify-center mx-auto">
                                         Introducir datos a mano
                                     </span>
-                                    <p className="text-[11px] font-bold text-text-secondary tracking-widest bg-slate-100 dark:bg-slate-800/40 py-2 px-4 rounded-full inline-block">Control total • Sin archivos</p>
+                                    <p className="text-[11px] font-bold text-text-secondary tracking-widest bg-slate-100 dark:bg-slate-800/40 py-1.5 px-4 rounded-full inline-block">Control total • Sin archivos</p>
                                 </div>
                             </button>
                         </div>
@@ -938,9 +938,9 @@ export default function ComparadorMain() {
                 )}
 
                 {step === "input" && inputMethod && (
-                    <div className="flex flex-col lg:flex-row gap-8 animate-in fade-in duration-500">
+                    <div className="flex flex-col lg:flex-row gap-6 animate-in fade-in duration-500">
                         <aside className="w-full lg:w-[400px] shrink-0 flex flex-col">
-                            <div className={`premium-card bg-dot-pattern p-6 flex-1 h-full flex flex-col shadow-2xl shadow-primary/20 transition-all duration-700 hover:shadow-primary/30 relative overflow-hidden ${isProcessing ? 'shadow-inner' : ''}`}>
+                            <div className={`premium-card bg-dot-pattern p-5 flex-1 h-full flex flex-col shadow-2xl shadow-primary/20 transition-all duration-700 hover:shadow-primary/30 relative overflow-hidden ${isProcessing ? 'shadow-inner' : ''}`}>
                                 {isProcessing && (
                                     <div className="absolute inset-0 z-30 pointer-events-none overflow-hidden">
                                         <div className="absolute inset-0 bg-primary/[0.02] backdrop-blur-[1px]"></div>
@@ -951,7 +951,7 @@ export default function ComparadorMain() {
                                 <div className="absolute inset-0 bg-gradient-to-b from-white/80 to-transparent dark:from-surface/80 dark:to-transparent pointer-events-none rounded-[1.5rem]"></div>
                                 
                                 <div className={`relative z-10 flex-1 flex flex-col transition-all duration-700 ${isProcessing ? 'opacity-40 blur-[1px]' : ''}`}>
-                                    <div className="flex items-center justify-between mb-8">
+                                    <div className="flex items-center justify-between mb-4">
                                         <div className="flex items-center gap-3">
                                             <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
                                                 <Terminal className="text-primary w-5 h-5" />
@@ -973,11 +973,11 @@ export default function ComparadorMain() {
                                         </button>
                                     </div>
 
-                                    <div className="space-y-6">
+                                    <div className="space-y-4">
                                         {inputMethod === "upload" && (
                                             <label
                                                 htmlFor="ocr-upload-sidebar"
-                                                className="border-2 border-dashed border-primary/20 rounded-[1.25rem] p-8 bg-white/5 dark:bg-white/5 flex flex-col items-center gap-3 cursor-pointer hover:bg-primary/5 transition-all group relative overflow-hidden"
+                                                className="border-2 border-dashed border-primary/20 rounded-[1.25rem] p-6 bg-white/5 dark:bg-white/5 flex flex-col items-center gap-3 cursor-pointer hover:bg-primary/5 transition-all group relative overflow-hidden"
                                             >
                                                 <input
                                                     id="ocr-upload-sidebar"
@@ -996,15 +996,15 @@ export default function ComparadorMain() {
                                         )}
 
                                         {inputMethod === "manual" && (
-                                            <div className="space-y-4">
-                                                <div className="flex justify-center py-2">
+                                            <div className="space-y-3">
+                                                <div className="flex justify-center py-0.5">
                                                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/[0.03] border border-primary/10 rounded-full">
                                                         <div className="w-1 h-1 bg-primary rounded-full animate-pulse"></div>
                                                         <span className="text-[11px] font-900 uppercase tracking-[0.2em] text-primary">Ajuste técnico manual</span>
                                                     </div>
                                                 </div>
 
-                                                <div className="space-y-4">
+                                                <div className="space-y-3">
                                                     <div className="space-y-2">
                                                         <h4 className="text-[11px] font-bold text-text-muted uppercase tracking-widest px-1">Información Factura</h4>
                                                         <div className="grid grid-cols-2 gap-3">
@@ -1112,7 +1112,7 @@ export default function ComparadorMain() {
                                                     <button 
                                                         onClick={() => startAnalysis(true)} 
                                                         disabled={isProcessing} 
-                                                        className="w-full bg-primary hover:bg-emerald-600 text-white font-black text-xs uppercase tracking-widest h-14 rounded-[1.25rem] shadow-xl shadow-primary/20 flex items-center justify-center gap-3 transition-all active:scale-95 disabled:opacity-50"
+                                                        className="w-full bg-primary hover:bg-emerald-600 text-white font-black text-xs uppercase tracking-widest h-11 rounded-[1.25rem] shadow-xl shadow-primary/20 flex items-center justify-center gap-3 transition-all active:scale-95 disabled:opacity-50"
                                                     >
                                                         {isProcessing ? (
                                                             <>
@@ -1136,14 +1136,14 @@ export default function ComparadorMain() {
 
                         <section className="flex-1 flex flex-col space-y-6">
                             {(inputMethod === "upload" && !hasAnalyzed && !isProcessing) ? (
-                                <div className="premium-card p-6 md:p-14 relative overflow-hidden flex flex-col items-center justify-center text-center flex-1 h-full min-h-[440px] max-w-[720px] mx-auto group !border-none shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-500">
+                                <div className="premium-card p-6 md:p-9 relative overflow-hidden flex flex-col items-center justify-center text-center flex-1 h-full min-h-[340px] w-full group !border-none shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-500">
                                     <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] -mr-64 -mt-64 group-hover:bg-primary/10 transition-colors duration-700"></div>
                                     <div className="absolute bottom-0 left-0 w-96 h-96 bg-ai-purple/10 rounded-full blur-[80px] -ml-48 -mb-48 group-hover:bg-ai-purple/15 transition-colors duration-700"></div>
 
                                     <div className="relative z-10 max-w-full sm:max-w-2xl w-full px-4 sm:px-0">
                                         <label
                                             htmlFor="ocr-upload-main"
-                                            className="block w-full border-2 border-dashed border-primary/20 rounded-[2.5rem] p-8 sm:p-16 bg-white/5 dark:bg-white/5 hover:bg-primary/5 hover:border-primary/40 transition-all cursor-pointer group/upload"
+                                            className="block w-full border-2 border-dashed border-primary/20 rounded-[2.5rem] p-6 sm:p-10 bg-white/5 dark:bg-white/5 hover:bg-primary/5 hover:border-primary/40 transition-all cursor-pointer group/upload"
                                         >
                                             <input
                                                 id="ocr-upload-main"
@@ -1153,11 +1153,11 @@ export default function ComparadorMain() {
                                                 onChange={handleFileUpload}
                                                 disabled={isProcessing}
                                             />
-                                            <div className="w-32 h-32 bg-primary/10 rounded-[2.5rem] flex items-center justify-center mx-auto mb-10 shadow-xl shadow-primary/5 group-hover/upload:scale-110 group-hover/upload:rotate-3 transition-transform duration-500">
-                                                <FileUp className="w-16 h-16 text-primary" />
+                                            <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-5 shadow-xl shadow-primary/5 group-hover/upload:scale-110 group-hover/upload:rotate-3 transition-transform duration-500">
+                                                <FileUp className="w-10 h-10 text-primary" />
                                             </div>
-                                            <h3 className="text-3xl font-800 text-text-primary mb-4">Selecciona tu factura</h3>
-                                            <p className="text-text-secondary text-lg mb-8 leading-relaxed">
+                                            <h3 className="text-2xl font-800 text-text-primary mb-2.5">Selecciona tu factura</h3>
+                                            <p className="text-text-secondary text-sm md:text-base mb-5 leading-relaxed">
                                                 Arrastra tu archivo aquí o haz clic para buscarlo.<br/>
                                                 Soportamos <span className="font-bold">PDF, JPG y PNG</span> hasta 4MB.
                                             </p>
@@ -1239,41 +1239,41 @@ export default function ComparadorMain() {
                                     </div>
                                 </div>
                             ) : (
-                                <div className="premium-card bg-grid-pattern p-6 md:p-14 relative overflow-hidden flex flex-col items-center justify-center text-center flex-1 h-full min-h-[440px] max-w-[720px] mx-auto group !border-none shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-500">
+                                <div className="premium-card bg-grid-pattern p-6 md:p-10 relative overflow-hidden flex flex-col items-center justify-center text-center flex-1 h-full min-h-[340px] w-full group !border-none shadow-2xl shadow-primary/20 hover:shadow-primary/30 transition-all duration-500">
                                     <div className="absolute inset-0 bg-gradient-to-tr from-white via-white/80 to-primary/10 dark:from-surface dark:via-surface/80 dark:to-primary/10 pointer-events-none"></div>
                                     <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] -mr-64 -mt-64 group-hover:bg-primary/20 transition-colors duration-700"></div>
                                     <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-ai-purple/10 rounded-full blur-[100px] -ml-48 -mb-48 group-hover:bg-ai-purple/20 transition-colors duration-700"></div>
 
                                     <div className="relative z-10 max-w-2xl w-full">
-                                        <div className="w-24 h-24 bg-primary/10 rounded-[2rem] flex items-center justify-center mb-10 mx-auto">
-                                            <BarChart3 className="w-12 h-12 text-primary animate-pulse" />
+                                        <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-5 mx-auto">
+                                            <BarChart3 className="w-8 h-8 text-primary animate-pulse" />
                                         </div>
 
-                                        <div className="mt-8">
-                                            <h3 className="text-4xl font-800 mb-6 tracking-tight text-text-primary">
+                                        <div>
+                                            <h3 className="text-2xl md:text-3xl font-800 mb-3 tracking-tight text-text-primary">
                                                 Comparador Inteligente
                                             </h3>
-                                            <p className="text-text-secondary leading-relaxed mb-12 text-lg max-w-lg mx-auto leading-relaxed">
+                                            <p className="text-text-secondary leading-relaxed mb-7 text-sm md:text-base max-w-lg mx-auto">
                                                 Entorno analítico configurado. Procesamos sus parámetros eléctricos mediante algoritmos de mercado para garantizar la tarifa más económica del país.
                                             </p>
                                         </div>
 
-                                        <div className="grid grid-cols-3 gap-12 max-w-md mx-auto">
-                                            <div className="space-y-4 group/item text-center">
-                                                <div className="w-14 h-14 rounded-2xl bg-surface-2 flex items-center justify-center mx-auto group-hover/item:bg-primary/10 transition-all group-hover/item:scale-110 shadow-sm border border-border/20">
-                                                    <Activity className="w-6 h-6 text-text-muted group-hover/item:text-primary transition-colors" />
+                                        <div className="grid grid-cols-3 gap-6 max-w-md mx-auto">
+                                            <div className="space-y-2 group/item text-center">
+                                                <div className="w-11 h-11 rounded-xl bg-surface-2 flex items-center justify-center mx-auto group-hover/item:bg-primary/10 transition-all group-hover/item:scale-110 shadow-sm border border-border/20">
+                                                    <Activity className="w-5 h-5 text-text-muted group-hover/item:text-primary transition-colors" />
                                                 </div>
                                                 <p className="text-[10px] font-black uppercase tracking-[0.25em] text-text-muted transition-colors group-hover/item:text-text-primary px-2">Análisis</p>
                                             </div>
-                                            <div className="space-y-4 group/item text-center">
-                                                <div className="w-14 h-14 rounded-2xl bg-surface-2 flex items-center justify-center mx-auto group-hover/item:bg-accent/10 transition-all group-hover/item:scale-110 shadow-sm border border-border/20">
-                                                    <CheckCircle2 className="w-6 h-6 text-text-muted group-hover/item:text-accent transition-colors" />
+                                            <div className="space-y-2 group/item text-center">
+                                                <div className="w-11 h-11 rounded-xl bg-surface-2 flex items-center justify-center mx-auto group-hover/item:bg-accent/10 transition-all group-hover/item:scale-110 shadow-sm border border-border/20">
+                                                    <CheckCircle2 className="w-5 h-5 text-text-muted group-hover/item:text-accent transition-colors" />
                                                 </div>
                                                 <p className="text-[10px] font-black uppercase tracking-[0.25em] text-text-muted transition-colors group-hover/item:text-text-primary px-2">Verificación</p>
                                             </div>
-                                            <div className="space-y-4 group/item text-center">
-                                                <div className="w-14 h-14 rounded-2xl bg-surface-2 flex items-center justify-center mx-auto group-hover/item:bg-warning/10 transition-all group-hover/item:scale-110 shadow-sm border border-border/20">
-                                                    <TrendingDown className="w-6 h-6 text-text-muted group-hover/item:text-warning transition-colors" />
+                                            <div className="space-y-2 group/item text-center">
+                                                <div className="w-11 h-11 rounded-xl bg-surface-2 flex items-center justify-center mx-auto group-hover/item:bg-warning/10 transition-all group-hover/item:scale-110 shadow-sm border border-border/20">
+                                                    <TrendingDown className="w-5 h-5 text-text-muted group-hover/item:text-warning transition-colors" />
                                                 </div>
                                                 <p className="text-[10px] font-black uppercase tracking-[0.25em] text-text-muted transition-colors group-hover/item:text-text-primary px-2">Ahorro</p>
                                             </div>
@@ -3331,51 +3331,51 @@ export default function ComparadorMain() {
                 { name: "Inicio", item: "/" },
                 { name: "Comparador de Tarifas", item: "/comparador" }
             ])} />
-            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-10">
                 {/* On the results step, offset by the sidebar (325px) + gap (2rem) so this lines up
                     with the tariff table and technical breakdown above it. Other steps have no sidebar. */}
-                <div className={`premium-card p-8 md:p-12 space-y-10 ${step === "results" ? "lg:ml-[357px]" : ""}`}>
-                    <div className="text-center space-y-3 max-w-2xl mx-auto">
-                        <h2 className="text-2xl md:text-3xl font-900 text-text-primary tracking-tight">
+                <div className={`premium-card p-6 md:p-8 space-y-6 ${step === "results" ? "lg:ml-[357px]" : ""}`}>
+                    <div className="text-center space-y-1.5 max-w-2xl mx-auto">
+                        <h2 className="text-xl md:text-2xl font-900 text-text-primary tracking-tight">
                             ¿Qué hace este comparador?
                         </h2>
-                        <p className="text-text-secondary leading-relaxed">
+                        <p className="text-sm md:text-base text-text-secondary leading-relaxed">
                             Cruzamos tu potencia contratada y tu consumo real por periodos con las tarifas activas de las comercializadoras que analizamos, para decirte cuánto pagarías con cada una y cuál te conviene de verdad.
                         </p>
                     </div>
 
-                    <div className="grid sm:grid-cols-3 gap-6">
-                        <div className="text-center space-y-3">
-                            <div className="w-12 h-12 mx-auto bg-primary/10 ring-1 ring-primary/15 shadow-sm rounded-2xl flex items-center justify-center text-primary">
-                                <FileText size={22} />
+                    <div className="grid sm:grid-cols-3 gap-5">
+                        <div className="text-center space-y-2">
+                            <div className="w-10 h-10 mx-auto bg-primary/10 ring-1 ring-primary/15 shadow-sm rounded-xl flex items-center justify-center text-primary">
+                                <FileText size={20} />
                             </div>
                             <h3 className="font-heading text-sm font-black uppercase tracking-wide text-text-primary">Indica tu consumo</h3>
                             <p className="text-sm text-text-secondary leading-relaxed">Sube el PDF de tu factura o escribe tus datos a mano, lo que te resulte más rápido.</p>
                         </div>
-                        <div className="text-center space-y-3">
-                            <div className="w-12 h-12 mx-auto bg-primary/10 ring-1 ring-primary/15 shadow-sm rounded-2xl flex items-center justify-center text-primary">
-                                <Brain size={22} />
+                        <div className="text-center space-y-2">
+                            <div className="w-10 h-10 mx-auto bg-primary/10 ring-1 ring-primary/15 shadow-sm rounded-xl flex items-center justify-center text-primary">
+                                <Brain size={20} />
                             </div>
                             <h3 className="font-heading text-sm font-black uppercase tracking-wide text-text-primary">Comparamos el mercado</h3>
                             <p className="text-sm text-text-secondary leading-relaxed">Calculamos lo que pagarías con cada comercializadora que analizamos, con tus datos reales.</p>
                         </div>
-                        <div className="text-center space-y-3">
-                            <div className="w-12 h-12 mx-auto bg-primary/10 ring-1 ring-primary/15 shadow-sm rounded-2xl flex items-center justify-center text-primary">
-                                <CheckCircle2 size={22} />
+                        <div className="text-center space-y-2">
+                            <div className="w-10 h-10 mx-auto bg-primary/10 ring-1 ring-primary/15 shadow-sm rounded-xl flex items-center justify-center text-primary">
+                                <CheckCircle2 size={20} />
                             </div>
                             <h3 className="font-heading text-sm font-black uppercase tracking-wide text-text-primary">Eliges tú</h3>
                             <p className="text-sm text-text-secondary leading-relaxed">Ves el ahorro exacto de cada opción. Sin llamadas comerciales ni compromiso de contratar.</p>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-6 border-t border-border">
+                    <div className="flex flex-wrap items-center justify-center gap-2 pt-4 border-t border-border">
                         {[
                             { icon: <Zap size={12} />, label: "Gratis" },
                             { icon: <Unlock size={12} />, label: "Sin registro obligatorio" },
                             { icon: <ShieldCheckIcon size={12} />, label: "Sin llamadas comerciales" },
                             { icon: <Lock size={12} />, label: "Datos cifrados" },
                         ].map((chip) => (
-                            <div key={chip.label} className="inline-flex items-center gap-2 px-4 py-2 bg-surface-2/50 border border-border rounded-full text-[11px] font-bold text-text-secondary uppercase tracking-widest">
+                            <div key={chip.label} className="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-2/50 border border-border rounded-full text-[11px] font-bold text-text-secondary uppercase tracking-widest">
                                 {chip.icon}
                                 {chip.label}
                             </div>

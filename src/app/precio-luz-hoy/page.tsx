@@ -39,7 +39,7 @@ export default async function PrecioLuzHoyPage() {
         return (
             <>
                 <Navbar />
-                <main className="min-h-screen bg-slate-50 dark:bg-background pt-32 pb-24 flex items-center justify-center">
+                <main className="min-h-screen bg-slate-50 dark:bg-background pt-8 pb-16 flex items-center justify-center">
                     <div className="max-w-md mx-auto text-center px-6 space-y-6">
                         <div className="w-16 h-16 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center mx-auto">
                             <AlertCircle size={28} />

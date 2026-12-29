@@ -60,7 +60,7 @@ function FooterSection({ title, isOpen, onToggle, children }: FooterSectionProps
             >
                 <span className="text-[#E2E8F0] uppercase font-600 text-[11px] tracking-[0.08em] relative lg:inline-block font-heading block">
                     {title}
-                    <span className="hidden lg:block absolute -bottom-3 left-0 w-10 h-1 bg-primary rounded-full"></span>
+                    <span className="hidden lg:block absolute -bottom-3 left-0 w-6 h-0.5 bg-primary rounded-full"></span>
                 </span>
                 <ChevronDown
                     size={18}
@@ -86,11 +86,11 @@ export default function Footer() {
     const lastUpdatedLabel = formatTariffsUpdatedLabel(getTariffsLastUpdated(tariffsData as Tariff[]));
 
     return (
-        <footer className="bg-[#04060B] text-[#CBD5E1] pt-10 md:pt-14 pb-8 relative">
+        <footer className="bg-[#04060B] text-[#CBD5E1] pt-10 md:pt-12 pb-7 relative">
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"></div>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Brand + 3-Column Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-8 md:gap-8 mb-10 md:mb-12 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-8 md:gap-8 mb-8 md:mb-10 items-start">
 
                     {/* Brand Block */}
                     <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
@@ -114,9 +114,9 @@ export default function Footer() {
                         <p className="text-[13px] text-[#94A3B8] leading-relaxed max-w-[280px]">
                             Comparador independiente de tarifas de luz en España. Sin publicidad, sin comisiones ocultas.
                         </p>
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent/10 border border-accent/20 rounded-full">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-accent/10 border border-accent/20 rounded-full">
                             <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse shrink-0"></div>
-                            <span className="text-[11px] font-500 text-accent tracking-widest">{lastUpdatedLabel} · {companyCount} comercializadoras</span>
+                            <span className="text-[11px] font-medium text-accent whitespace-nowrap">{lastUpdatedLabel} · {companyCount} comercializadoras</span>
                         </div>
                     </div>
 
@@ -126,7 +126,7 @@ export default function Footer() {
                         isOpen={openSection === 'herramientas'}
                         onToggle={() => toggleSection('herramientas')}
                     >
-                        <ul className="flex flex-col gap-3 items-center lg:items-start text-center lg:text-left">
+                        <ul className="flex flex-col gap-2.5 items-center lg:items-start text-center lg:text-left">
                             {TOOLS_PRIMARY.map((tool) => (
                                 <li key={tool.name}>
                                     <Link
@@ -140,7 +140,7 @@ export default function Footer() {
                             ))}
                         </ul>
                         <div className="my-4 border-t border-white/10 w-10 mx-auto lg:mx-0"></div>
-                        <ul className="flex flex-col gap-3 items-center lg:items-start text-center lg:text-left">
+                        <ul className="flex flex-col gap-2.5 items-center lg:items-start text-center lg:text-left">
                             {TOOLS_SECONDARY.map((tool) => (
                                 <li key={tool.name}>
                                     <Link
@@ -160,7 +160,7 @@ export default function Footer() {
                         isOpen={openSection === 'compañías'}
                         onToggle={() => toggleSection('compañías')}
                     >
-                        <div className="grid grid-cols-2 lg:grid-cols-2 gap-x-4 gap-y-3 items-start justify-items-center lg:justify-items-start text-center lg:text-left">
+                        <div className="grid grid-cols-2 lg:grid-cols-2 gap-x-4 gap-y-2 items-start justify-items-center lg:justify-items-start text-center lg:text-left">
                             {COMPANIES.map((company) => (
                                 <Link
                                     key={company}
@@ -194,7 +194,7 @@ export default function Footer() {
                         isOpen={openSection === 'guías'}
                         onToggle={() => toggleSection('guías')}
                     >
-                        <div className="flex flex-col gap-3 items-center lg:items-start text-center lg:text-left">
+                        <div className="flex flex-col gap-2.5 items-center lg:items-start text-center lg:text-left">
                             {GUIDES.map((guide) => (
                                 <Link
                                     key={guide.name}

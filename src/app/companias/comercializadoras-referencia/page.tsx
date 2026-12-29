@@ -61,7 +61,7 @@ export default function ComercializadorasReferenciaPage() {
     return (
         <div className="bg-background">
             <Navbar />
-            <main className="pt-32 pb-20">
+            <main className="pt-6 sm:pt-8 pb-14 sm:pb-16">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Hero Section */}
                     <div className="max-w-4xl mx-auto text-center mb-20 space-y-6">

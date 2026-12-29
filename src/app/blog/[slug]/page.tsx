@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     }))
                 }} />
             )}
-            <main className="min-h-screen bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-6 sm:pt-8 pb-14 sm:pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Breadcrumbs */}
                     <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[11px] font-bold text-text-muted uppercase tracking-wider mb-8">

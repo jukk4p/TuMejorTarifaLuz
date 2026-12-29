@@ -154,7 +154,7 @@ export default function TarifasClient() {
                 { name: "Inicio", item: "/" },
                 { name: "Tarifas", item: "/tarifas" }
             ])} />
-            <main className="min-h-screen bg-background pt-32 pb-24 overflow-hidden relative">
+            <main className="min-h-screen bg-background pt-6 sm:pt-8 pb-14 sm:pb-16 overflow-hidden relative">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     {/* Header Section */}
                     <div className="text-center max-w-4xl mx-auto mb-16 space-y-6">
@@ -328,30 +328,34 @@ export default function TarifasClient() {
                             const monthlyEstimation = calculateMonthlyEstimation(tariff);
 
                             return (
-                                <div key={tariff.id} className="group bg-surface rounded-[2.5rem] p-8 border border-border hover:shadow-2xl hover:border-primary/20 transition-all duration-500 relative flex flex-col min-h-[560px] md:min-h-[580px] h-full overflow-hidden">
-                                    {isCheapest && (
-                                        <div className="absolute top-4 left-4 bg-primary text-white text-[11px] font-bold px-3 py-1.5 rounded-lg z-10 shadow-lg uppercase tracking-wider">
-                                            Mejor precio
-                                        </div>
-                                    )}
+                                <div key={tariff.id} className="group bg-surface rounded-[2.5rem] p-6 md:p-7 border border-border hover:shadow-2xl hover:border-primary/20 transition-all duration-500 relative flex flex-col min-h-[540px] md:min-h-[560px] h-full overflow-hidden">
+                                    <div className="flex items-center justify-between gap-2 mb-4 min-h-[34px]">
+                                        {isCheapest ? (
+                                            <span className="inline-flex items-center bg-primary text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wider">
+                                                Mejor precio
+                                            </span>
+                                        ) : (
+                                            <span />
+                                        )}
 
-                                    <button 
-                                        onClick={() => toggleCompare(tariff.id || '')}
-                                        aria-label={selectedCompareIds.includes(tariff.id || '') ? `Quitar ${tariff.company} ${tariff.name} de la comparativa` : `Comparar ${tariff.company} ${tariff.name}`}
-                                        className={`hidden md:inline-flex items-center gap-1.5 absolute top-4 right-4 z-10 px-3 py-2 rounded-xl text-[11px] font-bold transition-all border ${
-                                            selectedCompareIds.includes(tariff.id || '') 
-                                            ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20' 
-                                            : 'bg-surface/90 backdrop-blur-sm text-text-secondary border-border hover:border-primary/40 hover:text-primary'
-                                        }`}
-                                        title={selectedCompareIds.includes(tariff.id || '') ? "Quitar de la comparativa" : "Añadir a la comparativa"}
-                                    >
-                                        <GitCompareArrows size={15} />
-                                        <span>{selectedCompareIds.includes(tariff.id || '') ? "Comparando" : "Comparar"}</span>
-                                    </button>
+                                        <button 
+                                            onClick={() => toggleCompare(tariff.id || '')}
+                                            aria-label={selectedCompareIds.includes(tariff.id || '') ? `Quitar ${tariff.company} ${tariff.name} de la comparativa` : `Comparar ${tariff.company} ${tariff.name}`}
+                                            className={`hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all border ${
+                                                selectedCompareIds.includes(tariff.id || '') 
+                                                ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20' 
+                                                : 'bg-surface/90 backdrop-blur-sm text-text-secondary border-border hover:border-primary/40 hover:text-primary'
+                                            }`}
+                                            title={selectedCompareIds.includes(tariff.id || '') ? "Quitar de la comparativa" : "Añadir a la comparativa"}
+                                        >
+                                            <GitCompareArrows size={15} />
+                                            <span>{selectedCompareIds.includes(tariff.id || '') ? "Comparando" : "Comparar"}</span>
+                                        </button>
+                                    </div>
 
-                                    <div className="flex flex-col grow pt-4">
-                                        <div className="flex justify-between items-start mb-6">
-                                            <div className={`${tariff.company.toLowerCase().includes('endesa') ? 'w-24 h-12 p-3' : 'w-32 h-16 p-2'} relative flex items-center justify-center bg-white dark:bg-white/5 rounded-xl border border-border shadow-sm group-hover:shadow-md transition-all duration-300`}>
+                                    <div className="flex flex-col grow">
+                                        <div className="flex justify-between items-start mb-5">
+                                            <div className="w-28 h-14 px-3 py-2 relative flex items-center justify-center bg-white dark:bg-white/5 rounded-xl border border-border shadow-sm group-hover:shadow-md transition-all duration-300">
                                                 {getLogoPath(tariff.company) ? (
                                                     <img 
                                                         src={getLogoPath(tariff.company)!} 
@@ -517,49 +521,39 @@ export default function TarifasClient() {
                     )}
 
                     {/* Bottom CTA */}
-                    <div className="mt-32 p-8 md:p-16 bg-primary/5 dark:bg-primary/10 rounded-[3rem] border border-primary/20 text-center relative overflow-hidden shadow-sm">
-                        <div className="max-w-3xl mx-auto space-y-10 relative z-10">
-                            <div className="space-y-4">
-                                <h2 className="text-3xl md:text-5xl font-900 text-text-primary leading-[1.1] tracking-tight">
-                                    ¿No sabes cuál elegir? <br />
+                    <div className="mt-12 md:mt-16 p-6 md:p-8 lg:px-10 lg:py-8 bg-primary/5 dark:bg-primary/10 rounded-3xl border border-primary/15 relative overflow-hidden">
+                        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
+                            <div className="space-y-2.5 text-center lg:text-left max-w-2xl">
+                                <h2 className="font-heading text-2xl md:text-3xl font-900 text-text-primary leading-tight tracking-tight">
+                                    ¿No sabes cuál elegir?{' '}
                                     <span className="text-primary italic">Deja que nuestra IA decida.</span>
                                 </h2>
-                                <p className="text-lg text-text-secondary font-medium leading-relaxed">
-                                    Sube tu factura y nuestro algoritmo cruza tu consumo real con las {tariffs.length > 0 ? tariffs.length : 24} tarifas del catálogo 
-                                    para encontrar tu ahorro garantizado.
+                                <p className="text-sm md:text-base text-text-secondary font-medium leading-relaxed">
+                                    Sube tu factura y nuestro algoritmo cruza tu consumo real con las {tariffs.length > 0 ? tariffs.length : 24} tarifas del catálogo para encontrar tu ahorro garantizado.
                                 </p>
-                            </div>
-                            
-                            <div className="grid sm:grid-cols-3 gap-4 md:gap-6 text-left">
-                                <div className="flex items-center gap-3 bg-surface/50 backdrop-blur-sm p-4 rounded-2xl border border-border/50">
-                                    <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0">
-                                        <Check size={18} strokeWidth={3} />
-                                    </div>
-                                    <span className="text-[11px] font-black text-text-primary uppercase tracking-widest">Análisis en &lt;30 seg.</span>
-                                </div>
-                                <div className="flex items-center gap-3 bg-surface/50 backdrop-blur-sm p-4 rounded-2xl border border-border/50">
-                                    <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0">
-                                        <Check size={18} strokeWidth={3} />
-                                    </div>
-                                    <span className="text-[11px] font-black text-text-primary uppercase tracking-widest">Resultado preciso</span>
-                                </div>
-                                <div className="flex items-center gap-3 bg-surface/50 backdrop-blur-sm p-4 rounded-2xl border border-border/50">
-                                    <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent shrink-0">
-                                        <Check size={18} strokeWidth={3} />
-                                    </div>
-                                    <span className="text-[11px] font-black text-text-primary uppercase tracking-widest">Sin registro</span>
+                                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 pt-1">
+                                    {['Análisis en <30 seg.', 'Resultado preciso', 'Sin registro'].map((label) => (
+                                        <span key={label} className="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                                            <span className="w-4 h-4 rounded-full bg-accent/15 text-accent inline-flex items-center justify-center shrink-0">
+                                                <Check size={11} strokeWidth={3} />
+                                            </span>
+                                            {label}
+                                        </span>
+                                    ))}
                                 </div>
                             </div>
 
-                            <div className="pt-4 flex flex-col items-center gap-4">
-                                <Link 
-                                    href="/comparador" 
-                                    className="inline-flex items-center gap-4 px-12 py-6 bg-primary text-white font-900 text-lg rounded-[2rem] hover:scale-105 active:scale-95 hover:shadow-2xl hover:shadow-primary/40 transition-all shadow-xl shadow-primary/20"
+                            <div className="flex flex-col items-center lg:items-end gap-2 shrink-0">
+                                <Link
+                                    href="/comparador"
+                                    className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-primary hover:bg-primary-hover text-white font-body font-bold text-sm rounded-xl shadow-lg shadow-primary/20 hover:-translate-y-0.5 active:scale-[0.98] transition-all whitespace-nowrap"
                                 >
-                                    EJECUTAR ANALIZADOR
-                                    <Rocket className="w-7 h-7" />
+                                    Analizar mi factura
+                                    <Rocket className="w-4 h-4" />
                                 </Link>
-                                <p className="text-[10px] font-bold text-text-muted uppercase tracking-widest">Gratis para siempre • Proyecto independiente</p>
+                                <p className="text-[11px] font-medium text-text-muted">
+                                    Gratis para siempre · Proyecto independiente
+                                </p>
                             </div>
                         </div>
                     </div>

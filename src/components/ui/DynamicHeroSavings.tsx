@@ -45,15 +45,15 @@ export default function DynamicHeroSavings() {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 1, delay: 0.2 }}
-      className="text-xl md:text-2xl font-900 tracking-tight flex items-center justify-center lg:justify-start gap-2" 
+      className="text-xl md:text-2xl font-900 tracking-normal flex items-center justify-center lg:justify-start gap-1.5" 
       style={{ color: 'var(--color-savings-text)' }}
     >
       {savingsPct !== null ? (
         <>
-          y ahorra un <span className="text-primary italic px-1 md:-ml-1"><AnimatedNumber value={savingsPct} />%</span> real
+          y ahorra un <span className="text-primary italic px-0.5"><AnimatedNumber value={savingsPct} />%</span> real
         </>
       ) : (
-        <>y ahorra desde <span className="text-primary italic px-1">{"15-20€"}</span>/mes</>
+        <>y ahorra desde <span className="text-primary italic px-0.5">{"15-20€"}</span>/mes</>
       )}
       <motion.div
         animate={{ y: [0, -5, 0] }}

@@ -22,7 +22,7 @@ export default function NotFound() {
     return (
         <>
             <Navbar />
-            <main className="min-h-screen bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-10 sm:pt-14 pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <p className="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-4">Error 404</p>
                     <h1 className="text-3xl md:text-5xl font-900 text-text-primary mb-6 leading-[1.15] tracking-tight">

@@ -14,7 +14,7 @@ export default function Privacidad() {
     return (
         <>
             <Navbar />
-            <main className="min-h-screen bg-background pt-32 pb-20">
+            <main className="min-h-screen bg-background pt-6 sm:pt-8 pb-14 sm:pb-16">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="premium-card p-6 sm:p-10 md:p-16 bg-surface shadow-xl border border-border space-y-12">
                         <div className="text-center space-y-4">

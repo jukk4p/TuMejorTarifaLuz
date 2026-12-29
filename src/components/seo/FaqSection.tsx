@@ -27,15 +27,15 @@ export default function FaqSection({
     return (
         <section
             id={id}
-            className="py-16 md:py-20 scroll-mt-32 transition-colors duration-300"
+            className="py-10 md:py-12 scroll-mt-32 transition-colors duration-300"
             style={{ background: muted ? 'var(--color-section-muted)' : 'var(--color-section-white)' }}
         >
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <FadeIn className="text-center mb-12">
-                    <h2 className="font-heading text-3xl font-semibold text-text-primary mb-4">{title}</h2>
-                    {subtitle && <p className="text-lg text-text-secondary">{subtitle}</p>}
+                <FadeIn className="text-center mb-7">
+                    <h2 className="font-heading text-3xl font-semibold text-text-primary mb-2">{title}</h2>
+                    {subtitle && <p className="text-base text-text-secondary">{subtitle}</p>}
                 </FadeIn>
-                <FadeInStagger className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                <FadeInStagger className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
                     {faqs.map((faq, i) => (
                         <FadeIn key={i} direction="none">
                             <details
@@ -45,13 +45,13 @@ export default function FaqSection({
                                     borderColor: 'var(--color-border)'
                                 }}
                             >
-                                <summary className="flex items-center justify-between p-6 cursor-pointer select-none list-none">
+                                <summary className="flex items-center justify-between px-5 py-3.5 cursor-pointer select-none list-none">
                                     <span className="font-heading text-base font-medium" style={{ color: 'var(--color-text-heading)' }}>{faq.q}</span>
                                     <div className="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-open:rotate-180 bg-primary/10 text-primary shrink-0 ml-4">
                                         <ChevronDown size={20} />
                                     </div>
                                 </summary>
-                                <div className="font-body text-sm font-normal px-6 pb-6 leading-relaxed" style={{ color: 'var(--color-text-body)' }}>
+                                <div className="font-body text-sm font-normal px-5 pb-4 leading-relaxed" style={{ color: 'var(--color-text-body)' }}>
                                     {faq.a}
                                 </div>
                             </details>

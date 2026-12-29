@@ -92,7 +92,7 @@ export default function PrecioLuzHoyClient({ data, initialHour }: { data: Better
     const currentBadge = getBadgeStyle(data.current);
 
     return (
-        <main className="min-h-screen bg-background pt-32 pb-24">
+        <main className="min-h-screen bg-background pt-6 sm:pt-8 pb-14 sm:pb-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* 1. Header & Quick Context */}
                 <div className="text-center max-w-4xl mx-auto mb-12 space-y-6">
